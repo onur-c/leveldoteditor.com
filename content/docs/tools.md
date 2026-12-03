@@ -143,10 +143,10 @@ Entities are objects that do something in the game: lights, doors, coins, trigge
   <div class="node accent"><p class="node-kicker">In the level</p><p class="node-title">An entity with its settings</p></div>
 </div>
 
-- Open the **Entities** drawer with [[Shift+A]]. It also holds the example set: lights, a sun, sounds, effects (smoke, fire, rain…), Door, Lift and Spinner, volumes, Player Start, Level Exit. Linking a game copies them into it (`res://leveldot/entities/examples/`) as ordinary scenes and short scripts: read, change or delete them.
+- Open the **Entities** drawer with [[Shift+A]]. It holds your game's entity types, and a few examples (lights, effects, volumes…) to look at and learn from; use, change or delete them as you like.
 - [[Alt+Enter]] shows the selected entity's settings and events.
 - Make your own entity types and connect entities: [Entities and logic](logic.html) <span class="tag-exp">Experimental</span>.
-- **Moving parts:** place a **Door**, **Lift** or **Spinner** and drag objects onto it in the Outliner. What is under it moves with it in the game.
+- What you put under an entity in the Outliner moves with it in the game.
 - **Change Type…** (Entity Details) gives placed entities another type; they keep their place, name and connections.
 - A **Physics Body** falls and can be pushed in the game; **Settle** drops it where it comes to rest.
 

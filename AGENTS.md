@@ -90,7 +90,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   dokümanda ait olduğu bölüme de yazılır; kendiliğinden olan iyileştirme ve düzeltmeler yalnız Changelog'da
   (kullanıcı 2026-11-27: "eklenecekler dokümanın geri kalanında nereye gelmesi gerekiyorsa oraya"). Gereksiz
   bilgi yok (kullanıcı 2026-11-27): kullanıcının işini değiştirmeyen küçük davranışlar (bir kopyanın adı
-  gibi) ne Changelog'a ne dokümana yazılır. Ana sayfadaki "Changelog: …" sürümü de değişir.
+  gibi) ne Changelog'a ne dokümana yazılır. Ana sayfadaki "Changelog: …" sürümü de değişir. **Örnek entity'ler önerilen bir tasarım değildir** (kullanıcı, 2026-12-03): kullanıcının isterse inceleyip yol bulması içindir; Changelog, devlog ve dokümanlar onları bir işin yolu diye öne çıkarmaz, sıralamaz ("Door / Lift / Spinner'a sürükle" değil, "bir entity'nin altına koyduğun onunla hareket eder"). "Entity'ler oyunda sıradan sahneler" gibi genel ifade yeterli.
 - Yayınlanan HTML'de yorum yok (kullanıcı, 2026-11-26): işaret ve notlar `content/`'te kalır, `build.py`
   siler, `check_site.py` reddeder.
 - Ana sayfa `content/index.html`'de elle yazılır (`site/index.html` üretilir, elle düzenlenmez), İngilizce; özellik metinleri editörün kılavuzunda olanı

@@ -7,14 +7,13 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 
 <div class="cards three">
   <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
-  <div class="card"><p class="card-title">Moving parts by parenting</p><p>Drag objects onto a Door, Lift or Spinner in the Outliner; they move with it in the game. <a href="tools.html#entities">How</a></p></div>
+  <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="basics.html#outliner-and-details">How</a></p></div>
   <div class="card"><p class="card-title">Edit imported models</p><p><strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model. <a href="tools.html#props">How</a></p></div>
 </div>
 
 ### New
 
-- **Example entities** live in your game (`res://leveldot/entities/examples/`): lights, a **Sun**, **Sound**, volumes, Door, Lift, Spinner, effects, Player Start, Level Exit. Change or copy them as you like.
-- **Outliner parenting:** any object can be the child of another and follows it.
+- Entities now live in your game as ordinary scenes.
 - **Spline:** Flat, **Wall** (Height, Thickness) or **Pipe**.
 - **Extrude with the gizmo:** hold [[Shift]] as you start a Move, Rotate or Scale drag in Face or Edge Mode.
 - **Game Material:** use a saved Godot material from your game on level geometry.
@@ -26,7 +25,6 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 
 ### Better
 
-- Level changes in the game are the game's own scenes and two short scripts; nothing hidden.
 - Godot shows each entity's real scene inside the level, and its lights bake with **Bake Lightmaps**.
 - Project files are much smaller for big imported models.
 - Imported curved parts come in as quads; textures keep their place through Merge, Mirror and Boolean.
