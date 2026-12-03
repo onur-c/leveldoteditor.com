@@ -16,6 +16,8 @@ Quick keys: Box [[Shift+B]], Plane [[Shift+P]]. **Height** sets where a shape st
 - **Spline** draws along points you click: **Flat** (a road), **Wall** (with Height and Thickness) or **Pipe** (a pipe or half pipe). Switch on the tool card or in Details.
 - **Draw Grid** (Create menu) draws a flat plane cut into cells; set **X segments** and **Z segments** on the tool card, or turn the wheel while dragging. Shape it with [Proportional editing](basics.html#proportional-editing).
 
+<figure class="clip"><video src="../img/spline-shapes.mp4" poster="../img/spline-shapes.jpg" width="1280" height="424" autoplay muted loop playsinline preload="metadata" aria-label="Drawing a spline in Leveldot and switching it between Flat, Wall and Pipe, with an Arc"></video><figcaption>One spline as Flat, Wall and Pipe; Arc bends the pipe into a half pipe.</figcaption></figure>
+
 ## Modeling
 
 Select something first, then use a tool. Its values show in a card at the bottom left of the 3D view.
