@@ -3,7 +3,7 @@
 The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveldot-editor); projects from earlier versions open as they are.
 {: .lead }
 
-## 0.277 · December 2026
+## 0.279 · December 2026
 
 <div class="cards three">
   <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
@@ -15,6 +15,8 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 
 - Entities now live in your game as ordinary scenes.
 - **Spline:** Flat, **Wall** (Height, Thickness) or **Pipe**.
+- **Make Face:** [[Ctrl+F]] in Vertex Mode makes a face through the selected corners.
+- **Loop and ring selection** ([[L]], [[X]]) follows a cylinder's rim and stops at openings; [[Shift]] + double-click adds an edge loop.
 - **Extrude with the gizmo:** hold [[Shift]] as you start a Move, Rotate or Scale drag in Face or Edge Mode.
 - **Game Material:** use a saved Godot material from your game on level geometry.
 - **Cast Shadow** per object: On, Off, Double-Sided, Shadows Only.
@@ -28,11 +30,14 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 - Godot shows each entity's real scene inside the level, and its lights bake with **Bake Lightmaps**.
 - Project files are much smaller for big imported models.
 - Imported curved parts come in as quads; textures keep their place through Merge, Mirror and Boolean.
+- Textures stay continuous on curved blockout shapes, hills and across cuts on bent faces.
+- **Bridge** closes two edges that meet at a corner.
 - Cleaner, sharper interface: grid, selection outlines, gizmos, tooltips and dialogs.
 
 ### Fixed
 
 - Slice and Cut work on concave faces (an L or U shape).
+- Fill Hole closes any opening, whichever way the faces around it point.
 - Refresh in Godot never leaves a level half updated.
 - Many save, recovery and undo edge cases.
 

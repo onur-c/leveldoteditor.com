@@ -56,7 +56,8 @@ The mode decides what a click selects. These four keys never change.
 | Select | Click |
 | Add or remove | [[Shift+Click]] |
 | Select many | Drag a rectangle |
-| Connected faces, or an edge loop | Double-click |
+| Connected faces, or an edge loop | Double-click ([[Shift]] adds the loop) |
+| Extend along a loop or a ring | [[L]], [[X]] |
 | Everything, nothing | [[Ctrl+A]], [[Alt+A]] |
 
 ## Move, rotate, scale

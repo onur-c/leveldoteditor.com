@@ -49,7 +49,7 @@ Select something first, then use a tool. Its settings show at the bottom left of
 | Tool | Key | What it does |
 |---|---|---|
 | Bridge | [[Shift+C]] | Joins two rows of edges with faces |
-| Fill Hole | [[Ctrl+F]] | Closes an opening |
+| Fill Hole | [[Ctrl+F]] | Closes an opening; in Vertex Mode, makes a face through the selected corners |
 | Merge vertices | [[Alt+M]] | In Vertex Mode: at the centre, into the first or last picked vertex, or by distance |
 | Merge Objects | [[M]] | Joins objects into one |
 | Boolean difference | [[Ctrl+Minus / Ctrl+Shift+Numpad Subtract]] | Cuts one object out of another |
