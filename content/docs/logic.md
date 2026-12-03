@@ -27,18 +27,18 @@ Its script says what it can do, in plain Godot:
 ## Make your own entity type
 
 <div class="flow">
-  <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">New Entity…</p><p class="node-text">a script that extends <code>LeveldotEntity</code></p></div>
+  <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">New Entity…</p><p class="node-text">or any 3D scene: <strong>Use as Leveldot Entity</strong></p></div>
   <div class="edge"><span>Update from Godot</span></div>
   <div class="node"><p class="node-kicker">In Leveldot</p><p class="node-title">A tile in the Entities drawer</p></div>
   <div class="edge"><span>drag</span></div>
   <div class="node accent"><p class="node-kicker">In the level</p><p class="node-title">An entity with its settings</p></div>
 </div>
 
-1. In Godot, open the Leveldot screen → **Entities** → **New Entity…**, which writes the type to `res://leveldot/entities/`. Any script that extends `LeveldotEntity` works too.
+1. In Godot, open the Leveldot screen → **Entities** → **New Entity…**, which writes the type to `res://leveldot/entities/`. A scene you already have works too: right-click it in Godot's FileSystem → **Use as Leveldot Entity**.
 2. In Leveldot, open the Entity Catalog ([[Ctrl+Shift+A]]) and press **Update from Godot** (the first time: **Import from Godot…**). Linking a game imports its types for you.
 3. The type is now in the **Entities** drawer ([[Shift+A]]), next to the built-in ones.
 
-The built-in entities are ordinary `LeveldotEntity` scripts in the addon. Open one and copy it to start your own.
+The example entities are ordinary scenes in your game (`res://leveldot/entities/examples/`). Open one and copy it to start your own.
 
 ## Use entities in a level
 
@@ -65,7 +65,7 @@ Logic is "when this happens, do this": a trigger turns on a light, a button open
 
 ## Write the script
 
-An entity type is a scene in `res://leveldot/entities/`: a `Node3D` root with a script that extends `LeveldotEntity`.
+An entity type is a scene with a 3D root and, if it does something, a plain Godot script on it (no Leveldot base class).
 
 | You write | Leveldot reads it as |
 |---|---|
@@ -86,7 +86,7 @@ A generator that needs fuel before the lights come back on.
 
 ```gdscript
 ## A generator. Fill it up and it powers the room.
-extends LeveldotEntity
+extends Node3D
 
 const LEVELDOT_CATEGORY := "Machines"
 

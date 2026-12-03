@@ -41,6 +41,40 @@
   <main class="doc page-changelog" id="main">
     <h1>Changelog</h1>
     <p class="lead">The latest version first. Download it on <a href="https://onur-c.itch.io/leveldot-editor">itch.io</a>; projects from earlier versions open as they are.</p>
+<h2 id="0277-december-2026">0.277 · December 2026</h2>
+<div class="cards three">
+  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
+  <div class="card"><p class="card-title">Moving parts by parenting</p><p>Drag objects onto a Door, Lift or Spinner in the Outliner; they move with it in the game. <a href="tools.html#entities">How</a></p></div>
+  <div class="card"><p class="card-title">Edit imported models</p><p><strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model. <a href="tools.html#props">How</a></p></div>
+</div>
+
+<h3 id="new">New</h3>
+<ul>
+<li><strong>Example entities</strong> live in your game (<code>res://leveldot/entities/examples/</code>): lights, a <strong>Sun</strong>, <strong>Sound</strong>, volumes, Door, Lift, Spinner, effects, Player Start, Level Exit. Change or copy them as you like.</li>
+<li><strong>Outliner parenting:</strong> any object can be the child of another and follows it.</li>
+<li><strong>Spline:</strong> Flat, <strong>Wall</strong> (Height, Thickness) or <strong>Pipe</strong>.</li>
+<li><strong>Extrude with the gizmo:</strong> hold <span class="keys"><span class="combo"><kbd>Shift</kbd></span></span> as you start a Move, Rotate or Scale drag in Face or Edge Mode.</li>
+<li><strong>Game Material:</strong> use a saved Godot material from your game on level geometry.</li>
+<li><strong>Cast Shadow</strong> per object: On, Off, Double-Sided, Shadows Only.</li>
+<li><strong>Change Type…</strong> gives placed entities another type and keeps their connections.</li>
+<li><strong>Export as GLB</strong> for selected objects or a prop.</li>
+<li>Box volumes (Trigger Area, Level Exit, Fog Volume…) have a <strong>Size</strong> with face handles; lights have range and cone handles.</li>
+<li><strong>View → Half Resolution</strong> for big levels; <strong>UI Scale</strong> from 50 % to 200 %.</li>
+</ul>
+<h3 id="better">Better</h3>
+<ul>
+<li>Level changes in the game are the game's own scenes and two short scripts; nothing hidden.</li>
+<li>Godot shows each entity's real scene inside the level, and its lights bake with <strong>Bake Lightmaps</strong>.</li>
+<li>Project files are much smaller for big imported models.</li>
+<li>Imported curved parts come in as quads; textures keep their place through Merge, Mirror and Boolean.</li>
+<li>Cleaner, sharper interface: grid, selection outlines, gizmos, tooltips and dialogs.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>Slice and Cut work on concave faces (an L or U shape).</li>
+<li>Refresh in Godot never leaves a level half updated.</li>
+<li>Many save, recovery and undo edge cases.</li>
+</ul>
 <h2 id="0220-november-2026">0.220 · November 2026</h2>
 <div class="cards three">
   <div class="card"><p class="card-title">Collections</p><p>Folders in the Outliner that nest. In Godot each one is a node with its objects under it. <a href="basics.html#outliner-and-details">How</a></p></div>
@@ -48,19 +82,19 @@
   <div class="card"><p class="card-title">Prop pivots</p><p>Move a prop's pivot to a corner, its centre or its bottom; every copy of the model follows. <a href="tools.html#props">How</a></p></div>
 </div>
 
-<h3 id="new">New</h3>
+<h3 id="new_1">New</h3>
 <ul>
 <li><strong>Create</strong> menu in the Material Browser: Blank Material, From Image Files, From Texture Sets, Blockout Set.</li>
 <li><strong>Blank Material:</strong> a material without an image, for a tint or your own shader.</li>
 <li><strong>Draw Grid:</strong> the wheel while dragging adds or removes cells.</li>
 <li><span class="keys"><span class="combo"><kbd>Ctrl</kbd></span></span> lines up with a prop's corners, edges and surfaces.</li>
 </ul>
-<h3 id="better">Better</h3>
+<h3 id="better_1">Better</h3>
 <ul>
 <li>Text stays sharp at every UI Scale.</li>
 <li><strong>Texture Sets</strong> take the category you type.</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed_1">Fixed</h3>
 <ul>
 <li>Changing a texture and saving no longer opens Windows' "Item Not Found" window.</li>
 <li>A failed Save keeps the last good copy of the project.</li>
@@ -73,13 +107,13 @@
   <div class="card"><p class="card-title">Your own shaders</p><p>A material can use a <code>.gdshader</code> from your Godot game, with a field for each setting. <a href="tools.html#your-own-shader">How</a></p></div>
 </div>
 
-<h3 id="new_1">New</h3>
+<h3 id="new_2">New</h3>
 <ul>
 <li><strong>Drag number fields</strong> in Details to change them, as in Blender. Right-click one to reset, copy or paste it.</li>
 <li><strong>Export on Save</strong> check box at the top right: turn it off and Save only saves; <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>E</kbd></span></span> then updates the game.</li>
 <li><strong>Window → UI Scale</strong> goes down to 75 %.</li>
 </ul>
-<h3 id="better_1">Better</h3>
+<h3 id="better_2">Better</h3>
 <ul>
 <li><strong>Outliner:</strong> drag rows onto a group to put them in, <span class="keys"><span class="combo"><kbd>F2</kbd></span></span> renames.</li>
 <li><strong>Details</strong> fits small screens.</li>
@@ -87,7 +121,7 @@
 <li><strong>Open in Godot</strong> and <span class="keys"><span class="combo"><kbd>F5</kbd></span></span> start the Godot version your game is made with.</li>
 <li>Holding <span class="keys"><span class="combo"><kbd>Shift</kbd></span></span> while moving takes fine 1 cm steps.</li>
 </ul>
-<h3 id="fixed_1">Fixed</h3>
+<h3 id="fixed_2">Fixed</h3>
 <ul>
 <li>Projects saved by the first public version open again.</li>
 <li>Saving with a level open in Godot no longer crashes Godot.</li>
@@ -99,7 +133,7 @@
 <p>The first public alpha.</p>
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Entities and logic</span></a></nav>
   </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0277-december-2026">0.277 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
 </div>
 <footer class="foot">
   <div class="foot-inner">

@@ -13,6 +13,7 @@ Quick keys: Box [[Shift+B]], Plane [[Shift+P]]. **Height** sets where a shape st
 
 **Draw on** chooses where a shape starts: the surface under the mouse, or the grid.
 
+- **Spline** draws along points you click: **Flat** (a road), **Wall** (with Height and Thickness) or **Pipe** (a pipe or half pipe). Switch on the tool card or in Details.
 - **Draw Grid** (Create menu) draws a flat plane cut into cells; set **X segments** and **Z segments** on the tool card, or turn the wheel while dragging. Shape it with [Proportional editing](basics.html#proportional-editing).
 
 ## Modeling
@@ -74,6 +75,9 @@ Select something first, then use a tool. Its settings show at the bottom left of
 
 A UV editor, decals and vertex colours are in the **Texture** menu.
 
+- **Game Material:** a material can use a saved Godot material (`.tres`) from your game: Material Browser → Details. Godot puts it on the level as it is.
+- **Cast Shadow** (Details → Rendering): On, Off (a ceiling that should not darken the room), Double-Sided or Shadows Only.
+
 ### Your own shader
 
 A material can be drawn with a `.gdshader` from your linked Godot game.
@@ -123,6 +127,8 @@ void fragment() {
 - **File → Import Models…** brings in GLB, glTF or FBX files (with Blender installed, `.blend` and `.obj` too). Dropping files on the window does the same.
 - Each model becomes a tile in the **Props** drawer [[Shift+M]]. Drag a tile into the level; the wheel turns it before you drop it.
 - **Mark as Prop** turns your own geometry into a reusable model. Edit it once, every copy follows.
+- **Edit an imported model:** **Edit Base Mesh** opens a GLB, glTF or FBX model as meshes you can model; finishing updates every copy. **Convert Prop to Mesh** makes one copy plain geometry.
+- **Export as GLB:** right-click a prop tile, or select objects and use **File → Export Selection as GLB…**, for Blender or other tools.
 - **Pivot:** [[P]] on a prop's corner, edge or surface puts the pivot there, [[Ctrl+P]] keeps it. **Edit → Object Pivot to Centre / Bottom Centre** does the same for its box. Every copy of the model gets it.
 
 ## Entities
@@ -130,17 +136,18 @@ void fragment() {
 Entities are objects that do something in the game: lights, doors, coins, triggers, effects.
 
 <div class="flow">
-  <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">A script that extends <code>LeveldotEntity</code></p></div>
+  <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">Any 3D scene of your game</p></div>
   <div class="edge"><span>Leveldot reads it</span></div>
   <div class="node"><p class="node-kicker">In Leveldot</p><p class="node-title">A tile in the Entities drawer</p></div>
   <div class="edge"><span>drag</span></div>
   <div class="node accent"><p class="node-kicker">In the level</p><p class="node-title">An entity with its settings</p></div>
 </div>
 
-- Open the **Entities** drawer with [[Shift+A]]. It also holds the built-in set: lights, effects (smoke, fire, rain…), doors and lifts, Player Start, Level Exit.
+- Open the **Entities** drawer with [[Shift+A]]. It also holds the example set: lights, a sun, sounds, effects (smoke, fire, rain…), Door, Lift and Spinner, volumes, Player Start, Level Exit. Linking a game copies them into it (`res://leveldot/entities/examples/`) as ordinary scenes and short scripts: read, change or delete them.
 - [[Alt+Enter]] shows the selected entity's settings and events.
 - Make your own entity types and connect entities: [Entities and logic](logic.html) <span class="tag-exp">Experimental</span>.
-- **Movers** make a group move on its own, without code: a door, a lift, a platform, a spinner (**Add Mover to Group**).
+- **Moving parts:** place a **Door**, **Lift** or **Spinner** and drag objects onto it in the Outliner. What is under it moves with it in the game.
+- **Change Type…** (Entity Details) gives placed entities another type; they keep their place, name and connections.
 - A **Physics Body** falls and can be pushed in the game; **Settle** drops it where it comes to rest.
 
 ## Levels

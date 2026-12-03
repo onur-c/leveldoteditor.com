@@ -17,11 +17,11 @@ The screen, selecting, moving things and the camera.
 <li><strong>Status bar:</strong> what you can do now. Read it when a step does not work.</li>
 </ol>
 
-Hide or show the side panels: Tools [[F6]], Outliner and Details [[F7 / Alt+O]]. Too small or too large: **Window → UI Scale** (75 % to 150 %).
+Hide or show the side panels: Tools [[F6]], Outliner and Details [[F7 / Alt+O]]. Too small or too large: **Window → UI Scale** (75 % to 200 %; any step from 50 % in **Custom…**). For big levels, **View → Half Resolution** keeps the 3D view fast.
 
 ### Outliner and Details
 
-- **Outliner:** drag rows onto a group to put them in, or onto a loose row to take them out. [[F2]] renames.
+- **Outliner:** drag rows onto any object or group to make them its children: they follow their parent. Drag onto **World** to take them out. [[F2]] renames.
 - **Collections** are folders: **+** in the Outliner's title row makes one, drag rows onto it, folders nest. In Godot each collection is a node with its objects under it.
 - **Details:** drag a number sideways to change it. [[Shift]] drags finer, [[Ctrl]] snaps, [[Esc]] puts it back.
 - Right-click a number: **Reset**, **Copy**, **Paste**.
@@ -73,6 +73,7 @@ The mode decides what a click selects. These four keys never change.
 - Drag an arrow or ring of the gizmo for one axis, a square for a plane.
 - **Exact values:** while dragging, type a number and press [[Enter]]. [[Esc]] cancels.
 - **Fine steps:** hold [[Shift]] while you drag the Move gizmo: 1 cm at a time.
+- **Extrude with the gizmo:** in Face or Edge Mode, hold [[Shift]] as you start a drag. The arrow pushes new faces out, the ring turns them, a scale handle sizes them (smaller makes a tapered rim).
 - **Grab** moves with the mouse. Press [[X]], [[Y]] or [[Z]] to lock an axis.
 
 ### Snap to corners, edges and faces
