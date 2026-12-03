@@ -20,7 +20,7 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 - **Extrude with the gizmo:** hold [[Shift]] as you start a Move, Rotate or Scale drag in Face or Edge Mode.
 - **Game Material:** use a saved Godot material from your game on level geometry.
 - **Cast Shadow** per object: On, Off, Double-Sided, Shadows Only.
-- **Change Type…** gives placed entities another type and keeps their connections.
+- **Change Type…** gives placed entities another type and keeps their reactions.
 - **Export as GLB** for selected objects or a prop.
 - Box volumes (Trigger Area, Level Exit, Fog Volume…) have a **Size** with face handles; lights have range and cone handles.
 - **View → Half Resolution** for big levels; **UI Scale** from 50 % to 200 %.

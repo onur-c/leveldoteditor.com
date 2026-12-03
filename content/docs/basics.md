@@ -13,7 +13,7 @@ The screen, selecting, moving things and the camera.
 <li><strong>Tools</strong> [[F6]]: selection modes and the tools for what is selected.</li>
 <li><strong>3D view:</strong> where you build.</li>
 <li><strong>Outliner:</strong> every object of the level.</li>
-<li><strong>Details:</strong> the selected object's settings.</li>
+<li><strong>Details:</strong> the selected object's properties.</li>
 <li><strong>Status bar:</strong> what you can do now. Read it when a step does not work.</li>
 </ol>
 

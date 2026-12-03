@@ -80,6 +80,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   tanıtım → Get started → özellikler → görüntüler → temalar → topluluk. Dokümanlarda adımlar diyagram ve
   ayrıntıdan önce; deneysel bölümler en sonda. Kısayol kartları `build.py` `CARD_ORDER`, kart içi
   `FIRST_KEYS` sonra tek tuşlular, sonra kombinasyonlar.
+- **Kelimeler editörünkiyle aynı** (kullanıcı, 2026-12-03; editör ADR-381): entity **announces** / **performs**, değerleri **properties**, "ne olunca ne yap" kuralı **reaction**, level çapında olay **level signal**; "setting" yalnız uygulamanın / projenin kendi ayarları. Bağlantı, announcement, command, "does" yazılmaz; `check_site.py` `VOCABULARY` görünen metinde reddeder.
 - **Geliştirici ağzı yok** (kullanıcı, 2026-11-27): ne "we / us / our" ne "I / me / my / mine"; ürünün adı
   kullanılır ("Leveldot does…", "on the Leveldot Discord"). `check_site.py` görünen metinde (kod, tuş ve
   dosya ağacı hariç) reddeder.

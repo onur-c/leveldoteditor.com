@@ -35,6 +35,17 @@ class Page(HTMLParser):
             self.images_without_alt.append(a.get("src", "?"))
 
 
+VOCABULARY = [
+    (re.compile(r"\bconnections?\b(?<!signal connection)(?<!signal connections)", re.I), "reaction"),
+    (re.compile(r"\bevent links?\b", re.I), "reaction"),
+    (re.compile(r"\bannouncements?\b", re.I), "announces"),
+    (re.compile(r"\b(Inputs|Outputs)\b"), "Performs / Announces"),
+    (re.compile(r"\b(entity|entity's|entities|type's|script|script's|public) settings?\b|\bits settings\b", re.I), "property"),
+    (re.compile(r"\b(entity|entity's|entities|script|script's|public) commands?\b|\ba command that\b", re.I), "performs"),
+    (re.compile(r"\bsomething it\s+does\b|\bdoes\s+when told\b", re.I), "performs"),
+]
+
+
 def main() -> int:
     problems: list[str] = []
     pages = sorted(SITE.rglob("*.html"))
@@ -63,6 +74,12 @@ def main() -> int:
         voice = re.search(r"\b(we|we're|we've|us|our|ours|I|I'm|I've|me|my|mine)\b", visible, flags=re.I)
         if voice:
             problems.append(f"{rel}: '{voice.group(0)}': no developer voice; name Leveldot ('Leveldot does…', 'on the Leveldot Discord')")
+        # one word per concept, as in the editor (its ADR-381 table): what an entity announces / performs,
+        # its properties, and a reaction (the when -> do rule)
+        for rx, word in VOCABULARY:
+            hit = rx.search(visible)
+            if hit:
+                problems.append(f"{rel}: '{hit.group(0)}': say {word}, the editor's word")
         if "{{" in text or "TODO" in text:
             problems.append(f"{rel}: unfinished placeholder text")
         if re.search(r"[A-Za-z]:\\\\?Users|@gmail\.com", text):

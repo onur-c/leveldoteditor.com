@@ -18,7 +18,7 @@ Quick keys: Box [[Shift+B]], Plane [[Shift+P]]. **Height** sets where a shape st
 
 ## Modeling
 
-Select something first, then use a tool. Its settings show at the bottom left of the 3D view.
+Select something first, then use a tool. Its values show in a card at the bottom left of the 3D view.
 
 ### Shape
 
@@ -140,14 +140,14 @@ Entities are objects that do something in the game: lights, doors, coins, trigge
   <div class="edge"><span>Leveldot reads it</span></div>
   <div class="node"><p class="node-kicker">In Leveldot</p><p class="node-title">A tile in the Entities drawer</p></div>
   <div class="edge"><span>drag</span></div>
-  <div class="node accent"><p class="node-kicker">In the level</p><p class="node-title">An entity with its settings</p></div>
+  <div class="node accent"><p class="node-kicker">In the level</p><p class="node-title">An entity with its properties</p></div>
 </div>
 
 - Open the **Entities** drawer with [[Shift+A]]. It holds your game's entity types, and a few examples (lights, effects, volumes…) to look at and learn from; use, change or delete them as you like.
-- [[Alt+Enter]] shows the selected entity's settings and events.
-- Make your own entity types and connect entities: [Entities and logic](logic.html) <span class="tag-exp">Experimental</span>.
+- [[Alt+Enter]] shows the selected entity's properties and events.
+- Make your own entity types and add reactions: [Entities and logic](logic.html) <span class="tag-exp">Experimental</span>.
 - What you put under an entity in the Outliner moves with it in the game.
-- **Change Type…** (Entity Details) gives placed entities another type; they keep their place, name and connections.
+- **Change Type…** (Entity Details) gives placed entities another type; they keep their place, name and reactions.
 - A **Physics Body** falls and can be pushed in the game; **Settle** drops it where it comes to rest.
 
 ## Levels
