@@ -3,7 +3,7 @@
 The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveldot-editor); projects from earlier versions open as they are.
 {: .lead }
 
-## 0.279 · December 2026
+## 0.281 · December 2026
 
 <div class="cards three">
   <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
@@ -22,7 +22,7 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 - **Cast Shadow** per object: On, Off, Double-Sided, Shadows Only.
 - **Change Type…** gives placed entities another type and keeps their reactions.
 - **Export as GLB** for selected objects or a prop.
-- Box volumes (Trigger Area, Level Exit, Fog Volume…) have a **Size** with face handles; lights have range and cone handles.
+- Volumes (Trigger Area, Level Exit, Fog Volume…) have a **Size** with face handles, also when their shape is a sphere, capsule or cylinder; lights have range and cone handles.
 - **View → Half Resolution** for big levels; **UI Scale** from 50 % to 200 %.
 
 ### Better
@@ -32,6 +32,7 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 - Imported curved parts come in as quads; textures keep their place through Merge, Mirror and Boolean.
 - Textures stay continuous on curved blockout shapes, hills and across cuts on bent faces.
 - **Bridge** closes two edges that meet at a corner.
+- After **Link Godot Project**, Leveldot reminds you to reload a Godot editor that already has the game open.
 - Cleaner, sharper interface: grid, selection outlines, gizmos, tooltips and dialogs.
 
 ### Fixed
