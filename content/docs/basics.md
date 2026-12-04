@@ -15,9 +15,24 @@
 |---|---|
 | Add or remove | [[Shift+Click]] |
 | Many | Drag a rectangle |
-| Connected faces, or an edge loop | Double-click |
-| Loop, ring | [[L]], [[X]] |
-| All, none | [[Ctrl+A]], [[Alt+A]] |
+| Connected faces (Face Mode), an edge loop (Edge Mode) | Double-click |
+| Only faces on the same plane; add another edge loop | [[Shift+Double-click]] |
+| None | [[Alt+A]] |
+
+<figure class="ui-strip"><img src="../img/ui-selection.jpg" alt="The selection bar: ten buttons for selecting, framing and deleting" width="275" height="32" loading="lazy"><figcaption>The selection bar, on the toolbar</figcaption></figure>
+
+| Left to right | Key | What it does |
+|---|---|---|
+| Select All | [[Ctrl+A]] | Everything in the current mode |
+| Invert | [[Ctrl+I]] | Swaps selected and unselected |
+| Frame | [[F]] | Brings the selection into view |
+| Delete | [[Delete]] | Removes the selection |
+| Grow | [[Ctrl+Numpad Add]] | Adds the neighbours |
+| Shrink | [[Ctrl+Numpad Subtract]] | Drops the border |
+| Connected | [[Shift+L]] | The whole piece of mesh |
+| By Material | [[Shift+G]] | Faces with the same material (Face Mode) |
+| Ring | [[X]] | Across a ring of quads |
+| Loop | [[L]] | Along a loop |
 
 ## Move, rotate, scale
 

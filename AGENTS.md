@@ -81,7 +81,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   (dosya ağacı), `.annotated` (pencere görüntüsü + numaralı `.pin`'ler, altında `ol.legend`),
   `.ui-strip` (uygulamadan kesilmiş küçük arayüz şeridi), `.keycards`, `.cards`. Tema renklerini
   kullanırlar, ikisinde de okunur. Arayüz görüntüleri `site/img/ui-*.jpg`: editörün güncel smoke render'ı
-  `shell-1920.png` ve ondan kesitler (`ui-hotspot-rects.jpg` kullanıcının kendi ekran görüntüsü); `.pin` konumları görüntüdeki yüzde koordinatlarıdır, görüntü değişince güncellenir.
+  `shell-1920.png` ve ondan kesitler (`ui-hotspot-rects.jpg` ve `ui-selection.jpg` kullanıcının kendi ekran görüntüsü); `.pin` konumları görüntüdeki yüzde koordinatlarıdır, görüntü değişince güncellenir.
 - **Ortak üst bar ve alt bilgi** `build.py`'deki `header()` / `footer()`'dadır; ana sayfanın
   kaynağında (`content/index.html`) `<!-- header -->` / `<!-- footer -->` işaretlerinin yerine o yazar. Logonun sağ üstündeki **Alpha** hapı
   orada. Bağlantılar (itch.io, Discord, YouTube) yalnız `build.py` `LINKS`'te ve `content/index.html` gövdesinde;
