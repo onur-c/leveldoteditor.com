@@ -44,7 +44,7 @@ To bake, add a `LightmapGI` to your level scene and click **Bake Lightmaps**. Ba
 | Pixel size for the whole project (0.2 m) | **Level Settings → Lightmap** |
 | See the resolution in 3D | **Overlays → Lightmap Density** |
 
-Physics Bodies, objects set to **Off** and meshes parented under an entity are lit live instead.
+Physics Bodies, objects set to **Off** and meshes parented under an entity (an elevator, a door) get no lightmap. They still take baked light from the `LightmapGI` probes, and lamps light them live.
 
 ## Troubleshooting
 

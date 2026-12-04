@@ -106,7 +106,7 @@ res://
 </tr>
 </tbody>
 </table>
-<p>Physics Bodies, objects set to <strong>Off</strong> and meshes parented under an entity are lit live instead.</p>
+<p>Physics Bodies, objects set to <strong>Off</strong> and meshes parented under an entity (an elevator, a door) get no lightmap. They still take baked light from the <code>LightmapGI</code> probes, and lamps light them live.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
 <details><summary>A level has no scene of its own</summary><p>It is made from <code>examples/level.tscn</code> in your entities folder. Restore it with <strong>Restore Example Entities…</strong> (Leveldot screen → Entities), or fix it if it does not open, then refresh.</p></details>
