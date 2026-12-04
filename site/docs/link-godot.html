@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Link a Godot project · Leveldot Docs</title>
-<meta name="description" content="Leveldot Editor documentation: link a godot project.">
+<title>Link Godot · Leveldot Docs</title>
+<meta name="description" content="Leveldot Editor documentation: link godot.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=b14a412076">
+<link rel="stylesheet" href="../style.css?v=45aa4e3377">
 </head>
 <body class="docs">
 <header class="top">
@@ -28,28 +28,16 @@
 </header>
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
-    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
+    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a>
     <p class="side-title">Level editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
-    <p class="side-title">Godot</p><a href="addon.html">Addon overview</a><a href="link-godot.html" aria-current="page">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
-    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a><a href="logic.html">Logic</a>
+    <p class="side-title">Godot</p><a href="link-godot.html" aria-current="page">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
+    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="logic.html">Logic</a>
     <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
   </nav>
   <main class="doc page-link-godot" id="main">
-    <h1>Link a Godot project</h1>
-    <p class="lead">Link connects your Leveldot project to your Godot game. After that, every save puts your levels into the game.</p>
-<h2 id="link-it-once">Link it (once)</h2>
-<p>You need a Godot game on <strong>Godot 4.4 or later</strong> and a saved Leveldot project.</p>
-<ol>
-<li><strong>Save</strong> the project with <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span>. Link needs a saved project.</li>
-<li><strong>Link:</strong> choose <strong>File → Link Godot Project…</strong> and pick the folder that holds <code>project.godot</code>.</li>
-<li><strong>Open the game in Godot:</strong> <strong>File → Open in Godot</strong>. If it was already open, choose <strong>Project → Reload Current Project</strong> once.</li>
-<li><strong>Make a game scene:</strong> in Godot open the <strong>Leveldot</strong> screen → <strong>Levels</strong>, select your level, press <strong>Create Game Scene…</strong>.</li>
-<li><strong>Add your game:</strong> put your player, enemies and scripts into that scene, never into the generated level.</li>
-</ol>
-<div class="note"><p><strong>What Link changes in your game:</strong> it adds the Leveldot Bridge addon and switches it on, then exports once. Your own scenes and scripts are never changed.</p></div>
-
-<h2 id="after-linking">After linking</h2>
-<p>Once the game is linked, these keys do the rest.</p>
+    <h1>Link Godot</h1>
+    <p class="lead"><strong>File → Link Godot Project…</strong> installs the <strong>Leveldot Bridge</strong> addon in your game and exports your levels. First time? Follow the <a href="index.html#put-it-in-your-game">Quick Start</a>.</p>
+<h2 id="everyday-keys">Everyday keys</h2>
 <table>
 <thead>
 <tr>
@@ -60,42 +48,42 @@
 <tbody>
 <tr>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span></td>
-<td>Saves and exports every level. Godot refreshes them, even in the background.</td>
+<td>Save and export; Godot refreshes by itself</td>
 </tr>
 <tr>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>E</kbd></span></span></td>
-<td>Exports again, without an edit.</td>
+<td>Export only</td>
 </tr>
 <tr>
 <td><span class="keys"><span class="combo"><kbd>F5</kbd></span></span></td>
-<td>Saves, exports and starts the game at the level you are editing.</td>
+<td>Play the current level</td>
 </tr>
 </tbody>
 </table>
-<p>Both programs tell you when the level has arrived: a status button on Godot's top toolbar, and the status bar in Leveldot.</p>
+<p>Uncheck <strong>Export on Save</strong> (top right) if saving should not export.</p>
+<h2 id="where-files-go">Where files go</h2>
+<div class="tree"><pre>
+res://
+├─ addons/leveldot_bridge/
+└─ leveldot/
+   ├─ levels/       <span>your scene per level</span>
+   ├─ entities/     <span>entity types</span>
+   └─ generated/    <span>rebuilt, do not edit</span>
+</pre></div>
+
+<p>Put your player and scripts into the level scene, next to <strong>World</strong>. Keep <code>generated/</code> in version control.</p>
+<h2 id="collision-and-light">Collision and light</h2>
 <ul>
-<li><strong>Save without exporting:</strong> uncheck <strong>Export on Save</strong> at the top right. Save then only saves; <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>E</kbd></span></span> updates the game.</li>
+<li><strong>Details → Collision:</strong> None, Generated Static or Physics Body.</li>
+<li>Steps up to 0.3 m get a hidden slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
+<li>For baked light, add a <code>LightmapGI</code> to your level scene.</li>
 </ul>
-<h2 id="how-it-fits-together">How it fits together</h2>
-<div class="flow">
-  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">You build the level</p><p class="node-text">Rooms, textures, props.</p></div>
-  <div class="edge"><span>Save <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span></span></div>
-  <div class="node"><p class="node-kicker">Your Godot game</p><p class="node-title">The level arrives</p><p class="node-text">Godot refreshes it by itself.</p></div>
-  <div class="edge"><span>Play <span class="keys"><span class="combo"><kbd>F5</kbd></span></span></span></div>
-  <div class="node accent"><p class="node-kicker">Your game scene</p><p class="node-title">You walk through it</p><p class="node-text">With your player and scripts.</p></div>
-</div>
-
-<p>Where the files go in your game: <a href="addon.html#where-files-go">Addon overview</a>.</p>
-<h2 id="common-problems">Common problems</h2>
-<details><summary>“Save the project first”</summary><p>Press <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span>, then link again.</p></details>
-<details><summary>Godot does not react to an export</summary><p>The game must be open in Godot with <strong>Leveldot Bridge</strong> switched on (<strong>Project → Project Settings → Plugins</strong>). Reload the project once after linking, or press <strong>Refresh</strong> on the Leveldot screen.</p></details>
-<details><summary>The level is not in the game</summary><p>Only a scene that contains the level shows it. Make one with <strong>Create Game Scene…</strong>.</p></details>
-<details><summary>Godot is older than 4.4</summary><p>The addon needs Godot 4.4 or later. Open the game in a newer Godot.</p></details>
-
-<p>If Leveldot or Godot shows a message, it says what to fix.</p>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="addon.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Addon overview</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
+<details><summary>The level is not in the game</summary><p>Use <strong>Create Game Scene…</strong> on the Leveldot screen.</p></details>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#link-it-once">Link it (once)</a></li><li><a href="#after-linking">After linking</a></li><li><a href="#how-it-fits-together">How it fits together</a></li><li><a href="#common-problems">Common problems</a></li></ul></aside>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision-and-light">Collision and light</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
 </div>
 <footer class="foot">
   <div class="foot-inner">

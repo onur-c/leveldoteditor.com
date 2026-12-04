@@ -39,7 +39,6 @@ LINKS = {
 GROUPS = [
     ("Getting started", [
         ("index.html", "Quick Start", "quick-start.md"),  # always first: the docs' landing page
-        ("install.html", "Install", "install.md"),
     ]),
     ("Level editor", [
         ("navigation.html", "Navigation", "navigation.md"),
@@ -50,14 +49,12 @@ GROUPS = [
         ("shortcuts.html", "Shortcuts", "shortcuts"),
     ]),
     ("Godot", [
-        ("addon.html", "Addon overview", "addon.md"),
         ("link-godot.html", "Link Godot", "link-godot.md"),
         ("leveldot-screen.html", "Leveldot screen", "leveldot-screen.md"),
     ]),
     ("Experimental", [  # entities and logic: still changing, behind everything else
         ("entities.html", "Entities", "entities.md"),
         ("new-entities.html", "New entities", "new-entities.md"),
-        ("game-code.html", "Game code", "game-code.md"),
         ("logic.html", "Logic", "logic.md"),
     ]),
     ("Releases", [
@@ -65,6 +62,9 @@ GROUPS = [
     ]),
 ]
 PAGES = [page for _, pages in GROUPS for page in pages]
+
+# Published addresses of pages that were merged into another: they forward there.
+REDIRECTS = {"install.html": "index.html", "addon.html": "link-godot.html", "game-code.html": "entities.html"}
 
 # Pages about a part of the app that is still changing: tagged in the sidebar and the title.
 EXPERIMENTAL = {out for group, pages in GROUPS if group == "Experimental" for out, _, _ in pages}
@@ -343,6 +343,19 @@ def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> s
 """
 
 
+def redirect_page(target: str) -> str:
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="0; url={target}">
+<title>Leveldot Docs</title>
+</head>
+<body><a href="{target}">This page has moved.</a></body>
+</html>
+"""
+
+
 def find_source(arg: str | None) -> Path:
     candidates = [arg, os.environ.get("LEVELDOT_EDITOR_REPO")]
     path_file = ROOT / ".source-path"
@@ -387,6 +400,9 @@ def main() -> int:
             title, body, toc = render_content((CONTENT / src).read_text(encoding="utf-8"), known, src)
         (docs / out).write_text(doc_page(i, title, body, toc), encoding="utf-8", newline="\n")
         written.add(out)
+    for old, new in REDIRECTS.items():
+        (docs / old).write_text(redirect_page(new), encoding="utf-8", newline="\n")
+        written.add(old)
     for stale in docs.glob("*.html"):
         if stale.name not in written:
             stale.unlink()

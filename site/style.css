@@ -273,8 +273,7 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
 .doc th, .doc td { text-align: left; vertical-align: middle; padding: 9px 12px; box-shadow: inset 0 -1px 0 var(--line); }
 .doc th { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); font-weight: 600; }
 .doc tbody tr:hover td { background: var(--bg-raised); }
-/* tables of the same kind line up under each other */
-.doc table:has(th:nth-child(3)) { table-layout: fixed; }
+/* tool tables line up under each other; a longer cell still gets its room */
 .doc table:has(th:nth-child(3)) th:nth-child(1) { width: 26%; }
 .doc table:has(th:nth-child(3)) th:nth-child(2) { width: 30%; }
 
@@ -352,6 +351,7 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
 .doc summary:hover { background: var(--fill); border-radius: var(--radius); }
 .doc details[open] summary { background: var(--fill); border-radius: var(--radius) var(--radius) 0 0; }
 .doc details > p { margin: 0; padding: 12px 16px 14px; }
+.doc details > pre { margin: 0; border-radius: 0 0 var(--radius) var(--radius); }
 .doc details table { margin: 0; font-size: 14px; }
 .doc details td:first-child { font-family: var(--mono); white-space: nowrap; }
 
@@ -431,6 +431,7 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
   .doc ol.legend { grid-template-columns: 1fr; }
   .pin { width: 20px; height: 20px; font-size: 11px; box-shadow: 0 0 0 2px rgba(0, 0, 0, .45); }
   .doc table { display: block; overflow-x: auto; }
+  .doc table:has(th:nth-child(3)) th { width: auto !important; }
   .sc .keys { max-width: 50%; }
   .pager { flex-direction: column; }
   .pager a:only-child.pager-prev, .pager a:only-child.pager-next { flex: 1 1 auto; }

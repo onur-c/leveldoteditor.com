@@ -1,6 +1,6 @@
 # Themes
 
-Seven looks. Pick the one you work best in: **Window → Theme**.
+**Window → Theme**
 {: .lead }
 
 <div class="theme-tabs" role="tablist" aria-label="Themes">
@@ -13,6 +13,3 @@ Seven looks. Pick the one you work best in: **Window → Theme**.
 <button type="button" class="theme-tab" role="tab" aria-selected="false" data-src="../img/theme-retro.jpg" data-name="Retro 95">Retro 95</button>
 </div>
 <figure class="theme-shot"><img id="theme-img" src="../img/theme-dark.jpg" alt="The editor in the Leveldot Dark theme" width="1600" height="858"></figure>
-
-- Your choice is remembered for you, not stored in the project.
-- **Window → UI Scale** and **UI Density** set how large and how tight the interface is.

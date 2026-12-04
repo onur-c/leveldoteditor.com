@@ -6,7 +6,7 @@
 <title>New entities · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: new entities.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=b14a412076">
+<link rel="stylesheet" href="../style.css?v=45aa4e3377">
 </head>
 <body class="docs">
 <header class="top">
@@ -28,194 +28,86 @@
 </header>
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
-    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
+    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a>
     <p class="side-title">Level editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
-    <p class="side-title">Godot</p><a href="addon.html">Addon overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
-    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html" aria-current="page">New entities</a><a href="game-code.html">Game code</a><a href="logic.html">Logic</a>
+    <p class="side-title">Godot</p><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
+    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html" aria-current="page">New entities</a><a href="logic.html">Logic</a>
     <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
   </nav>
   <main class="doc page-new-entities" id="main">
     <h1>New entities <span class="tag-exp">Experimental</span></h1>
-    <p class="lead">Entity types are made in Godot. Any 3D scene of your game can be one, with its own script or none, no Leveldot base class.</p>
-<div class="note"><p><strong>Experimental.</strong> Entities are still being developed and not yet proven in many games: expect changes.</p></div>
+    <p class="lead">Any 3D scene can be an entity type. No base class.</p>
+<h2 id="ways-to-make-a-type">Ways to make a type</h2>
+<div class="cards three">
+  <div class="card"><p class="card-title">A scene you have</p><p>Right-click it in Godot → <strong>Use as Leveldot Entity</strong>.</p></div>
+  <div class="card"><p class="card-title">A new one</p><p>Leveldot screen → Entities → <strong>New Entity…</strong> Starts: Empty, Trigger Area, Switch, Prop, Pickup, Light, Particle Effect.</p></div>
+  <div class="card"><p class="card-title">A variant</p><p><strong>New Inherited Scene</strong> from an existing type.</p></div>
+</div>
 
-<h2 id="what-an-entity-is">What an entity is</h2>
-<p>An entity is any 3D scene of your game placed in a level: a chair, a light, a door, a trigger. A scene with no script is an entity too; it just stands where you put it.</p>
-<p>Its root script says what it can do, in plain Godot (no Leveldot base class):</p>
+<p>Then press <strong>Update from Godot</strong> in the Entity Catalog (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>A</kbd></span></span>); the first time it is <strong>Import from Godot…</strong>.</p>
+<h2 id="without-code">Without code</h2>
+<figure class="screen"><img src="../img/godot-entities.jpg" alt="The Entities page: the entity types on the left, the selected type's scene, script, properties and performs on the right" width="1024" height="618" loading="lazy"></figure>
+
 <table>
 <thead>
 <tr>
-<th>In the script</th>
+<th>On the Entities page</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add Node Property…</strong></td>
+<td>exposes a node's value, such as a light's colour</td>
+</tr>
+<tr>
+<td><strong>Use as Box</strong></td>
+<td>a box you size in the level</td>
+</tr>
+<tr>
+<td><strong>Add Component…</strong></td>
+<td>adds a child node's script, such as <code>Health</code></td>
+</tr>
+</tbody>
+</table>
+<p>Defaults come from the scene: set them in the Inspector and save.</p>
+<h2 id="in-the-script">In the script</h2>
+<table>
+<thead>
+<tr>
+<th>GDScript</th>
 <th>In Leveldot</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>@export</code> variable</td>
-<td>a <strong>property</strong>, edited in Details</td>
+<td>property</td>
 </tr>
 <tr>
 <td>public function</td>
-<td>something it <strong>performs</strong> when told</td>
+<td>performs</td>
 </tr>
 <tr>
 <td>signal</td>
-<td>something it <strong>announces</strong>, to start a reaction</td>
+<td>announces</td>
+</tr>
+<tr>
+<td><code>##</code> comment</td>
+<td>help text</td>
+</tr>
+<tr>
+<td><code>const LEVELDOT_CATEGORY</code></td>
+<td>drawer group</td>
+</tr>
+<tr>
+<td><code>@icon</code></td>
+<td>icon, for a type with nothing to draw</td>
 </tr>
 </tbody>
 </table>
-<h2 id="ways-to-make-a-type">Ways to make a type</h2>
-<div class="cards three">
-  <div class="card"><p class="card-title">A scene you have</p><p>Right-click it in the FileSystem dock → <strong>Use as Leveldot Entity</strong>, or <strong>Add Scene…</strong> on the Entities page. It stays where it is.</p></div>
-  <div class="card"><p class="card-title">A new one</p><p>Entities page → <strong>New Entity…</strong>: pick a start, name it, add what you need.</p></div>
-  <div class="card"><p class="card-title">A variant</p><p><strong>New Inherited Scene</strong> from a type's scene (a Red Lamp from a Lamp). It follows its parent.</p></div>
-</div>
-
-<h3 id="starts-of-new-entity">Starts of New Entity…</h3>
-<table>
-<thead>
-<tr>
-<th>Start</th>
-<th>What you get</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Empty</td>
-<td>a node with a placeholder box to replace</td>
-</tr>
-<tr>
-<td>Trigger Area</td>
-<td>a box that announces <code>entered</code> and <code>exited</code></td>
-</tr>
-<tr>
-<td>Switch</td>
-<td>a bulb that performs <code>toggle</code> and announces <code>switched</code></td>
-</tr>
-<tr>
-<td>Prop</td>
-<td>a solid object with a mesh and collision</td>
-</tr>
-<tr>
-<td>Pickup</td>
-<td>announces <code>collected</code> once, then hides</td>
-</tr>
-<tr>
-<td>Light</td>
-<td>a light you can toggle, with its colour, energy and range as properties</td>
-</tr>
-<tr>
-<td>Particle Effect</td>
-<td>particles that perform <code>start</code> and <code>stop</code></td>
-</tr>
-</tbody>
-</table>
-<p>The window shows the scene and script it will write. They are your files from then on.</p>
-<h2 id="bring-it-into-the-editor">Bring it into the editor</h2>
-<div class="flow">
-  <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">Make or change the type</p><p class="node-text">and save.</p></div>
-  <div class="edge"><span>Update from Godot</span></div>
-  <div class="node accent"><p class="node-kicker">In Leveldot</p><p class="node-title">It is in the Entities drawer</p><p class="node-text"><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>A</kbd></span></span></p></div>
-</div>
-
-<p>Open the Entity Catalog (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>A</kbd></span></span>) and press <strong>Update from Godot</strong> (the first time: <strong>Import from Godot…</strong>). Linking a game imports its types for you.</p>
-<h2 id="shape-a-type-in-godot-without-code">Shape a type in Godot, without code</h2>
-<p>The Leveldot screen's <strong>Entities</strong> page in Godot:</p>
-<table>
-<thead>
-<tr>
-<th>Do</th>
-<th>How</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Set a property's default</td>
-<td>Select the scene's root, set the value in the Inspector, save. Every entity that did not change it follows.</td>
-</tr>
-<tr>
-<td>Turn a node's value into a property (a light's colour, a mesh's visibility)</td>
-<td><strong>Add Node Property…</strong></td>
-</tr>
-<tr>
-<td>Give the entity a box you size in the level (a trigger, a fog box)</td>
-<td><strong>Add Node Property…</strong> on the shape's size → <strong>Use as Box</strong></td>
-</tr>
-<tr>
-<td>Add a node's own script (a <code>Health</code> node)</td>
-<td><strong>Add Component…</strong>: what it announces, performs and its properties show as <strong>Health › died</strong></td>
-</tr>
-<tr>
-<td>Make a variant (a Red Lamp from a Lamp)</td>
-<td><strong>New Inherited Scene</strong>: it follows its parent</td>
-</tr>
-<tr>
-<td>Hide a member from the level</td>
-<td>The switch beside it</td>
-</tr>
-</tbody>
-</table>
-<h2 id="what-leveldot-draws">What Leveldot draws</h2>
-<ul>
-<li>The scene's models, lights, collision shapes and markers, in the 3D view and in the drawer's picture.</li>
-<li>The box you click, drop and snap by comes from the collision shapes, else the models.</li>
-<li>A type with nothing to draw can have an icon: <code>@icon("res://icons/spawn.svg")</code> at the top of its script.</li>
-<li>Not drawn: a scene inside it that has its own script, what a script builds when the game runs, animation.</li>
-</ul>
-<h2 id="write-the-script">Write the script</h2>
-<p>The root script is ordinary Godot code. Leveldot reads it without running it.</p>
-<table>
-<thead>
-<tr>
-<th>You write</th>
-<th>Leveldot reads it as</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>signal powered_up</code></td>
-<td>something it announces, with no value</td>
-</tr>
-<tr>
-<td><code>signal fuel_changed(litres: float)</code></td>
-<td>something it announces, with one value</td>
-</tr>
-<tr>
-<td><code>func add_fuel(litres: float) -&gt; void</code></td>
-<td>something it performs, with one value</td>
-</tr>
-<tr>
-<td><code>func shut_down() -&gt; bool</code></td>
-<td>something it performs that may refuse: return <code>false</code></td>
-</tr>
-<tr>
-<td><code>@export var capacity := 20.0</code></td>
-<td>a property; <code>@export_range</code> gives it a min and max</td>
-</tr>
-<tr>
-<td><code>@export var mode: Mode</code> (an enum)</td>
-<td>a property you pick by name</td>
-</tr>
-<tr>
-<td><code>@export_file("*.ogg")</code></td>
-<td>a property with <strong>Browse…</strong> for a file of the game</td>
-</tr>
-<tr>
-<td><code>## Pours fuel in.</code> above a member</td>
-<td>the help text Leveldot shows for it</td>
-</tr>
-<tr>
-<td><code>const LEVELDOT_CATEGORY := "Machines"</code></td>
-<td>the group it is filed under in the drawer</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>A signal or a function takes <strong>at most one value</strong>, typed: <code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code> or <code>Vector3</code>. A property can also be a <code>Color</code>.</li>
-<li>Names that start with <code>_</code> stay private: Leveldot does not offer them.</li>
-</ul>
+<p>Signals and functions take at most one value (<code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code>, <code>Vector3</code>). Return <code>false</code> from a function to refuse. Names starting with <code>_</code> stay private.</p>
 <h2 id="example-a-generator">Example: a generator</h2>
-<p>A generator that needs fuel before the lights come back on.</p>
 <pre><code class="language-gdscript">## A generator. Fill it up and it powers the room.
 extends Node3D
 
@@ -248,10 +140,9 @@ func shut_down() -&gt; bool:
     fuel_changed.emit(_fuel)
     return true
 </code></pre>
-<p>After <strong>Update from Godot</strong>, the Generator is in the drawer under <strong>Machines</strong>, with <strong>capacity</strong> in its properties. To connect it to other entities, see <a href="logic.html#example-the-generator">Logic</a>.</p>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="entities.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Entities</span></a><a class="pager-next" href="game-code.html"><span><small>Next</small>Game code</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="entities.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Entities</span></a><a class="pager-next" href="logic.html"><span><small>Next</small>Logic</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#what-an-entity-is">What an entity is</a></li><li><a href="#ways-to-make-a-type">Ways to make a type</a></li><li><a href="#bring-it-into-the-editor">Bring it into the editor</a></li><li><a href="#shape-a-type-in-godot-without-code">Shape a type in Godot, without code</a></li><li><a href="#what-leveldot-draws">What Leveldot draws</a></li><li><a href="#write-the-script">Write the script</a></li><li><a href="#example-a-generator">Example: a generator</a></li></ul></aside>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#ways-to-make-a-type">Ways to make a type</a></li><li><a href="#without-code">Without code</a></li><li><a href="#in-the-script">In the script</a></li><li><a href="#example-a-generator">Example: a generator</a></li></ul></aside>
 </div>
 <footer class="foot">
   <div class="foot-inner">

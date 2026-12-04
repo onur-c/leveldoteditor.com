@@ -19,16 +19,13 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 | `README.md` | kullanıcı için: nasıl çalıştırılır, nasıl kullanılır |
 | `docs/HANDOFF.md` | şu anki durum, doğrulanmayanlar, bekleyen istekler (değiştirilir, eklenmez) |
 | `docs/DECISIONS.md` | kararlar ve nedenleri (ADR) |
-| `content/docs/install.md` | site sayfası kaynağı: Install (`site/docs/install.html`) |
-| `content/docs/link-godot.md` | site sayfası kaynağı: Link Godot |
-| `content/docs/navigation.md` | site sayfası kaynağı: Navigation (ekran, Outliner / Details, kamera, arama, level'lar) |
+| `content/docs/link-godot.md` | site sayfası kaynağı: Link Godot (tuşlar, dosyaların yeri, collision, sorunlar) |
+| `content/docs/navigation.md` | site sayfası kaynağı: Navigation (ekran, kamera, Outliner / Details, arama, level'lar) |
 | `content/docs/basics.md` | site sayfası kaynağı: Basics (seçim, dönüşüm, geri alma) |
-| `content/docs/entities.md` | site sayfası kaynağı: Entities (editörde yerleştirme ve düzenleme) |
+| `content/docs/entities.md` | site sayfası kaynağı: Entities (deneysel: yerleştirme, level geçişi, oyun kodu) |
 | `content/docs/themes.md` | site sayfası kaynağı: Themes (tema görüntüleri) |
-| `content/docs/addon.md` | site sayfası kaynağı: Addon overview (ne yapar, dosyalar nereye gider) |
-| `content/docs/leveldot-screen.md` | site sayfası kaynağı: The Leveldot screen (Godot'taki dört sayfa) |
-| `content/docs/new-entities.md` | site sayfası kaynağı: New entities (entity tipi yapma yolları, betik) |
-| `content/docs/game-code.md` | site sayfası kaynağı: Game code (oyun kodundan level'a erişim) |
+| `content/docs/leveldot-screen.md` | site sayfası kaynağı: Leveldot screen (Godot'taki Levels ve Settings sayfaları) |
+| `content/docs/new-entities.md` | site sayfası kaynağı: New entities (deneysel: tip yapma yolları, betik) |
 | `content/docs/tools.md` | site sayfası kaynağı: Modeling (`tools.html`: blockout, mesh araçları, prop, kontrol) |
 | `content/docs/texturing.md` | site sayfası kaynağı: Texturing and UV (materyal, UV, hotspot, decal, shader) |
 | `content/docs/quick-start.md` | site sayfası kaynağı: Quick Start (`site/docs/index.html`, dokümanlarda hep ilk sayfa; indirmeden Godot oyun sahnesine adımlar) |
@@ -61,6 +58,11 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 
 - **Repo herkese açık.** Yerel yol, kullanıcı adı, e-posta, editörün özel kaynak kodu buraya girmez
   (`check_site.py` sayfalarda yerel yol ve e-posta arar). Editör reposunun yeri yalnız git-ignored `.source-path`'te.
+- **Kısa yaz, okuyana güven** (kullanıcı, 2026-12-04: sayfalar şişkindi, "yours / whose" gibi ibareler
+  anlamsız): sayfa yalnız ne yapılacağını ve tuşunu söyler. Başlığı tekrar eden giriş cümlesi, okuyanın
+  zaten bildiği şey, güvence cümlesi ("hiçbir şeye dokunulmaz", "senin dosyan"), aynı bilgiyi yineleyen
+  diyagram, kart ya da not yok; bir bilgi tek sayfada. Yeni sayfa açmadan önce var olana ekle. Birleştirilen
+  sayfanın eski adresi `build.py` `REDIRECTS`'e yazılır.
 - **Doküman sayfaları** `content/docs/*.md`'den üretilir (`site/docs/*.html` elle düzenlenmez). Yazım:
   İngilizce, sade; her bölüm başlıklı, kısa maddeler / tablolar, üst üste uzun paragraf yok. Anlatılan şey
   editörün kılavuzunda (editör reposu `docs/MANUAL.md`, `LINK-GODOT.md`, `godot-addon/README.md`) olandır; site onu kısaltır,
@@ -84,8 +86,8 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   2026-12-04: deneyseller ve yeterince sınanmadılar). Ana sayfada özellik kartı, ekran görüntüsü ve giriş
   metni onları anlatmaz; yalnız özelliklerin altında tek satırlık `.tag-exp` "Experimental" notu durur.
   Dokümanlarda Entities, New entities, Game code ve Logic kenar çubuğunun **Experimental** grubundadır
-  (Changelog'dan hemen önce; `build.py` `EXPERIMENTAL` o gruptan çıkar), sayfa başlığı etiket ve başta
-  "gelişiyor" notu taşır. Level / Godot sayfaları onlara yalnız kısa, "experimental" işaretli bağlantı verir.
+  (Changelog'dan hemen önce; `build.py` `EXPERIMENTAL` o gruptan çıkar), sayfa başlığı etiket taşır (ayrıca
+  uzun "gelişiyor" notu yok). Level / Godot sayfaları onlara yalnız kısa, "experimental" işaretli bağlantı verir.
 - **Öncelik yukarıda** (kullanıcı, 2026-11-26): her sayfada en çok gereken önce gelir. Ana sayfa:
   tanıtım → Get started → özellikler (önce modelleme, UV, texturing) → görüntüler → topluluk. Dokümanlarda adımlar diyagram ve
   ayrıntıdan önce; deneysel bölümler en sonda. Kısayol kartları `build.py` `CARD_ORDER`, kart içi

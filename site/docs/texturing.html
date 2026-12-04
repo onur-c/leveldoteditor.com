@@ -6,7 +6,7 @@
 <title>Texturing and UV · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: texturing and uv.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=b14a412076">
+<link rel="stylesheet" href="../style.css?v=45aa4e3377">
 </head>
 <body class="docs">
 <header class="top">
@@ -28,16 +28,15 @@
 </header>
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
-    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
+    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a>
     <p class="side-title">Level editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html" aria-current="page">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
-    <p class="side-title">Godot</p><a href="addon.html">Addon overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
-    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a><a href="logic.html">Logic</a>
+    <p class="side-title">Godot</p><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
+    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="logic.html">Logic</a>
     <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
   </nav>
   <main class="doc page-texturing" id="main">
     <h1>Texturing and UV</h1>
-    <p class="lead">Materials go straight onto faces in the 3D view, and their UVs are laid out there too.</p>
-<figure class="screen"><img src="../img/shot-hotspot.jpg" alt="A blocky concrete level textured from a hotspot atlas, with the material and UV controls on the left" width="1600" height="850" loading="lazy"><figcaption>61 faces textured from one atlas in one step.</figcaption></figure>
+    <figure class="screen"><img src="../img/shot-hotspot.jpg" alt="A blocky concrete level textured from a hotspot atlas, with the material and UV controls on the left" width="1600" height="850" loading="lazy"><figcaption>61 faces textured from one atlas in one step.</figcaption></figure>
 
 <h2 id="materials">Materials</h2>
 <table>
@@ -49,32 +48,25 @@
 </thead>
 <tbody>
 <tr>
-<td>Open the Material Browser</td>
+<td>Material Browser</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>M</kbd></span></span></td>
 </tr>
 <tr>
-<td>Add materials: blank, from images, from texture sets, the blockout set</td>
-<td>Material Browser → <strong>Create</strong></td>
+<td>New material from an image</td>
+<td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>I</kbd></span></span>, or drop the image</td>
 </tr>
 <tr>
-<td>Make a material from an image</td>
-<td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>I</kbd></span></span>, or drop the image on the window</td>
-</tr>
-<tr>
-<td>Apply the active material</td>
+<td>Apply</td>
 <td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></span></td>
 </tr>
 <tr>
-<td>Pick a face's material</td>
+<td>Pick from a face</td>
 <td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>Right-click</kbd></span></span></td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>Blockout Set:</strong> nine prototype materials, to judge scale before the real textures exist.</li>
-<li><strong>Texture Sets:</strong> choose a folder; each colour image with its normal, roughness, metallic, emission or height maps becomes one material.</li>
-</ul>
-<h2 id="place-textures-on-faces">Place textures on faces</h2>
+<p><strong>Create</strong> in the browser also adds texture sets (colour, normal, roughness…) and nine blockout materials.</p>
+<h2 id="uvs">UVs</h2>
 <table>
 <thead>
 <tr>
@@ -84,85 +76,52 @@
 </thead>
 <tbody>
 <tr>
-<td>Continue a texture across an edge (<strong>Wrap</strong>)</td>
+<td>Wrap across an edge</td>
 <td><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Right-click</kbd></span></span></td>
 </tr>
 <tr>
-<td>Carry a texture along a strip, such as an arch or a pipe (<strong>Flow</strong>)</td>
-<td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>Right-click</kbd></span></span> the next face; keep the button down to go on</td>
+<td>Flow along an arch or pipe</td>
+<td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>Right-click</kbd></span></span></td>
 </tr>
 <tr>
-<td>Fit the texture to a face</td>
+<td>Fit to face</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>Num 5</kbd></span></span></td>
 </tr>
 <tr>
-<td>Align the texture to the grid</td>
+<td>Align to grid</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>G</kbd></span></span></td>
 </tr>
 <tr>
-<td>Copy and paste a face's UV</td>
+<td>Copy, paste</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>C</kbd></span></span>, <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>V</kbd></span></span></td>
 </tr>
 <tr>
-<td>Reset the UV</td>
+<td>Reset</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>F</kbd></span></span></td>
 </tr>
 <tr>
-<td>Show a UV checker to judge stretching</td>
+<td>UV checker</td>
 <td><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>U</kbd></span></span></td>
 </tr>
 </tbody>
 </table>
-<ul>
-<li><strong>UV pad</strong> (Tools panel → <strong>Surface</strong>): drag inside to shift, drag a corner or scroll to resize, drag the ring to turn. <strong>Lock</strong> keeps the pixel ratio.</li>
-<li><strong>Treat Faces as One</strong> fits the whole selection together.</li>
-<li><strong>UV Editor</strong> (Texture menu): opens with each face's current placement, for corner-by-corner work.</li>
-</ul>
+<p>For finer work, drag on the <strong>UV pad</strong> under <strong>Surface</strong>, or open the <strong>UV Editor</strong> from the Texture menu.</p>
 <h2 id="hotspot-atlases">Hotspot atlases</h2>
-<p>One picture holds many pieces: walls, trims, panels. Leveldot picks a rectangle that suits the size of each face.</p>
-<table>
-<thead>
-<tr>
-<th>Do</th>
-<th>How</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Draw the rectangles of a texture</td>
-<td>Texture → <strong>Hotspot Rectangles…</strong></td>
-</tr>
-<tr>
-<td>Texture the selection from the atlas</td>
-<td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>H</kbd></span></span></td>
-</tr>
-<tr>
-<td>Give every face its own rectangle</td>
-<td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span></td>
-</tr>
-</tbody>
-</table>
+<p>Mark the pieces of a trim sheet with <strong>Texture → Hotspot Rectangles…</strong>. <span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>H</kbd></span></span> then fits the selection to a matching piece; <span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span> does it face by face.</p>
 <h2 id="decals-and-vertex-colours">Decals and vertex colours</h2>
-<ul>
-<li><strong>Draw Decal:</strong> drag a rectangle on a face; the active material becomes a stain, poster, sign or crack.</li>
-<li><strong>Vertex Colour</strong> (Texture menu): paints colours that multiply the material, for tint and fake shade.</li>
-</ul>
+<p><strong>Draw Decal</strong> stamps the active material onto a face. <strong>Vertex Colour</strong> (Texture menu) paints tint and shade.</p>
 <h2 id="godot-materials-and-shaders">Godot materials and shaders</h2>
+<p>In the Material Browser's Details:</p>
 <ul>
-<li><strong>Game Material:</strong> a material can use a saved Godot material (<code>.tres</code>) from your game: Material Browser → Details. Godot puts it on the level as it is.</li>
-<li><strong>Cast Shadow</strong> (Details → Rendering): On, Off (a ceiling that should not darken the room), Double-Sided or Shadows Only.</li>
+<li><strong>Game Material</strong> uses a <code>.tres</code> material of your game.</li>
+<li><strong>Shader → Choose…</strong> uses a <code>.gdshader</code> of your game. Its uniforms become fields, previewed live. Press <strong>Refresh</strong> after editing the file.</li>
 </ul>
-<h3 id="your-own-shader">Your own shader</h3>
-<p>A material can be drawn with a <code>.gdshader</code> from your linked Godot game.</p>
-<ol>
-<li>Put the shader in your game, for example <code>res://shaders/water.gdshader</code>.</li>
-<li>In the Material Browser (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>M</kbd></span></span>), select a material (or make one: <strong>Create → Blank Material</strong>), then <strong>Details → Shader → Choose…</strong> and pick the file.</li>
-<li>Each <code>uniform</code> gets a field: colour, slider, number, vector or texture. The 3D view shows the shader as you change them.</li>
-<li>Save: Godot gets your shader with your values.</li>
-</ol>
-<p>After you edit the shader file, press <strong>Refresh</strong> in the Material Browser. <strong>Clear</strong> goes back to the material's picture.</p>
-<p>Example: water with waves and a moving noise texture.</p>
-<pre><code class="language-glsl">shader_type spatial;
+<p>Only <code>spatial</code> shaders. Ones that read the screen or depth, or use global uniforms, show up in the game but not in Leveldot.</p>
+<h2 id="your-own-shader">Your own shader</h2>
+<figure class="shader-demo"><img src="../img/shader-water.gif" alt="A box drawn with the water shader in the Leveldot 3D view" width="1160" height="870" loading="lazy"><figcaption>The water shader on a box, live in Leveldot.</figcaption></figure>
+
+<details><summary>The water shader's code</summary>
+<pre><code>shader_type spatial;
 
 uniform vec4 shallow_color : source_color = vec4(0.2, 0.7, 0.8, 1.0);
 uniform vec4 deep_color : source_color = vec4(0.02, 0.15, 0.3, 1.0);
@@ -181,19 +140,11 @@ void fragment() {
     ALBEDO = mix(deep_color.rgb, shallow_color.rgb, n);
     ROUGHNESS = roughness_value;
     METALLIC = 0.0;
-}
-</code></pre>
-<figure class="shader-demo"><img src="../img/shader-water.gif" alt="A box drawn with the water shader in the Leveldot 3D view" width="1160" height="870" loading="lazy"><figcaption>The water shader on a box, live in Leveldot.</figcaption></figure>
-
-<p><strong>Limitations right now:</strong></p>
-<ul>
-<li>Only <code>shader_type spatial</code> (3D surfaces).</li>
-<li>The shader file must be inside the linked game. A texture field takes an image from the game too.</li>
-<li>A shader that uses global uniforms, the screen or depth texture, or an <code>#include</code> Leveldot cannot find is not used: the material's picture shows instead, and Validation (<span class="keys"><span class="combo"><kbd>F8</kbd></span></span>) says why.</li>
-</ul>
+}</code></pre>
+</details>
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="tools.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Modeling</span></a><a class="pager-next" href="themes.html"><span><small>Next</small>Themes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#materials">Materials</a></li><li><a href="#place-textures-on-faces">Place textures on faces</a></li><li><a href="#hotspot-atlases">Hotspot atlases</a></li><li><a href="#decals-and-vertex-colours">Decals and vertex colours</a></li><li><a href="#godot-materials-and-shaders">Godot materials and shaders</a></li></ul></aside>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#materials">Materials</a></li><li><a href="#uvs">UVs</a></li><li><a href="#hotspot-atlases">Hotspot atlases</a></li><li><a href="#decals-and-vertex-colours">Decals and vertex colours</a></li><li><a href="#godot-materials-and-shaders">Godot materials and shaders</a></li><li><a href="#your-own-shader">Your own shader</a></li></ul></aside>
 </div>
 <footer class="foot">
   <div class="foot-inner">

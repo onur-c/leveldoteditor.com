@@ -1,51 +1,38 @@
-# Link a Godot project
+# Link Godot
 
-Link connects your Leveldot project to your Godot game. After that, every save puts your levels into the game.
+**File → Link Godot Project…** installs the **Leveldot Bridge** addon in your game and exports your levels. First time? Follow the [Quick Start](index.html#put-it-in-your-game).
 {: .lead }
 
-## Link it (once)
-
-You need a Godot game on **Godot 4.4 or later** and a saved Leveldot project.
-
-1. **Save** the project with [[Ctrl+S]]. Link needs a saved project.
-2. **Link:** choose **File → Link Godot Project…** and pick the folder that holds `project.godot`.
-3. **Open the game in Godot:** **File → Open in Godot**. If it was already open, choose **Project → Reload Current Project** once.
-4. **Make a game scene:** in Godot open the **Leveldot** screen → **Levels**, select your level, press **Create Game Scene…**.
-5. **Add your game:** put your player, enemies and scripts into that scene, never into the generated level.
-
-<div class="note"><p><strong>What Link changes in your game:</strong> it adds the Leveldot Bridge addon and switches it on, then exports once. Your own scenes and scripts are never changed.</p></div>
-
-## After linking
-
-Once the game is linked, these keys do the rest.
+## Everyday keys
 
 | Key | What happens |
 |---|---|
-| [[Ctrl+S]] | Saves and exports every level. Godot refreshes them, even in the background. |
-| [[Ctrl+E]] | Exports again, without an edit. |
-| [[F5]] | Saves, exports and starts the game at the level you are editing. |
+| [[Ctrl+S]] | Save and export; Godot refreshes by itself |
+| [[Ctrl+E]] | Export only |
+| [[F5]] | Play the current level |
 
-Both programs tell you when the level has arrived: a status button on Godot's top toolbar, and the status bar in Leveldot.
+Uncheck **Export on Save** (top right) if saving should not export.
 
-- **Save without exporting:** uncheck **Export on Save** at the top right. Save then only saves; [[Ctrl+E]] updates the game.
+## Where files go
 
-## How it fits together
+<div class="tree"><pre>
+res://
+├─ addons/leveldot_bridge/
+└─ leveldot/
+   ├─ levels/       <span>your scene per level</span>
+   ├─ entities/     <span>entity types</span>
+   └─ generated/    <span>rebuilt, do not edit</span>
+</pre></div>
 
-<div class="flow">
-  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">You build the level</p><p class="node-text">Rooms, textures, props.</p></div>
-  <div class="edge"><span>Save [[Ctrl+S]]</span></div>
-  <div class="node"><p class="node-kicker">Your Godot game</p><p class="node-title">The level arrives</p><p class="node-text">Godot refreshes it by itself.</p></div>
-  <div class="edge"><span>Play [[F5]]</span></div>
-  <div class="node accent"><p class="node-kicker">Your game scene</p><p class="node-title">You walk through it</p><p class="node-text">With your player and scripts.</p></div>
-</div>
+Put your player and scripts into the level scene, next to **World**. Keep `generated/` in version control.
 
-Where the files go in your game: [Addon overview](addon.html#where-files-go).
+## Collision and light
 
-## Common problems
+- **Details → Collision:** None, Generated Static or Physics Body.
+- Steps up to 0.3 m get a hidden slope, so a plain `CharacterBody3D` walks up stairs.
+- For baked light, add a `LightmapGI` to your level scene.
 
-<details><summary>“Save the project first”</summary><p>Press [[Ctrl+S]], then link again.</p></details>
-<details><summary>Godot does not react to an export</summary><p>The game must be open in Godot with <strong>Leveldot Bridge</strong> switched on (<strong>Project → Project Settings → Plugins</strong>). Reload the project once after linking, or press <strong>Refresh</strong> on the Leveldot screen.</p></details>
-<details><summary>The level is not in the game</summary><p>Only a scene that contains the level shows it. Make one with <strong>Create Game Scene…</strong>.</p></details>
-<details><summary>Godot is older than 4.4</summary><p>The addon needs Godot 4.4 or later. Open the game in a newer Godot.</p></details>
+## Troubleshooting
 
-If Leveldot or Godot shows a message, it says what to fix.
+<details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
+<details><summary>The level is not in the game</summary><p>Use <strong>Create Game Scene…</strong> on the Leveldot screen.</p></details>

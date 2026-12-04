@@ -56,6 +56,8 @@ def main() -> int:
         parsed[p.resolve()] = page
     for p, page in parsed.items():
         rel = p.relative_to(SITE.resolve()).as_posix()
+        if rel.removeprefix("docs/") in build.REDIRECTS:
+            continue
         text = p.read_text(encoding="utf-8")
         prefix = "../" * rel.count("/")
         expected_header = build.header(prefix, "home" if rel == "index.html" else "docs")

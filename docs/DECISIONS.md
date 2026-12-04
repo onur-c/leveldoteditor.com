@@ -41,3 +41,9 @@ Entities and logic are experimental and not battle-tested; the level editor, 3D 
 are what Leveldot should be judged by (user, 2026-12-04). The home page describes the latter and keeps one
 tagged line for entities and logic. Texturing and UV got its own docs page. Every entity and logic page sits
 in an Experimental group at the end of the sidebar. Replaces the page grouping of ADR-003.
+
+## ADR-005 — Fewer, shorter doc pages (2026-12-04)
+
+The docs read as bloated and explained the obvious (user, 2026-12-04). Pages say what to do and which key,
+trusting the reader. Install merged into Quick Start, the addon overview into Link Godot and Game code into
+Entities; the old addresses forward (`build.py` `REDIRECTS`) so published links keep working.
