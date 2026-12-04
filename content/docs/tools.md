@@ -14,6 +14,7 @@ Quick keys: Box [[Shift+B]], Plane [[Shift+P]]. **Height** sets where a shape st
 **Draw on** chooses where a shape starts: the surface under the mouse, or the grid.
 
 - **Spline** draws along points you click: **Flat** (a road), **Wall** (with Height and Thickness) or **Pipe** (a pipe or half pipe). Switch on the tool card or in Details.
+- **Stairs:** set **Step Height** or **Steps**. **Turn** is the total angle: 0° gives a straight, solid flight; any other turn a spiral, open underneath, with **Inner Radius** for the opening.
 - **Draw Grid** (Create menu) draws a flat plane cut into cells; set **X segments** and **Z segments** on the tool card, or turn the wheel while dragging. Shape it with [Proportional editing](basics.html#proportional-editing).
 
 <figure class="clip"><video src="../img/spline-shapes.mp4" poster="../img/spline-shapes.jpg" width="1280" height="424" autoplay muted loop playsinline preload="metadata" aria-label="Drawing a spline in Leveldot and switching it between Flat, Wall and Pipe, with an Arc"></video><figcaption>One spline as Flat, Wall and Pipe; Arc bends the pipe into a half pipe.</figcaption></figure>
@@ -52,7 +53,7 @@ Select something first, then use a tool. Its values show in a card at the bottom
 |---|---|---|
 | Bridge | [[Shift+C]] | Joins two rows of edges with faces |
 | Fill Hole | [[Ctrl+F]] | Closes an opening; in Vertex Mode, makes a face through the selected corners |
-| Merge vertices | [[Alt+M]] | In Vertex Mode: at the centre, into the first or last picked vertex, or by distance |
+| Merge vertices | [[Alt+M]] | In Vertex Mode: at the centre, into the first or last picked vertex, or by distance (Weld, with a Merge Distance) |
 | Merge Objects | [[M]] | Joins objects into one |
 | Boolean difference | [[Ctrl+Minus / Ctrl+Shift+Numpad Subtract]] | Cuts one object out of another |
 | Mirror | [[Shift+Z]] | Mirrors objects (X; Y and Z in the menu) |

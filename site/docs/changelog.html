@@ -41,7 +41,7 @@
   <main class="doc page-changelog" id="main">
     <h1>Changelog</h1>
     <p class="lead">The latest version first. Download it on <a href="https://onur-c.itch.io/leveldot-editor">itch.io</a>; projects from earlier versions open as they are.</p>
-<h2 id="0281-december-2026">0.281 · December 2026</h2>
+<h2 id="0289-december-2026">0.289 · December 2026</h2>
 <div class="cards three">
   <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
   <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="basics.html#outliner-and-details">How</a></p></div>
@@ -51,7 +51,11 @@
 <h3 id="new">New</h3>
 <ul>
 <li>Entities now live in your game as ordinary scenes.</li>
+<li><strong>Autoloads in reactions:</strong> switch on a game singleton in Godot (Leveldot screen → <strong>Autoloads</strong>); levels hear what it announces and tell it to perform something (<strong>Level Logic → Game</strong>).</li>
+<li><strong>Remap Property…</strong> moves the stored values of a property you renamed in Godot.</li>
 <li><strong>Spline:</strong> Flat, <strong>Wall</strong> (Height, Thickness) or <strong>Pipe</strong>.</li>
+<li><strong>Stairs:</strong> set <strong>Steps</strong> directly; <strong>Turn</strong> curves the flight into a spiral.</li>
+<li><strong>Weld</strong> has a <strong>Merge Distance</strong> on its tool card.</li>
 <li><strong>Make Face:</strong> <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F</kbd></span></span> in Vertex Mode makes a face through the selected corners.</li>
 <li><strong>Loop and ring selection</strong> (<span class="keys"><span class="combo"><kbd>L</kbd></span></span>, <span class="keys"><span class="combo"><kbd>X</kbd></span></span>) follows a cylinder's rim and stops at openings; <span class="keys"><span class="combo"><kbd>Shift</kbd></span></span> + double-click adds an edge loop.</li>
 <li><strong>Extrude with the gizmo:</strong> hold <span class="keys"><span class="combo"><kbd>Shift</kbd></span></span> as you start a Move, Rotate or Scale drag in Face or Edge Mode.</li>
@@ -65,6 +69,9 @@
 <h3 id="better">Better</h3>
 <ul>
 <li>Godot shows each entity's real scene inside the level, and its lights bake with <strong>Bake Lightmaps</strong>.</li>
+<li>The 3D view draws particles with the settings their scene saves, and a scene's lights follow the colour, energy and visibility you set on the entity.</li>
+<li>Shader sliders and number drags show in the 3D view while you drag.</li>
+<li><strong>Paste UV</strong> carries the copied face's look, also from the UV Editor or an atlas.</li>
 <li>Project files are much smaller for big imported models.</li>
 <li>Imported curved parts come in as quads; textures keep their place through Merge, Mirror and Boolean.</li>
 <li>Textures stay continuous on curved blockout shapes, hills and across cuts on bent faces.</li>
@@ -76,6 +83,7 @@
 <ul>
 <li>Slice and Cut work on concave faces (an L or U shape).</li>
 <li>Fill Hole closes any opening, whichever way the faces around it point.</li>
+<li>Unevenly scaled decals no longer vanish as the camera turns.</li>
 <li>Refresh in Godot never leaves a level half updated.</li>
 <li>Many save, recovery and undo edge cases.</li>
 </ul>
@@ -137,7 +145,7 @@
 <p>The first public alpha.</p>
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Entities and logic</span></a></nav>
   </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0281-december-2026">0.281 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0289-december-2026">0.289 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
 </div>
 <footer class="foot">
   <div class="foot-inner">

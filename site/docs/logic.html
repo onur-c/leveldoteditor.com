@@ -161,6 +161,9 @@
 </tr>
 </tbody>
 </table>
+<ul>
+<li>Renamed a property in Godot? After <strong>Update from Godot</strong>, <strong>Remap Property…</strong> in Entity Details moves the stored values to the new name.</li>
+</ul>
 <h2 id="connect-entities-experimental">Connect entities <span class="tag-exp">Experimental</span></h2>
 <p>Logic is made of <strong>reactions</strong>: "when this happens, do this". A trigger turns on a light, a button opens a door.</p>
 <table>
@@ -195,6 +198,7 @@
 </table>
 <ul>
 <li>Your Godot code can talk to an entity too: <strong>Entity Details → Events → Copy Game Code</strong> copies the lines to use.</li>
+<li>Your game's <strong>autoloads</strong> can take part: switch one on in Godot (Leveldot screen → <strong>Autoloads</strong>). Reactions then hear what it announces and tell it to perform something (<strong>Level Logic → Game</strong>, or <strong>Do → Tell the game</strong>).</li>
 </ul>
 <h2 id="write-the-script">Write the script</h2>
 <p>The root script is ordinary Godot code. Leveldot reads it without running it.</p>

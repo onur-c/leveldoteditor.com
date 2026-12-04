@@ -70,6 +70,8 @@ The Leveldot screen's **Entities** page in Godot:
 | Edit the selected entity's properties and events | [[Alt+Enter]] |
 | Write every entity's name above it | [[Alt+Shift+N]] |
 
+- Renamed a property in Godot? After **Update from Godot**, **Remap Property…** in Entity Details moves the stored values to the new name.
+
 ## Connect entities <span class="tag-exp">Experimental</span>
 
 Logic is made of **reactions**: "when this happens, do this". A trigger turns on a light, a button opens a door.
@@ -83,6 +85,7 @@ Logic is made of **reactions**: "when this happens, do this". A trigger turns on
 | See the reactions as a graph | [[Alt+G]] |
 
 - Your Godot code can talk to an entity too: **Entity Details → Events → Copy Game Code** copies the lines to use.
+- Your game's **autoloads** can take part: switch one on in Godot (Leveldot screen → **Autoloads**). Reactions then hear what it announces and tell it to perform something (**Level Logic → Game**, or **Do → Tell the game**).
 
 ## Write the script
 

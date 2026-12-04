@@ -3,7 +3,7 @@
 The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveldot-editor); projects from earlier versions open as they are.
 {: .lead }
 
-## 0.281 · December 2026
+## 0.289 · December 2026
 
 <div class="cards three">
   <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
@@ -14,7 +14,11 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 ### New
 
 - Entities now live in your game as ordinary scenes.
+- **Autoloads in reactions:** switch on a game singleton in Godot (Leveldot screen → **Autoloads**); levels hear what it announces and tell it to perform something (**Level Logic → Game**).
+- **Remap Property…** moves the stored values of a property you renamed in Godot.
 - **Spline:** Flat, **Wall** (Height, Thickness) or **Pipe**.
+- **Stairs:** set **Steps** directly; **Turn** curves the flight into a spiral.
+- **Weld** has a **Merge Distance** on its tool card.
 - **Make Face:** [[Ctrl+F]] in Vertex Mode makes a face through the selected corners.
 - **Loop and ring selection** ([[L]], [[X]]) follows a cylinder's rim and stops at openings; [[Shift]] + double-click adds an edge loop.
 - **Extrude with the gizmo:** hold [[Shift]] as you start a Move, Rotate or Scale drag in Face or Edge Mode.
@@ -28,6 +32,9 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 ### Better
 
 - Godot shows each entity's real scene inside the level, and its lights bake with **Bake Lightmaps**.
+- The 3D view draws particles with the settings their scene saves, and a scene's lights follow the colour, energy and visibility you set on the entity.
+- Shader sliders and number drags show in the 3D view while you drag.
+- **Paste UV** carries the copied face's look, also from the UV Editor or an atlas.
 - Project files are much smaller for big imported models.
 - Imported curved parts come in as quads; textures keep their place through Merge, Mirror and Boolean.
 - Textures stay continuous on curved blockout shapes, hills and across cuts on bent faces.
@@ -39,6 +46,7 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 
 - Slice and Cut work on concave faces (an L or U shape).
 - Fill Hole closes any opening, whichever way the faces around it point.
+- Unevenly scaled decals no longer vanish as the camera turns.
 - Refresh in Godot never leaves a level half updated.
 - Many save, recovery and undo edge cases.
 
