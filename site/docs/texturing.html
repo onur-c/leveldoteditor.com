@@ -107,7 +107,37 @@
 </table>
 <p>For finer work, drag on the <strong>UV pad</strong> under <strong>Surface</strong>, or open the <strong>UV Editor</strong> from the Texture menu.</p>
 <h2 id="hotspot-atlases">Hotspot atlases</h2>
-<p>Mark the pieces of a trim sheet with <strong>Texture → Hotspot Rectangles…</strong>. <span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>H</kbd></span></span> then fits the selection to a matching piece; <span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span> does it face by face.</p>
+<p>A trim sheet holds many pieces in one texture: panels, trims, frames. Mark the pieces once, and Leveldot picks the right one for each face.</p>
+<figure class="screen"><img src="../img/ui-hotspot-rects.jpg" alt="The Hotspot Rectangles window: a rusty metal trim sheet divided into numbered rectangles, with the list and the selected rectangle's settings on the right" width="1102" height="792" loading="lazy"><figcaption>36 pieces marked on one 2048 px sheet.</figcaption></figure>
+
+<h3 id="mark-the-pieces">Mark the pieces</h3>
+<p>With the material active, open <strong>Texture → Hotspot Rectangles…</strong>.</p>
+<ul>
+<li>Drag on the texture to draw a rectangle, or start from a <strong>Grid Pattern</strong>.</li>
+<li><strong>May turn 90° to fit:</strong> switch off for pieces that must stay upright.</li>
+<li><strong>Repeats along its length:</strong> for a strip across the whole texture; long faces repeat it.</li>
+<li><strong>Save as Preset…</strong> keeps the layout for other sheets.</li>
+</ul>
+<h3 id="apply-them">Apply them</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>H</kbd></span></span></td>
+<td>Touching faces on one plane share one piece</td>
+</tr>
+<tr>
+<td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span></td>
+<td>Every face gets its own</td>
+</tr>
+</tbody>
+</table>
+<p>Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner.</p>
 <h2 id="decals-and-vertex-colours">Decals and vertex colours</h2>
 <p><strong>Draw Decal</strong> stamps the active material onto a face. <strong>Vertex Colour</strong> (Texture menu) paints tint and shade.</p>
 <h2 id="godot-materials-and-shaders">Godot materials and shaders</h2>

@@ -29,7 +29,27 @@ For finer work, drag on the **UV pad** under **Surface**, or open the **UV Edito
 
 ## Hotspot atlases
 
-Mark the pieces of a trim sheet with **Texture → Hotspot Rectangles…**. [[Shift+H]] then fits the selection to a matching piece; [[Shift+F]] does it face by face.
+A trim sheet holds many pieces in one texture: panels, trims, frames. Mark the pieces once, and Leveldot picks the right one for each face.
+
+<figure class="screen"><img src="../img/ui-hotspot-rects.jpg" alt="The Hotspot Rectangles window: a rusty metal trim sheet divided into numbered rectangles, with the list and the selected rectangle's settings on the right" width="1102" height="792" loading="lazy"><figcaption>36 pieces marked on one 2048 px sheet.</figcaption></figure>
+
+### Mark the pieces
+
+With the material active, open **Texture → Hotspot Rectangles…**.
+
+- Drag on the texture to draw a rectangle, or start from a **Grid Pattern**.
+- **May turn 90° to fit:** switch off for pieces that must stay upright.
+- **Repeats along its length:** for a strip across the whole texture; long faces repeat it.
+- **Save as Preset…** keeps the layout for other sheets.
+
+### Apply them
+
+| Key | Result |
+|---|---|
+| [[Shift+H]] | Touching faces on one plane share one piece |
+| [[Shift+F]] | Every face gets its own |
+
+Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner.
 
 ## Decals and vertex colours
 
