@@ -34,6 +34,8 @@
 | Ring | [[X]] | Across a ring of quads |
 | Loop | [[L]] | Along a loop |
 
+With one face selected, the mouse steers [[L]]: point near the face's top or bottom edge and the loop runs up and down, near its left or right edge and it runs sideways.
+
 ## Move, rotate, scale
 
 <figure class="ui-strip"><img src="../img/ui-transform.jpg" alt="The Move, Rotate and Scale buttons W, E, R on the toolbar" width="142" height="34" loading="lazy"><figcaption>On the toolbar</figcaption></figure>
