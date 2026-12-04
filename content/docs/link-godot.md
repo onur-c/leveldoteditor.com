@@ -26,11 +26,25 @@ res://
 
 The level scene comes with an example **Player**: swap in yours and add your scripts next to **World**. Keep `generated/` in version control.
 
-## Collision and light
+## Collision
 
 - **Details → Collision:** None, Generated Static or Physics Body.
 - Low steps (up to 0.3 m by default) get a hidden slope, so a plain `CharacterBody3D` walks up stairs.
-- For baked light, add a `LightmapGI` to your level scene.
+
+## Lightmaps
+
+Every export gives the level's meshes their lightmap UVs (UV2), so there is nothing to unwrap. A flat wall split into faces stays one rectangle, smooth-shaded pipes and arches unroll into strips, and hills are one piece.
+
+To bake, add a `LightmapGI` to your level scene and click **Bake Lightmaps**. Bake again after the level changes.
+
+| Do | In Leveldot |
+|---|---|
+| Sharper or coarser light on an object | **Details → Rendering → Lightmap**: ×0.25 to ×8 |
+| Leave an object out of the bake | the same row: **Off** |
+| Pixel size for the whole project (0.2 m) | **Level Settings → Lightmap** |
+| See the resolution in 3D | **Overlays → Lightmap Density** |
+
+Physics Bodies, objects set to **Off** and meshes parented under an entity are lit live instead.
 
 ## Troubleshooting
 

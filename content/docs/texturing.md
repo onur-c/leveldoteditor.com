@@ -27,6 +27,8 @@
 
 For finer work, drag on the **UV pad** under **Surface**, or open the **UV Editor** from the Texture menu.
 
+Lightmap UVs (UV2) are made for you on export: [Lightmaps](link-godot.html#lightmaps).
+
 ## Hotspot atlases
 
 A trim sheet holds many pieces in one texture: panels, trims, frames. Mark the pieces once, and Leveldot picks the right one for each face.

@@ -72,18 +72,47 @@ res://
 </pre></div>
 
 <p>The level scene comes with an example <strong>Player</strong>: swap in yours and add your scripts next to <strong>World</strong>. Keep <code>generated/</code> in version control.</p>
-<h2 id="collision-and-light">Collision and light</h2>
+<h2 id="collision">Collision</h2>
 <ul>
 <li><strong>Details → Collision:</strong> None, Generated Static or Physics Body.</li>
 <li>Low steps (up to 0.3 m by default) get a hidden slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
-<li>For baked light, add a <code>LightmapGI</code> to your level scene.</li>
 </ul>
+<h2 id="lightmaps">Lightmaps</h2>
+<p>Every export gives the level's meshes their lightmap UVs (UV2), so there is nothing to unwrap. A flat wall split into faces stays one rectangle, smooth-shaded pipes and arches unroll into strips, and hills are one piece.</p>
+<p>To bake, add a <code>LightmapGI</code> to your level scene and click <strong>Bake Lightmaps</strong>. Bake again after the level changes.</p>
+<table>
+<thead>
+<tr>
+<th>Do</th>
+<th>In Leveldot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sharper or coarser light on an object</td>
+<td><strong>Details → Rendering → Lightmap</strong>: ×0.25 to ×8</td>
+</tr>
+<tr>
+<td>Leave an object out of the bake</td>
+<td>the same row: <strong>Off</strong></td>
+</tr>
+<tr>
+<td>Pixel size for the whole project (0.2 m)</td>
+<td><strong>Level Settings → Lightmap</strong></td>
+</tr>
+<tr>
+<td>See the resolution in 3D</td>
+<td><strong>Overlays → Lightmap Density</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Physics Bodies, objects set to <strong>Off</strong> and meshes parented under an entity are lit live instead.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
 <details><summary>A level has no scene of its own</summary><p>It is made from <code>examples/level.tscn</code> in your entities folder. Restore it with <strong>Restore Example Entities…</strong> (Leveldot screen → Entities), or fix it if it does not open, then refresh.</p></details>
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision-and-light">Collision and light</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision">Collision</a></li><li><a href="#lightmaps">Lightmaps</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
 </div>
 <footer class="foot">
   <div class="foot-inner">
