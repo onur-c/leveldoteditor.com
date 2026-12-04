@@ -25,3 +25,12 @@ manual and nothing it does not. To keep them from drifting, every key is written
 build stops on a key the editor's `SHORTCUTS.md` does not have; the Shortcuts page itself stays fully
 generated from that file. The tutorial is not on the site (it lives in the app, Help → Tutorial).
 Trade-off: a renamed menu or changed behaviour is not caught automatically, only keys.
+
+## ADR-003 — Docs grouped by Editor and Godot addon; themes live in the docs (2026-12-04)
+
+A flat list of pages did not say which side of the workflow a page belongs to, and the addon had one page
+(user, 2026-12-04). The sidebar has four groups (Getting started, Editor, Godot addon, Releases), pages are
+split by what the reader is doing (navigating, modelling, placing entities; using the Leveldot screen,
+making entity types, writing game code), and the theme gallery moved from the home page to a Themes page.
+The addon pages also draw on the addon's own README. The in-app tutorial named in ADR-002 no longer
+exists: the app's Help menu opens these docs.

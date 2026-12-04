@@ -39,19 +39,7 @@ Both programs tell you when the level has arrived: a status button on Godot's to
   <div class="node accent"><p class="node-kicker">Your game scene</p><p class="node-title">You walk through it</p><p class="node-text">With your player and scripts.</p></div>
 </div>
 
-## Where files go
-
-<div class="tree"><pre>
-res://
-├─ addons/leveldot_bridge/      <span>the addon (Leveldot keeps it up to date)</span>
-└─ leveldot/
-   ├─ generated/                <span>written by Leveldot, never edit</span>
-   │  └─ levels/&lt;level&gt;/        <span>world.glb, generated_world.tscn</span>
-   ├─ entities/                 <span>your entity types</span>
-   └─ levels/                   <span>your game scenes</span>
-</pre></div>
-
-Keep your own scenes and scripts outside `generated/`.
+Where the files go in your game: [Addon overview](addon.html#where-files-go).
 
 ## Common problems
 

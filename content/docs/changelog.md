@@ -6,8 +6,8 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 ## 0.289 · December 2026
 
 <div class="cards three">
-  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
-  <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="basics.html#outliner-and-details">How</a></p></div>
+  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="new-entities.html#ways-to-make-a-type">How</a></p></div>
+  <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="navigation.html#outliner-and-details">How</a></p></div>
   <div class="card"><p class="card-title">Edit imported models</p><p><strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model. <a href="tools.html#props">How</a></p></div>
 </div>
 
@@ -53,7 +53,7 @@ The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveld
 ## 0.220 · November 2026
 
 <div class="cards three">
-  <div class="card"><p class="card-title">Collections</p><p>Folders in the Outliner that nest. In Godot each one is a node with its objects under it. <a href="basics.html#outliner-and-details">How</a></p></div>
+  <div class="card"><p class="card-title">Collections</p><p>Folders in the Outliner that nest. In Godot each one is a node with its objects under it. <a href="navigation.html#outliner-and-details">How</a></p></div>
   <div class="card"><p class="card-title">Merge vertices</p><p>[[Alt+M]] in Vertex Mode: at the centre, into the first or last picked vertex, or by distance. <a href="tools.html#join-and-copy">How</a></p></div>
   <div class="card"><p class="card-title">Prop pivots</p><p>Move a prop's pivot to a corner, its centre or its bottom; every copy of the model follows. <a href="tools.html#props">How</a></p></div>
 </div>

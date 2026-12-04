@@ -6,7 +6,7 @@
 <title>Changelog · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: changelog.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=9ab74a7f68">
+<link rel="stylesheet" href="../style.css?v=9bc03dd094">
 </head>
 <body class="docs">
 <header class="top">
@@ -28,23 +28,18 @@
 </header>
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
-    <p class="side-title">Documentation</p>
-    <a href="index.html">Quick Start</a>
-    <a href="install.html">Install</a>
-    <a href="link-godot.html">Link Godot</a>
-    <a href="basics.html">Basics</a>
-    <a href="tools.html">Tools</a>
-    <a href="shortcuts.html">Shortcuts</a>
-    <a href="logic.html">Entities and logic <span class="tag-exp">Experimental</span></a>
-    <a href="changelog.html" aria-current="page">Changelog</a>
+    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
+    <p class="side-title">Editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Tools</a><a href="entities.html">Entities</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a><a href="logic.html">Logic <span class="tag-exp">Experimental</span></a>
+    <p class="side-title">Godot addon</p><a href="addon.html">Overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a>
+    <p class="side-title">Releases</p><a href="changelog.html" aria-current="page">Changelog</a>
   </nav>
   <main class="doc page-changelog" id="main">
     <h1>Changelog</h1>
     <p class="lead">The latest version first. Download it on <a href="https://onur-c.itch.io/leveldot-editor">itch.io</a>; projects from earlier versions open as they are.</p>
 <h2 id="0289-december-2026">0.289 · December 2026</h2>
 <div class="cards three">
-  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="logic.html#make-your-own-entity-type">How</a></p></div>
-  <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="basics.html#outliner-and-details">How</a></p></div>
+  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="new-entities.html#ways-to-make-a-type">How</a></p></div>
+  <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="navigation.html#outliner-and-details">How</a></p></div>
   <div class="card"><p class="card-title">Edit imported models</p><p><strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model. <a href="tools.html#props">How</a></p></div>
 </div>
 
@@ -89,7 +84,7 @@
 </ul>
 <h2 id="0220-november-2026">0.220 · November 2026</h2>
 <div class="cards three">
-  <div class="card"><p class="card-title">Collections</p><p>Folders in the Outliner that nest. In Godot each one is a node with its objects under it. <a href="basics.html#outliner-and-details">How</a></p></div>
+  <div class="card"><p class="card-title">Collections</p><p>Folders in the Outliner that nest. In Godot each one is a node with its objects under it. <a href="navigation.html#outliner-and-details">How</a></p></div>
   <div class="card"><p class="card-title">Merge vertices</p><p><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>M</kbd></span></span> in Vertex Mode: at the centre, into the first or last picked vertex, or by distance. <a href="tools.html#join-and-copy">How</a></p></div>
   <div class="card"><p class="card-title">Prop pivots</p><p>Move a prop's pivot to a corner, its centre or its bottom; every copy of the model follows. <a href="tools.html#props">How</a></p></div>
 </div>
@@ -143,7 +138,7 @@
 </ul>
 <h2 id="0195-november-2026">0.195 · November 2026</h2>
 <p>The first public alpha.</p>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Entities and logic</span></a></nav>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="game-code.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Game code</span></a></nav>
   </main>
   <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0289-december-2026">0.289 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
 </div>
@@ -159,6 +154,6 @@
     </nav>
   </div>
 </footer>
-<script src="../docs.js?v=671ac3d521"></script>
+<script src="../docs.js?v=fc08802ab9"></script>
 </body>
 </html>

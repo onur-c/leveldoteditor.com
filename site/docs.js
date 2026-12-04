@@ -1,5 +1,31 @@
-// Documentation pages: the shortcut filter and the "On this page" highlight.
+// Documentation pages: the theme switcher, the shortcut filter and the "On this page" highlight.
 (function () {
+  var themeImg = document.getElementById("theme-img");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".theme-tab"));
+
+  // ---- theme switcher
+  function showTheme(tab) {
+    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+    var src = tab.getAttribute("data-src");
+    themeImg.src = src;
+    themeImg.alt = "The editor in the " + tab.getAttribute("data-name") + " theme";
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { showTheme(tab); });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      var next = tabs[(i + step + tabs.length) % tabs.length];
+      next.focus();
+      showTheme(next);
+      e.preventDefault();
+    });
+  });
+  // the other theme pictures load once the page is idle, so a switch is instant
+  window.addEventListener("load", function () {
+    tabs.forEach(function (t) { new Image().src = t.getAttribute("data-src"); });
+  });
+
   var input = document.getElementById("filter");
   if (input) {
     var unbound = document.getElementById("show-unbound");

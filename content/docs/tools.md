@@ -134,36 +134,6 @@ void fragment() {
 - **Export as GLB:** right-click a prop tile, or select objects and use **File → Export Selection as GLB…**, for Blender or other tools.
 - **Pivot:** [[P]] on a prop's corner, edge or surface puts the pivot there, [[Ctrl+P]] keeps it. **Edit → Object Pivot to Centre / Bottom Centre** does the same for its box. Every copy of the model gets it.
 
-## Entities
-
-Entities are objects that do something in the game: lights, doors, coins, triggers, effects.
-
-<div class="flow">
-  <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">Any 3D scene of your game</p></div>
-  <div class="edge"><span>Leveldot reads it</span></div>
-  <div class="node"><p class="node-kicker">In Leveldot</p><p class="node-title">A tile in the Entities drawer</p></div>
-  <div class="edge"><span>drag</span></div>
-  <div class="node accent"><p class="node-kicker">In the level</p><p class="node-title">An entity with its properties</p></div>
-</div>
-
-- Open the **Entities** drawer with [[Shift+A]]. It holds your game's entity types, and a few examples (lights, effects, volumes…) to look at and learn from; use, change or delete them as you like.
-- [[Alt+Enter]] shows the selected entity's properties and events.
-- Make your own entity types and add reactions: [Entities and logic](logic.html) <span class="tag-exp">Experimental</span>.
-- What you put under an entity in the Outliner moves with it in the game.
-- **Change Type…** (Entity Details) gives placed entities another type; they keep their place, name and reactions.
-- A **Physics Body** falls and can be pushed in the game; **Settle** drops it where it comes to rest.
-
-## Levels
-
-<div class="flow">
-  <div class="node"><p class="node-kicker">Level</p><p class="node-title">Hall</p><p class="node-text">Player Start · Level Exit</p></div>
-  <div class="edge"><span>the player walks into the exit</span></div>
-  <div class="node accent"><p class="node-kicker">Level</p><p class="node-title">Cellar</p><p class="node-text">Player Start</p></div>
-</div>
-
-- A project holds many levels. Switch with the level picker on top of the Outliner, or [[Ctrl+PageUp]] and [[Ctrl+PageDown]].
-- A **Player Start** says where the player appears; a **Level Exit** sends them to another level.
-
 ## Check your level
 
 | Do | Key |

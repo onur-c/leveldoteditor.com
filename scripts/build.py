@@ -35,17 +35,33 @@ LINKS = {
     "youtube": "https://www.youtube.com/@LeveldotEditor",
 }
 
-# (output file, nav label, source: a file in content/docs or "shortcuts")
-PAGES = [
-    ("index.html", "Quick Start", "quick-start.md"),  # always first: the docs' landing page
-    ("install.html", "Install", "install.md"),
-    ("link-godot.html", "Link Godot", "link-godot.md"),
-    ("basics.html", "Basics", "basics.md"),
-    ("tools.html", "Tools", "tools.md"),
-    ("shortcuts.html", "Shortcuts", "shortcuts"),
-    ("logic.html", "Entities and logic", "logic.md"),
-    ("changelog.html", "Changelog", "changelog.md"),  # always last
+# The sidebar's groups: (heading, [(output file, nav label, source: a file in content/docs or "shortcuts")])
+GROUPS = [
+    ("Getting started", [
+        ("index.html", "Quick Start", "quick-start.md"),  # always first: the docs' landing page
+        ("install.html", "Install", "install.md"),
+    ]),
+    ("Editor", [
+        ("navigation.html", "Navigation", "navigation.md"),
+        ("basics.html", "Basics", "basics.md"),
+        ("tools.html", "Tools", "tools.md"),
+        ("entities.html", "Entities", "entities.md"),
+        ("themes.html", "Themes", "themes.md"),
+        ("shortcuts.html", "Shortcuts", "shortcuts"),
+        ("logic.html", "Logic", "logic.md"),
+    ]),
+    ("Godot addon", [
+        ("addon.html", "Overview", "addon.md"),
+        ("link-godot.html", "Link Godot", "link-godot.md"),
+        ("leveldot-screen.html", "Leveldot screen", "leveldot-screen.md"),
+        ("new-entities.html", "New entities", "new-entities.md"),
+        ("game-code.html", "Game code", "game-code.md"),
+    ]),
+    ("Releases", [
+        ("changelog.html", "Changelog", "changelog.md"),  # always last
+    ]),
 ]
+PAGES = [page for _, pages in GROUPS for page in pages]
 
 # Pages about a part of the app that is still changing: tagged in the sidebar and the title.
 EXPERIMENTAL = {"logic.html"}
@@ -273,8 +289,11 @@ def render_content(text: str, known: set[str] | None, name: str) -> tuple[str, s
 def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> str:
     out = PAGES[index][0]
     current = ' aria-current="page"'
-    side = "\n    ".join(f'<a href="{o}"{current if o == out else ""}>{html.escape(l)}{EXP_TAG if o in EXPERIMENTAL else ""}</a>'
-                           for o, l, _ in PAGES)
+    side = "\n    ".join(
+        f'<p class="side-title">{html.escape(group)}</p>' + "".join(
+            f'<a href="{o}"{current if o == out else ""}>{html.escape(l)}{EXP_TAG if o in EXPERIMENTAL else ""}</a>'
+            for o, l, _ in pages)
+        for group, pages in GROUPS)
     on_page = "".join(f'<li><a href="#{i}">{html.escape(n)}</a></li>' for i, n in toc)
     toc_block = (f'<aside class="toc"><p class="toc-title">On this page</p><ul>{on_page}</ul></aside>'
                  if toc and out != "shortcuts.html" else "")
@@ -285,7 +304,7 @@ def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> s
     if index + 1 < len(PAGES):
         o, l, _ = PAGES[index + 1]
         pager.append(f'<a class="pager-next" href="{o}"><span><small>Next</small>{html.escape(l)}</span>{icon("arrow-right")}</a>')
-    wide = " wide" if out == "shortcuts.html" else ""
+    wide = " wide" if out in ("shortcuts.html", "themes.html") else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -300,7 +319,6 @@ def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> s
 {header("../", "docs")}
 <div class="docs-layout{wide}">
   <nav class="sidebar" aria-label="Documentation">
-    <p class="side-title">Documentation</p>
     {side}
   </nav>
   <main class="doc page-{out.removesuffix('.html')}" id="main">

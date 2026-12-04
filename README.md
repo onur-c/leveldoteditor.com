@@ -6,7 +6,8 @@ Leveldot Editor'ün tanıtım ve dokümantasyon sitesi: <https://leveldoteditor.
 ## Kullanım
 
 - **Site:** ana sayfa kısa tanıtım, ekran görüntüleri ve itch.io / Discord / YouTube bağlantıları;
-  **Docs** Install, Link Godot, Basics, Tools ve Shortcuts sayfaları.
+  **Docs** dört başlık altında: başlangıç (Quick Start, Install), editör (gezinme, temeller, araçlar,
+  entity'ler, temalar, kısayollar, deneysel mantık), Godot addon'u ve Changelog.
 - **Metni değiştirmek:** sayfaların kaynağı `content/docs/*.md`; sonra `python scripts/build.py`.
   Kısayol sayfası editörün kısayol listesinden kendiliğinden üretilir; editörde bir tuş değişince yalnız
   `build.py` çalıştırılır. `master`'a gelen her değişiklik birkaç dakika içinde yayında olur.

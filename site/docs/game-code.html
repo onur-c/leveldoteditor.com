@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your game code · Leveldot Docs</title>
+<meta name="description" content="Leveldot Editor documentation: your game code.">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css?v=9bc03dd094">
+</head>
+<body class="docs">
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html" aria-label="Leveldot home, alpha">
+      <picture>
+        <source srcset="../img/logo-light.png" media="(prefers-color-scheme: light)">
+        <img src="../img/logo-dark.png" alt="Leveldot" width="144" height="31">
+      </picture>
+      <span class="pill" aria-hidden="true">Alpha</span>
+    </a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="nav-link" href="../docs/index.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg><span>Docs</span></a>
+      <a class="nav-link" href="https://discord.gg/e3CdgVQxp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5C7 5.2 9 4.6 12 4.6s5 .6 7 1.9c1.4 2.6 2 5.4 1.8 8.6-1.6 1.5-3.4 2.5-5.3 3l-1.1-1.9M5 6.5C3.6 9.1 3 11.9 3.2 15.1c1.6 1.5 3.4 2.5 5.3 3l1.1-1.9M7.5 16c2.9 1.3 6.1 1.3 9 0"/><circle cx="9.2" cy="12" r="1.1"/><circle cx="14.8" cy="12" r="1.1"/></svg><span>Discord</span></a>
+      <a class="nav-link" href="https://www.youtube.com/@LeveldotEditor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7V9.3Z"/></svg><span>YouTube</span></a>
+      <a class="button primary small" href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>Download</span></a>
+    </nav>
+  </div>
+</header>
+<div class="docs-layout">
+  <nav class="sidebar" aria-label="Documentation">
+    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
+    <p class="side-title">Editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Tools</a><a href="entities.html">Entities</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a><a href="logic.html">Logic <span class="tag-exp">Experimental</span></a>
+    <p class="side-title">Godot addon</p><a href="addon.html">Overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a><a href="new-entities.html">New entities</a><a href="game-code.html" aria-current="page">Game code</a>
+    <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
+  </nav>
+  <main class="doc page-game-code" id="main">
+    <h1>Your game code</h1>
+    <p class="lead">Reach a level's objects, entities and signals from your own scripts.</p>
+<h2 id="find-things-in-a-level">Find things in a level</h2>
+<p>Look them up in the level scene's <code>_ready</code> or later, and check for <code>null</code>. Here <code>World</code> is the level inside your scene.</p>
+<pre><code class="language-gdscript">func _ready() -&gt; void:
+    var index := $World.get_node_or_null(&quot;LeveldotIndex&quot;)
+    if index == null:
+        return
+    var lift: Node3D = index.find_entity(&quot;Lift&quot;)       # the entity named &quot;Lift&quot;
+    var coins: Array = index.find_entities(&quot;Coin&quot;)     # every entity named &quot;Coin&quot;
+</code></pre>
+<ul>
+<li>A rename in Leveldot breaks a lookup by name. For one entity prefer its id: <strong>Entity Details → Events → Copy Game Code</strong> copies ready lines.</li>
+<li>Never edit the generated scene; keep your nodes in your own level scene.</li>
+</ul>
+<h2 id="moving-between-levels">Moving between levels</h2>
+<p>Two short scripts in <code>res://leveldot/entities/examples/</code> are the whole level flow, yours to read and change:</p>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>level_exit.gd</code></td>
+<td>changes to the exit's <code>scene</code> when the player walks in</td>
+</tr>
+<tr>
+<td><code>player_start.gd</code></td>
+<td>puts the player (group <code>player</code>) on the right start</td>
+</tr>
+</tbody>
+</table>
+<p>Something that must outlive a level change, such as a score, is your code's: an autoload or a <code>static var</code>.</p>
+<h2 id="autoloads">Autoloads</h2>
+<p>Show a singleton on the Leveldot screen's <a href="leveldot-screen.html#autoloads">Autoloads</a> page. Reactions then hear what it announces (its signals) and tell it to perform something (its public functions).</p>
+<h2 id="after-every-refresh">After every refresh</h2>
+<p>An <strong>After Refresh Script</strong> runs a step of your own after each refresh, such as baking navigation. <strong>Settings → New…</strong> on the Leveldot screen writes the start of one.</p>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="new-entities.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>New entities</span></a><a class="pager-next" href="changelog.html"><span><small>Next</small>Changelog</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+  </main>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#find-things-in-a-level">Find things in a level</a></li><li><a href="#moving-between-levels">Moving between levels</a></li><li><a href="#autoloads">Autoloads</a></li><li><a href="#after-every-refresh">After every refresh</a></li></ul></aside>
+</div>
+<footer class="foot">
+  <div class="foot-inner">
+    <img src="../img/icon.png" alt="" width="24" height="24">
+    <span>Leveldot Editor, a level editor for Godot 4. Alpha: things still change.</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://discord.gg/e3CdgVQxp" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.youtube.com/@LeveldotEditor" target="_blank" rel="noopener">YouTube</a>
+      <a href="../docs/index.html">Docs</a>
+    </nav>
+  </div>
+</footer>
+<script src="../docs.js?v=fc08802ab9"></script>
+</body>
+</html>

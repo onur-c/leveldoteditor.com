@@ -1,32 +1,6 @@
-// Home page: screenshots open large on the page (never navigate away), and the theme switcher.
+// Home page: screenshots open large on the page (never navigate away).
 (function () {
   var box = document.getElementById("lightbox");
-  var themeImg = document.getElementById("theme-img");
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".theme-tab"));
-
-  // ---- theme switcher
-  function showTheme(tab) {
-    tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
-    var src = tab.getAttribute("data-src");
-    themeImg.src = src;
-    themeImg.alt = "The editor in the " + tab.getAttribute("data-name") + " theme";
-    themeImg.parentNode.setAttribute("href", src);
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { showTheme(tab); });
-    tab.addEventListener("keydown", function (e) {
-      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!step) return;
-      var next = tabs[(i + step + tabs.length) % tabs.length];
-      next.focus();
-      showTheme(next);
-      e.preventDefault();
-    });
-  });
-  // the other theme pictures load once the page is idle, so a switch is instant
-  window.addEventListener("load", function () {
-    tabs.forEach(function (t) { new Image().src = t.getAttribute("data-src"); });
-  });
 
   // ---- lightbox
   if (!box || typeof box.showModal !== "function") return;  // old browser: links open the picture
@@ -35,10 +9,7 @@
   var list = [];
   var at = 0;
 
-  function items(link) {
-    if (link.closest(".theme-shot")) {
-      return tabs.map(function (t) { return { src: t.getAttribute("data-src"), caption: t.getAttribute("data-name") }; });
-    }
+  function items() {
     return Array.prototype.slice.call(document.querySelectorAll(".shots .zoom")).map(function (a) {
       var fc = a.parentNode.querySelector("figcaption");
       return { src: a.getAttribute("href"), caption: fc ? fc.textContent : "" };
@@ -53,7 +24,7 @@
   document.querySelectorAll(".zoom").forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      list = items(a);
+      list = items();
       var href = a.getAttribute("href");
       var i = list.findIndex(function (x) { return x.src === href; });
       show(i < 0 ? 0 : i);

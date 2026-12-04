@@ -1,6 +1,6 @@
 # Handoff
 
-> Updated: 2026-11-26 · Verified against: live site · Status: idle
+> Updated: 2026-12-04 · Verified against: CI and headless renders · Status: idle
 
 Current state only; replace, never append. History is `git log`, reasons are in DECISIONS.md.
 
@@ -8,14 +8,16 @@ Current state only; replace, never append. History is `git log`, reasons are in 
 
 - Live at `https://leveldoteditor.com` (GitHub Pages, HTTPS enforced, certificate until 2027-02-24, renewed
   by GitHub). `www` and the old `onur-c.github.io/leveldoteditor.com/` redirect to it.
-- Docs short and hand-written (ADR-002): Install, Link Godot, Basics (annotated app screenshots, Caps
-  Lock snapping), Tools (Shape / Cut / Join tables, texture, props, entities, movers, physics), Shortcuts
-  (cheat sheet from the editor's SHORTCUTS.md). Logic is marked Experimental and kept short.
+- Docs short and hand-written (ADR-002), grouped in the sidebar (ADR-003): Getting started; Editor
+  (Navigation, Basics, Tools, Entities, Themes, Shortcuts, Logic); Godot addon (Overview, Link Godot,
+  Leveldot screen, New entities, Game code); Releases (Changelog). Logic is marked Experimental.
 
 ## Not verified
 
-- Rendering checked with headless Edge (1440 px dark and light, 390 px in iframes). Not seen on a real
-  phone, Safari or Firefox.
+- Rendering checked with headless Edge (1440 px dark, 390 px in iframes). Not seen on a real phone, Safari
+  or Firefox; the new pages were not looked at in the light theme.
+- Public builds older than app 0.290.0 still open an in-app manual on F1, while the site says F1 opens the
+  docs. The next Changelog entry should say that Help → Open Docs replaced the in-app manual and tutorial.
 
 ## Open requests
 

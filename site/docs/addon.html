@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addon overview · Leveldot Docs</title>
+<meta name="description" content="Leveldot Editor documentation: addon overview.">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css?v=9bc03dd094">
+</head>
+<body class="docs">
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="../index.html" aria-label="Leveldot home, alpha">
+      <picture>
+        <source srcset="../img/logo-light.png" media="(prefers-color-scheme: light)">
+        <img src="../img/logo-dark.png" alt="Leveldot" width="144" height="31">
+      </picture>
+      <span class="pill" aria-hidden="true">Alpha</span>
+    </a>
+    <nav class="top-nav" aria-label="Site">
+      <a class="nav-link" href="../docs/index.html" aria-current="page"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg><span>Docs</span></a>
+      <a class="nav-link" href="https://discord.gg/e3CdgVQxp" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5C7 5.2 9 4.6 12 4.6s5 .6 7 1.9c1.4 2.6 2 5.4 1.8 8.6-1.6 1.5-3.4 2.5-5.3 3l-1.1-1.9M5 6.5C3.6 9.1 3 11.9 3.2 15.1c1.6 1.5 3.4 2.5 5.3 3l1.1-1.9M7.5 16c2.9 1.3 6.1 1.3 9 0"/><circle cx="9.2" cy="12" r="1.1"/><circle cx="14.8" cy="12" r="1.1"/></svg><span>Discord</span></a>
+      <a class="nav-link" href="https://www.youtube.com/@LeveldotEditor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="m10.2 9.3 4.6 2.7-4.6 2.7V9.3Z"/></svg><span>YouTube</span></a>
+      <a class="button primary small" href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>Download</span></a>
+    </nav>
+  </div>
+</header>
+<div class="docs-layout">
+  <nav class="sidebar" aria-label="Documentation">
+    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
+    <p class="side-title">Editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Tools</a><a href="entities.html">Entities</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a><a href="logic.html">Logic <span class="tag-exp">Experimental</span></a>
+    <p class="side-title">Godot addon</p><a href="addon.html" aria-current="page">Overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a>
+    <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
+  </nav>
+  <main class="doc page-addon" id="main">
+    <h1>Addon overview</h1>
+    <p class="lead"><strong>Leveldot Bridge</strong> is the Godot plugin that brings your levels into your game.</p>
+<div class="flow">
+  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">Exports the level</p></div>
+  <div class="edge"><span>Save <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span></span></div>
+  <div class="node accent"><p class="node-kicker">Leveldot Bridge, in Godot</p><p class="node-title">Builds the level scene</p></div>
+  <div class="edge"><span>it reads your scenes back</span></div>
+  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">Offers your entity types</p></div>
+</div>
+
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li>Builds each exported level as a Godot scene: meshes, materials, collision and entities, with the same tree as the Outliner.</li>
+<li>Makes each level <strong>a scene of your game</strong> once, for your player and scripts.</li>
+<li>Reads your scenes and scripts, so Leveldot can offer them as <a href="new-entities.html">entity types</a>.</li>
+<li>Adds its own screen to Godot: <a href="leveldot-screen.html">the Leveldot screen</a>.</li>
+</ul>
+<h2 id="install">Install</h2>
+<p>You do not install it by hand: <strong>File → Link Godot Project…</strong> in Leveldot adds it to the game and switches it on (<a href="link-godot.html">Link Godot</a>). It needs <strong>Godot 4.4 or later</strong>. Leveldot updates it when you export with a newer version.</p>
+<h2 id="where-files-go">Where files go</h2>
+<div class="tree"><pre>
+res://
+├─ addons/leveldot_bridge/      <span>the addon</span>
+└─ leveldot/
+   ├─ generated/                <span>written by Leveldot, never edit</span>
+   ├─ entities/                 <span>your entity types</span>
+   │  └─ examples/              <span>examples, yours to change or delete</span>
+   └─ levels/                   <span>your game scenes, one per level</span>
+</pre></div>
+
+<h2 id="yours-and-generated">Yours and generated</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Whose</th>
+<th>What happens on export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leveldot/levels/&lt;level&gt;.tscn</code></td>
+<td>yours</td>
+<td>made once, never written again</td>
+</tr>
+<tr>
+<td>your own scenes and scripts</td>
+<td>yours</td>
+<td>never changed</td>
+</tr>
+<tr>
+<td><code>leveldot/generated/</code></td>
+<td>Leveldot's</td>
+<td>rebuilt</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Put your player, enemies and scripts into the level scene, next to <strong>World</strong>.</li>
+<li>If you save your own changes into a generated scene, the next refresh stops and names them, so nothing is lost.</li>
+<li>Keep the whole <code>generated/</code> folder in version control.</li>
+</ul>
+<h2 id="collision-and-light">Collision and light</h2>
+<ul>
+<li>Set <strong>Collision</strong> per object in Leveldot (Details): <strong>None</strong>, <strong>Generated Static</strong> or <strong>Physics Body</strong> (a crate that falls and can be pushed).</li>
+<li>Steps up to 0.3 m get an invisible slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
+<li>To bake lighting, add a <code>LightmapGI</code> to your level scene and press <strong>Bake Lightmaps</strong>.</li>
+</ul>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Logic</span></a><a class="pager-next" href="link-godot.html"><span><small>Next</small>Link Godot</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+  </main>
+  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#what-it-does">What it does</a></li><li><a href="#install">Install</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#yours-and-generated">Yours and generated</a></li><li><a href="#collision-and-light">Collision and light</a></li></ul></aside>
+</div>
+<footer class="foot">
+  <div class="foot-inner">
+    <img src="../img/icon.png" alt="" width="24" height="24">
+    <span>Leveldot Editor, a level editor for Godot 4. Alpha: things still change.</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener">itch.io</a>
+      <a href="https://discord.gg/e3CdgVQxp" target="_blank" rel="noopener">Discord</a>
+      <a href="https://www.youtube.com/@LeveldotEditor" target="_blank" rel="noopener">YouTube</a>
+      <a href="../docs/index.html">Docs</a>
+    </nav>
+  </div>
+</footer>
+<script src="../docs.js?v=fc08802ab9"></script>
+</body>
+</html>

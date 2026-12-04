@@ -47,6 +47,5 @@ My Game.leveldot/
 
 ## Find anything
 
-- [[F1]] opens the manual inside the app.
+- [[F1]] opens these docs in your browser.
 - [[Ctrl+K / F3]] finds any command by name and shows its key.
-- **Help → Tutorial** builds a small game with you, step by step.

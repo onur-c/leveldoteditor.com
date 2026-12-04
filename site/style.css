@@ -163,6 +163,9 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
 .theme-tab:hover { background: var(--fill-hover); }
 .theme-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
 .theme-shot { margin: 0; }
+.doc figure.theme-shot { margin: 0 0 1.4em; }
+.doc figure.screen { margin: 4px 0 1.2em; }
+.doc figure.screen img, .doc figure.theme-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
 .theme-shot img { border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -20px rgba(0, 0, 0, .55); }
 
 /* lightbox */
@@ -229,6 +232,7 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
 .docs-layout.wide { grid-template-columns: 200px minmax(0, 1fr); }
 .sidebar, .toc { position: sticky; top: 76px; align-self: start; max-height: calc(100vh - 92px); overflow-y: auto; padding: 32px 0 24px; }
 .side-title, .toc-title { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); margin: 0 0 10px; font-weight: 600; }
+.sidebar .side-title:not(:first-child) { margin-top: 22px; }
 .sidebar a { display: block; color: var(--text); padding: 7px 12px; border-radius: 8px; font-size: 15px; }
 .sidebar a:hover { background: var(--fill); text-decoration: none; }
 .sidebar a[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
@@ -412,8 +416,9 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
   section { padding-left: 16px; padding-right: 16px; }
   .docs-layout, .docs-layout.wide { grid-template-columns: 1fr; padding: 0 16px; gap: 0; }
   .sidebar { position: static; max-height: none; padding: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .side-title { width: 100%; }
-  .sidebar a { background: var(--fill); }
+  .sidebar .side-title { width: 100%; margin: 0; font-size: 12px; }
+  .sidebar .side-title:not(:first-child) { margin-top: 8px; }
+  .sidebar a { background: var(--fill); padding: 4px 10px; font-size: 14px; }
   .doc h1 { font-size: 30px; }
   .foot-inner nav { margin-left: 0; width: 100%; }
   .cards.three { grid-template-columns: 1fr; }
