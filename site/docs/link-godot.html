@@ -41,7 +41,7 @@
 <table>
 <thead>
 <tr>
-<th>Key</th>
+<th>In Leveldot</th>
 <th>What happens</th>
 </tr>
 </thead>
@@ -52,7 +52,7 @@
 </tr>
 <tr>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>E</kbd></span></span></td>
-<td>Export only</td>
+<td>Save if needed, and export</td>
 </tr>
 <tr>
 <td><span class="keys"><span class="combo"><kbd>F5</kbd></span></span></td>
@@ -71,16 +71,16 @@ res://
    └─ generated/    <span>rebuilt, do not edit</span>
 </pre></div>
 
-<p>Put your player and scripts into the level scene, next to <strong>World</strong>. Keep <code>generated/</code> in version control.</p>
+<p>The level scene comes with an example <strong>Player</strong>: swap in yours and add your scripts next to <strong>World</strong>. Keep <code>generated/</code> in version control.</p>
 <h2 id="collision-and-light">Collision and light</h2>
 <ul>
 <li><strong>Details → Collision:</strong> None, Generated Static or Physics Body.</li>
-<li>Steps up to 0.3 m get a hidden slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
+<li>Low steps (up to 0.3 m by default) get a hidden slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
 <li>For baked light, add a <code>LightmapGI</code> to your level scene.</li>
 </ul>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
-<details><summary>The level is not in the game</summary><p>Use <strong>Create Game Scene…</strong> on the Leveldot screen.</p></details>
+<details><summary>A level has no scene of its own</summary><p>It is made from <code>examples/level.tscn</code> in your entities folder. Restore it with <strong>Restore Example Entities…</strong> (Leveldot screen → Entities), or fix it if it does not open, then refresh.</p></details>
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
   <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision-and-light">Collision and light</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>

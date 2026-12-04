@@ -2,9 +2,9 @@
 
 ## Blockout
 
-Pick a shape, drag on the grid or a surface, pull up the height.
+Pick a shape and drag on the grid or a surface; solids then take a height. Polygon and Spline are clicked point by point.
 
-<figure class="ui-strip"><img src="../img/ui-blockout.jpg" alt="The Blockout bar: Box, Plane, Polygon, Height, Spline, Cylinder, Cone, Sphere, Ramp, Stairs, Arch, Decal" width="750" height="55" loading="lazy"><figcaption>The Blockout bar</figcaption></figure>
+<figure class="ui-strip"><img src="../img/ui-blockout.jpg" alt="The Blockout bar: Box, Plane, Polygon, Height, Spline, Cylinder, Cone, Sphere, Ramp, Stairs, Arch, Grid, Decal" width="980" height="56" loading="lazy"><figcaption>The Blockout bar</figcaption></figure>
 
 - **Box** [[Shift+B]], **Plane** [[Shift+P]].
 - **Spline:** a road (**Flat**), a **Wall** or a **Pipe**.

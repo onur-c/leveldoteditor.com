@@ -2,7 +2,7 @@
 
 ## Selection modes
 
-<figure class="ui-strip"><img src="../img/ui-modes.jpg" alt="The four selection mode buttons, 1 to 4, at the top of the Tools panel" width="227" height="49" loading="lazy"><figcaption>Top of the Tools panel</figcaption></figure>
+<figure class="ui-strip"><img src="../img/ui-modes.jpg" alt="The four selection mode buttons, 1 to 4, at the top of the Tools panel" width="214" height="36" loading="lazy"><figcaption>Top of the Tools panel</figcaption></figure>
 
 <div class="keycards">
   <div class="keycard">[[1]]<span>Vertex</span></div>
@@ -21,7 +21,7 @@
 
 ## Move, rotate, scale
 
-<figure class="ui-strip"><img src="../img/ui-transform.jpg" alt="The Move, Rotate and Scale buttons W, E, R on the toolbar" width="156" height="42" loading="lazy"><figcaption>On the toolbar</figcaption></figure>
+<figure class="ui-strip"><img src="../img/ui-transform.jpg" alt="The Move, Rotate and Scale buttons W, E, R on the toolbar" width="142" height="34" loading="lazy"><figcaption>On the toolbar</figcaption></figure>
 
 <div class="keycards">
   <div class="keycard">[[W]]<span>Move</span></div>
@@ -36,7 +36,7 @@
 
 ## Snapping
 
-Hold [[Caps Lock]] or [[Ctrl]] while dragging and point at a corner, edge or face to line up with it.
+While moving, hold [[Caps Lock]] or [[Ctrl]] and point at a corner, edge or face to line up with it.
 
 ## Proportional editing
 

@@ -58,6 +58,10 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 
 - **Repo herkese açık.** Yerel yol, kullanıcı adı, e-posta, editörün özel kaynak kodu buraya girmez
   (`check_site.py` sayfalarda yerel yol ve e-posta arar). Editör reposunun yeri yalnız git-ignored `.source-path`'te.
+- **Her iddia koddan doğrulanır** (kullanıcı, 2026-12-04: sitede artık olmayan "Create Game Scene…" adımı
+  kaldı): düğme adı, menü yolu, adım sırası ve ekran görüntüsü editörün `master`'ındaki kodda
+  (`editor-app/`, `godot-addon/`) aranır; var olan sayfa metni ya da kılavuz kanıt sayılmaz. Bir sayfayı
+  yeniden yazan ya da kısaltan iş, dokunduğu iddiaları da böyle denetler.
 - **Kısa yaz, okuyana güven** (kullanıcı, 2026-12-04: sayfalar şişkindi, "yours / whose" gibi ibareler
   anlamsız): sayfa yalnız ne yapılacağını ve tuşunu söyler. Başlığı tekrar eden giriş cümlesi, okuyanın
   zaten bildiği şey, güvence cümlesi ("hiçbir şeye dokunulmaz", "senin dosyan"), aynı bilgiyi yineleyen
@@ -76,8 +80,8 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 - **Diyagramlar** HTML + CSS'tir, resim değil: `.flow` (kutular ve oklar; telefonda alt alta), `.tree`
   (dosya ağacı), `.annotated` (pencere görüntüsü + numaralı `.pin`'ler, altında `ol.legend`),
   `.ui-strip` (uygulamadan kesilmiş küçük arayüz şeridi), `.keycards`, `.cards`. Tema renklerini
-  kullanırlar, ikisinde de okunur. Arayüz görüntüleri `site/img/ui-*.jpg`: kullanıcının verdiği gerçek
-  ekran kesitleri; `.pin` konumları görüntüdeki yüzde koordinatlarıdır, görüntü değişince güncellenir.
+  kullanırlar, ikisinde de okunur. Arayüz görüntüleri `site/img/ui-*.jpg`: editörün güncel smoke render'ı
+  `shell-1920.png` ve ondan kesitler; `.pin` konumları görüntüdeki yüzde koordinatlarıdır, görüntü değişince güncellenir.
 - **Ortak üst bar ve alt bilgi** `build.py`'deki `header()` / `footer()`'dadır; ana sayfanın
   kaynağında (`content/index.html`) `<!-- header -->` / `<!-- footer -->` işaretlerinin yerine o yazar. Logonun sağ üstündeki **Alpha** hapı
   orada. Bağlantılar (itch.io, Discord, YouTube) yalnız `build.py` `LINKS`'te ve `content/index.html` gövdesinde;

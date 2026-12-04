@@ -68,7 +68,7 @@
 <li>Drag the dots in the 3D view to size a light's range or a trigger's box.</li>
 <li>Children in the Outliner move with their entity in the game.</li>
 <li><strong>Open Scene in Godot</strong> and <strong>Open Script in Godot</strong> are in Entity Details; <strong>Show in Leveldot</strong> in Godot's Inspector leads back.</li>
-<li><strong>Change Type…</strong> and <strong>Remap Property…</strong> keep your values after changes in Godot.</li>
+<li><strong>Change Type…</strong> keeps the values both types have; <strong>Remap Property…</strong> moves the values of a property you renamed in Godot.</li>
 </ul>
 <h2 id="player-start-and-level-exit">Player Start and Level Exit</h2>
 <p>Give each level one <strong>Player Start</strong> with <strong>Default Start</strong> on. A <strong>Level Exit</strong> leads to the level you pick beside its <strong>Scene</strong> property.</p>
@@ -82,7 +82,7 @@
     var coins: Array = index.find_entities(&quot;Coin&quot;)     # every entity named &quot;Coin&quot;
 </code></pre>
 <p><strong>Copy Game Code</strong> (Entity Details → Events) gives a lookup by id, which survives renames.</p>
-<p>An <strong>After Refresh Script</strong> (Leveldot screen → Settings) runs your own step after each refresh.</p>
+<p>An <strong>After-refresh script</strong> (Leveldot screen → Settings → Advanced, an <code>@tool</code> script) runs your own step after each refresh.</p>
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="leveldot-screen.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Leveldot screen</span></a><a class="pager-next" href="new-entities.html"><span><small>Next</small>New entities</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
   <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#place-and-edit">Place and edit</a></li><li><a href="#player-start-and-level-exit">Player Start and Level Exit</a></li><li><a href="#from-your-code">From your code</a></li></ul></aside>

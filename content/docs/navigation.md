@@ -2,7 +2,7 @@
 
 ## The screen
 
-<figure class="annotated"><div class="annotated-img"><img src="../img/ui-window.jpg" alt="The Leveldot Editor window with its areas numbered" width="1920" height="1030" loading="lazy"><span class="pin" style="left:56%;top:4.9%">1</span><span class="pin" style="left:49.5%;top:9.7%">2</span><span class="pin" style="left:6.5%;top:73%">3</span><span class="pin" style="left:62.5%;top:68%">4</span><span class="pin" style="left:90.4%;top:40.8%">5</span><span class="pin" style="left:95.5%;top:55.7%">6</span><span class="pin" style="left:67.7%;top:98.4%">7</span></div></figure>
+<figure class="annotated"><div class="annotated-img"><img src="../img/ui-window.jpg" alt="The Leveldot Editor window with its areas numbered" width="1920" height="1080" loading="lazy"><span class="pin" style="left:45.3%;top:5%">1</span><span class="pin" style="left:54.7%;top:9.7%">2</span><span class="pin" style="left:6.5%;top:80%">3</span><span class="pin" style="left:60%;top:62%">4</span><span class="pin" style="left:90.4%;top:40%">5</span><span class="pin" style="left:90.4%;top:84%">6</span><span class="pin" style="left:67.7%;top:98.4%">7</span></div></figure>
 
 <ol class="legend">
 <li><strong>Menu and toolbar</strong></li>

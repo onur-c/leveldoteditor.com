@@ -5,10 +5,10 @@
 
 ## Everyday keys
 
-| Key | What happens |
+| In Leveldot | What happens |
 |---|---|
 | [[Ctrl+S]] | Save and export; Godot refreshes by itself |
-| [[Ctrl+E]] | Export only |
+| [[Ctrl+E]] | Save if needed, and export |
 | [[F5]] | Play the current level |
 
 Uncheck **Export on Save** (top right) if saving should not export.
@@ -24,15 +24,15 @@ res://
    └─ generated/    <span>rebuilt, do not edit</span>
 </pre></div>
 
-Put your player and scripts into the level scene, next to **World**. Keep `generated/` in version control.
+The level scene comes with an example **Player**: swap in yours and add your scripts next to **World**. Keep `generated/` in version control.
 
 ## Collision and light
 
 - **Details → Collision:** None, Generated Static or Physics Body.
-- Steps up to 0.3 m get a hidden slope, so a plain `CharacterBody3D` walks up stairs.
+- Low steps (up to 0.3 m by default) get a hidden slope, so a plain `CharacterBody3D` walks up stairs.
 - For baked light, add a `LightmapGI` to your level scene.
 
 ## Troubleshooting
 
 <details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
-<details><summary>The level is not in the game</summary><p>Use <strong>Create Game Scene…</strong> on the Leveldot screen.</p></details>
+<details><summary>A level has no scene of its own</summary><p>It is made from <code>examples/level.tscn</code> in your entities folder. Restore it with <strong>Restore Example Entities…</strong> (Leveldot screen → Entities), or fix it if it does not open, then refresh.</p></details>

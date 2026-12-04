@@ -15,7 +15,7 @@ Lights, doors, triggers, coins: any 3D scene of your game, placed in a level. A 
 - Drag the dots in the 3D view to size a light's range or a trigger's box.
 - Children in the Outliner move with their entity in the game.
 - **Open Scene in Godot** and **Open Script in Godot** are in Entity Details; **Show in Leveldot** in Godot's Inspector leads back.
-- **Change Type…** and **Remap Property…** keep your values after changes in Godot.
+- **Change Type…** keeps the values both types have; **Remap Property…** moves the values of a property you renamed in Godot.
 
 ## Player Start and Level Exit
 
@@ -36,4 +36,4 @@ func _ready() -> void:
 
 **Copy Game Code** (Entity Details → Events) gives a lookup by id, which survives renames.
 
-An **After Refresh Script** (Leveldot screen → Settings) runs your own step after each refresh.
+An **After-refresh script** (Leveldot screen → Settings → Advanced, an `@tool` script) runs your own step after each refresh.

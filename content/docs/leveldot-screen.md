@@ -11,7 +11,7 @@ The addon's workspace in Godot, next to 2D, 3D and Script.
 
 | Button | Use |
 |---|---|
-| **Create Game Scene…** / **Open Level Scene** | your scene for this level |
+| **Open Level Scene** | your scene for this level |
 | **Play Level** | runs it |
 | **Refresh** / **Refresh All** | rebuilds from the last export |
 | **Open in Level Editor** | opens it in Leveldot |

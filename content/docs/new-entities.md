@@ -11,7 +11,7 @@ Any 3D scene can be an entity type. No base class.
   <div class="card"><p class="card-title">A variant</p><p><strong>New Inherited Scene</strong> from an existing type.</p></div>
 </div>
 
-Then press **Update from Godot** in the Entity Catalog ([[Ctrl+Shift+A]]); the first time it is **Import from Godot…**.
+A linked Leveldot picks up new types when you return to it. **Update from Godot** in the Entity Catalog ([[Ctrl+Shift+A]]) reads them on demand.
 
 ## Without code
 

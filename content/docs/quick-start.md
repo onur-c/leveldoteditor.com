@@ -13,18 +13,25 @@ Press [[Shift+B]], drag on the grid, then pull up the height: that is your first
 
 1. Save the project with [[Ctrl+S]].
 2. **File → Link Godot Project…** and pick the folder that holds `project.godot`.
-3. In Godot: **Project → Reload Current Project**.
-4. Open the **Leveldot** screen → **Levels**, select your level and press **Create Game Scene…**.
+3. Open the game in Godot. If it was already open: **Project → Reload Current Project**.
 
-<figure class="ui-strip"><img src="../img/qs-create-game-scene.jpg" alt="The Levels tab of the Leveldot screen with the Backrooms level selected and the Create Game Scene button" width="900" height="252" loading="lazy"><figcaption>Levels → Create Game Scene…</figcaption></figure>
+Godot refreshes the level and makes its game scene by itself: **Leveldot** screen → **Levels** → **Open Level Scene**.
 
-Your level sits in the new scene as **World**. Add your player and scripts next to it.
+<figure class="screen"><img src="../img/godot-levels.jpg" alt="The Levels page of the Leveldot screen with a level selected and the Open Level Scene button" width="1024" height="520" loading="lazy"></figure>
 
-<figure class="ui-strip"><img src="../img/qs-world.jpg" alt="The new scene in Godot: Backrooms with the World level under it" width="262" height="68" loading="lazy"><figcaption>The scene Create Game Scene made, with the level as World</figcaption></figure>
+<div class="tree"><pre>
+res://leveldot/levels/&lt;level&gt;.tscn
+├─ World       <span>your level</span>
+├─ Player      <span>an example: swap in yours</span>
+├─ Sun
+└─ Sky
+</pre></div>
 
-From now on [[Ctrl+S]] updates the game and [[F5]] plays the level.
+Press [[F5]] in Leveldot to play. Your own player needs its origin at its feet and the group `player`; put your scripts next to **World**.
 
-<div class="note"><p>Do not make <strong>World</strong> editable in Godot: it would stop following Leveldot.</p></div>
+From now on [[Ctrl+S]] updates the game.
+
+<div class="note"><p>Changes saved inside <strong>World</strong> in Godot can hide later changes from Leveldot.</p></div>
 
 ## Projects
 

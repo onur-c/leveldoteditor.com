@@ -15,7 +15,7 @@ Optional. Draw "when this happens, do this" between entities, right in the 3D vi
 
 ## Example: the generator
 
-The [generator](new-entities.html#example-a-generator) fills up with four cans, then lights the room.
+The [generator](new-entities.html#example-a-generator) fills up with four cans, then lights the room. Turn the light's **Starts On** off first.
 
 <div class="flow">
   <div class="node"><p class="node-kicker">Trigger Area</p><p class="node-title">entered</p><p class="node-text">the player walks in with a can</p></div>
