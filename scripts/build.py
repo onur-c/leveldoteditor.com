@@ -41,7 +41,7 @@ GROUPS = [
         ("index.html", "Quick Start", "quick-start.md"),  # always first: the docs' landing page
     ]),
     ("Level editor", [
-        ("navigation.html", "Navigation", "navigation.md"),
+        ("navigation.html", "How to Navigate", "navigation.md"),
         ("basics.html", "Basics", "basics.md"),
         ("tools.html", "Modeling", "tools.md"),
         ("texturing.html", "Texturing and UV", "texturing.md"),

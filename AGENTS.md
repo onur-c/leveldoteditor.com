@@ -20,7 +20,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 | `docs/HANDOFF.md` | şu anki durum, doğrulanmayanlar, bekleyen istekler (değiştirilir, eklenmez) |
 | `docs/DECISIONS.md` | kararlar ve nedenleri (ADR) |
 | `content/docs/link-godot.md` | site sayfası kaynağı: Link Godot (tuşlar, dosyaların yeri, collision, sorunlar) |
-| `content/docs/navigation.md` | site sayfası kaynağı: Navigation (ekran, kamera, Outliner / Details, arama, level'lar) |
+| `content/docs/navigation.md` | site sayfası kaynağı: How to Navigate (ekran, kamera, Outliner / Details, arama, level'lar) |
 | `content/docs/basics.md` | site sayfası kaynağı: Basics (seçim, dönüşüm, geri alma) |
 | `content/docs/entities.md` | site sayfası kaynağı: Entities (deneysel: yerleştirme, level geçişi, oyun kodu) |
 | `content/docs/themes.md` | site sayfası kaynağı: Themes (tema görüntüleri) |

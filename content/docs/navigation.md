@@ -1,4 +1,4 @@
-# Navigation
+# How to Navigate
 
 ## The screen
 
