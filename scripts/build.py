@@ -41,21 +41,24 @@ GROUPS = [
         ("index.html", "Quick Start", "quick-start.md"),  # always first: the docs' landing page
         ("install.html", "Install", "install.md"),
     ]),
-    ("Editor", [
+    ("Level editor", [
         ("navigation.html", "Navigation", "navigation.md"),
         ("basics.html", "Basics", "basics.md"),
-        ("tools.html", "Tools", "tools.md"),
-        ("entities.html", "Entities", "entities.md"),
+        ("tools.html", "Modeling", "tools.md"),
+        ("texturing.html", "Texturing and UV", "texturing.md"),
         ("themes.html", "Themes", "themes.md"),
         ("shortcuts.html", "Shortcuts", "shortcuts"),
-        ("logic.html", "Logic", "logic.md"),
     ]),
-    ("Godot addon", [
-        ("addon.html", "Overview", "addon.md"),
+    ("Godot", [
+        ("addon.html", "Addon overview", "addon.md"),
         ("link-godot.html", "Link Godot", "link-godot.md"),
         ("leveldot-screen.html", "Leveldot screen", "leveldot-screen.md"),
+    ]),
+    ("Experimental", [  # entities and logic: still changing, behind everything else
+        ("entities.html", "Entities", "entities.md"),
         ("new-entities.html", "New entities", "new-entities.md"),
         ("game-code.html", "Game code", "game-code.md"),
+        ("logic.html", "Logic", "logic.md"),
     ]),
     ("Releases", [
         ("changelog.html", "Changelog", "changelog.md"),  # always last
@@ -64,7 +67,7 @@ GROUPS = [
 PAGES = [page for _, pages in GROUPS for page in pages]
 
 # Pages about a part of the app that is still changing: tagged in the sidebar and the title.
-EXPERIMENTAL = {"logic.html"}
+EXPERIMENTAL = {out for group, pages in GROUPS if group == "Experimental" for out, _, _ in pages}
 EXP_TAG = ' <span class="tag-exp">Experimental</span>'
 
 # Keys the pages may name that are not commands of SHORTCUTS.md: mouse gestures and the keys
@@ -286,13 +289,18 @@ def render_content(text: str, known: set[str] | None, name: str) -> tuple[str, s
     return title, body, toc
 
 
+def side_title(group: str) -> str:
+    """A sidebar heading; the Experimental group's is the tag itself."""
+    label = EXP_TAG.strip() if group == "Experimental" else html.escape(group)
+    return f'<p class="side-title">{label}</p>'
+
+
 def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> str:
     out = PAGES[index][0]
     current = ' aria-current="page"'
     side = "\n    ".join(
-        f'<p class="side-title">{html.escape(group)}</p>' + "".join(
-            f'<a href="{o}"{current if o == out else ""}>{html.escape(l)}{EXP_TAG if o in EXPERIMENTAL else ""}</a>'
-            for o, l, _ in pages)
+        side_title(group) + "".join(
+            f'<a href="{o}"{current if o == out else ""}>{html.escape(l)}</a>' for o, l, _ in pages)
         for group, pages in GROUPS)
     on_page = "".join(f'<li><a href="#{i}">{html.escape(n)}</a></li>' for i, n in toc)
     toc_block = (f'<aside class="toc"><p class="toc-title">On this page</p><ul>{on_page}</ul></aside>'

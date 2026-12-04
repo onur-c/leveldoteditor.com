@@ -6,7 +6,7 @@
 <title>Link a Godot project · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: link a godot project.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=9bc03dd094">
+<link rel="stylesheet" href="../style.css?v=b14a412076">
 </head>
 <body class="docs">
 <header class="top">
@@ -29,8 +29,9 @@
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
     <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
-    <p class="side-title">Editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Tools</a><a href="entities.html">Entities</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a><a href="logic.html">Logic <span class="tag-exp">Experimental</span></a>
-    <p class="side-title">Godot addon</p><a href="addon.html">Overview</a><a href="link-godot.html" aria-current="page">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a>
+    <p class="side-title">Level editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
+    <p class="side-title">Godot</p><a href="addon.html">Addon overview</a><a href="link-godot.html" aria-current="page">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
+    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a><a href="logic.html">Logic</a>
     <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
   </nav>
   <main class="doc page-link-godot" id="main">
@@ -77,7 +78,7 @@
 </ul>
 <h2 id="how-it-fits-together">How it fits together</h2>
 <div class="flow">
-  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">You build the level</p><p class="node-text">Rooms, textures, entities.</p></div>
+  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">You build the level</p><p class="node-text">Rooms, textures, props.</p></div>
   <div class="edge"><span>Save <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span></span></div>
   <div class="node"><p class="node-kicker">Your Godot game</p><p class="node-title">The level arrives</p><p class="node-text">Godot refreshes it by itself.</p></div>
   <div class="edge"><span>Play <span class="keys"><span class="combo"><kbd>F5</kbd></span></span></span></div>
@@ -92,7 +93,7 @@
 <details><summary>Godot is older than 4.4</summary><p>The addon needs Godot 4.4 or later. Open the game in a newer Godot.</p></details>
 
 <p>If Leveldot or Godot shows a message, it says what to fix.</p>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="addon.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Overview</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="addon.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Addon overview</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
   <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#link-it-once">Link it (once)</a></li><li><a href="#after-linking">After linking</a></li><li><a href="#how-it-fits-together">How it fits together</a></li><li><a href="#common-problems">Common problems</a></li></ul></aside>
 </div>

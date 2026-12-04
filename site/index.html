@@ -7,9 +7,9 @@
 <meta name="description" content="Leveldot Editor: block out, model and texture 3D levels, then play them in your Godot 4 game.">
 <meta property="og:title" content="Leveldot Editor">
 <meta property="og:description" content="A level editor for Godot 4: block out, model and texture levels, then play them in your game.">
-<meta property="og:image" content="img/shot-modeling.jpg">
+<meta property="og:image" content="img/shot-arches.jpg">
 <link rel="icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css?v=9bc03dd094">
+<link rel="stylesheet" href="style.css?v=b14a412076">
 </head>
 <body>
 <header class="top">
@@ -35,7 +35,7 @@
     <div class="hero-text">
       <p class="eyebrow">Made with Godot, for Godot</p>
       <h1>Build levels fast. Play them in Godot.</h1>
-      <p class="lead">A standalone 3D level editor for Godot games. Model rooms the way you would in Blender, texture whole rooms in a click, place your entities, and save: the level is already in your game.</p>
+      <p class="lead">A standalone 3D level editor for Godot games. Block out rooms, model them the way you would in Blender, lay out UVs and texture whole rooms in a click, and save: the level is already in your game.</p>
       <p class="inspired">Inspired by TrenchBroom, Scythe Editor, Hammer and Blender.</p>
       <div class="actions">
         <a class="button primary" href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener">
@@ -50,7 +50,7 @@
       <p class="fine">Windows 10 or 11 (64-bit), a Vulkan graphics card. Games need Godot 4.4 or later. <a href="docs/changelog.html">Changelog: 0.289</a></p>
     </div>
     <figure class="hero-shot">
-      <img src="img/shot-modeling.jpg" alt="Leveldot Editor with a textured yard: brick walls, crates and entities in the 3D view, the Outliner on the right" width="1600" height="900">
+      <img src="img/shot-arches.jpg" alt="Leveldot Editor modelling concrete arches textured from one hotspot atlas, with the tools and UV pad on the left" width="1600" height="858">
     </figure>
   </section>
 
@@ -67,7 +67,7 @@
       </li>
       <li>
         <h3>Build a level</h3>
-        <p>Learn to <a href="docs/navigation.html">find your way around</a> and the <a href="docs/basics.html">basics</a>. In the app, <kbd>F1</kbd> opens the docs.</p>
+        <p>Learn to <a href="docs/navigation.html">find your way around</a>, then <a href="docs/tools.html">model</a> and <a href="docs/texturing.html">texture</a>. In the app, <kbd>F1</kbd> opens the docs.</p>
       </li>
     </ol>
   </section>
@@ -77,38 +77,38 @@
     <div class="feature-grid">
       <article class="feature">
         <h3>Block out in minutes</h3>
-        <p>Draw boxes, planes, polygons, stairs, ramps, arches and cylinders on the grid or straight onto any surface, then pull up the height.</p>
+        <p>Draw boxes, planes, polygons, splines, stairs, ramps, arches and cylinders on the grid or straight onto any surface, then pull up the height.</p>
       </article>
       <article class="feature">
         <h3>Model where you build</h3>
         <p>Vertex, edge, face and object modes on <kbd>1</kbd>–<kbd>4</kbd>, move, rotate and scale on <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>. Extrude, inset, bevel, loop cut, knife, booleans and openings for doors and windows.</p>
       </article>
       <article class="feature">
+        <h3>UVs without leaving the level</h3>
+        <p>Fit, wrap and flow textures across faces, align them to the grid, drag them on the UV pad or open the UV editor. Hotspot atlases texture many faces in one step.</p>
+      </article>
+      <article class="feature">
         <h3>Texture as you go</h3>
-        <p>Materials from your images, a prototype blockout set, fit, wrap and flow textures across faces, hotspot atlases, a UV editor, decals and vertex colours.</p>
+        <p>Materials from your images and texture sets, a prototype blockout set, decals, vertex colours and your own Godot materials and shaders.</p>
       </article>
       <article class="feature">
-        <h3>Entities from your game</h3>
-        <p>Place your game's own entities: any 3D scene of your game, with its own script or none. A few examples come along to learn from.</p>
-        <p class="exp-line"><span class="tag-exp">Experimental</span> Connect them with simple logic.</p>
-      </article>
-      <article class="feature">
-        <h3>Many levels, one project</h3>
-        <p>A project holds all your levels. A Player Start says where the player appears, a Level Exit sends them to the next level.</p>
+        <h3>Props and many levels</h3>
+        <p>Import GLB, glTF and FBX models, or turn your own geometry into a prop that every copy follows. One project holds all your levels.</p>
       </article>
       <article class="feature">
         <h3>Straight into Godot</h3>
         <p>Link your game once. Every save exports the levels and Godot refreshes them by itself; <kbd>F5</kbd> plays the level you are editing. Your own scenes are never touched.</p>
       </article>
     </div>
+    <p class="exp-line"><span class="tag-exp">Experimental</span> Placing your game's <a href="docs/entities.html">entities</a> and connecting them with simple <a href="docs/logic.html">logic</a> is still being developed.</p>
   </section>
 
   <section class="gallery" aria-labelledby="gallery-title">
     <h2 id="gallery-title">Screenshots</h2>
     <div class="shots">
       <figure>
-        <a class="zoom" href="img/shot-arches.jpg"><img src="img/shot-arches.jpg" alt="Concrete arches and walls textured from one hotspot atlas" width="1600" height="858" loading="lazy"></a>
-        <figcaption>Arches and walls, textured from one hotspot atlas.</figcaption>
+        <a class="zoom" href="img/theme-dark.jpg"><img src="img/theme-dark.jpg" alt="Faces selected on a rounded mesh, with the modelling tools, material and UV pad beside the 3D view" width="1600" height="858" loading="lazy"></a>
+        <figcaption>Face editing, with the tools, material and UV pad beside the view.</figcaption>
       </figure>
       <figure>
         <a class="zoom" href="img/shot-backrooms.jpg"><img src="img/shot-backrooms.jpg" alt="A backrooms level with yellow wallpaper, ceiling lights and measurements in the 3D view" width="1600" height="859" loading="lazy"></a>
@@ -119,8 +119,8 @@
         <figcaption>Blockout to textured: 61 faces hotspotted in one step.</figcaption>
       </figure>
       <figure>
-        <a class="zoom" href="img/shot-four-views.jpg"><img src="img/shot-four-views.jpg" alt="Four views: perspective, top, front and side" width="1600" height="900" loading="lazy"></a>
-        <figcaption>Four views at once: perspective, top, front and side.</figcaption>
+        <a class="zoom" href="img/proportional-editing.jpg"><img src="img/proportional-editing.jpg" alt="One corner of a checkered grid pulled up into a soft hill with proportional editing" width="1134" height="632" loading="lazy"></a>
+        <figcaption>Proportional editing: pull one corner, the ground around it follows.</figcaption>
       </figure>
     </div>
   </section>

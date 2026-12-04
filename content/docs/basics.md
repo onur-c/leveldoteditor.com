@@ -70,7 +70,7 @@ Press [[O]] (or the **Proportional** button beside World) to bend a mesh softly 
 </div>
 
 - Works in Vertex, Edge and Face Mode, on the same mesh.
-- Good with **Draw Grid** on the [Tools](tools.html#blockout) page: hills, dents, uneven ground.
+- Good with **Draw Grid** on the [Modeling](tools.html#blockout) page: hills, dents, uneven ground.
 
 <figure class="clip"><video src="../img/proportional-editing.mp4" poster="../img/proportional-editing.jpg" width="1134" height="632" autoplay muted loop playsinline preload="metadata" aria-label="Pulling one corner of a grid up with proportional editing in Leveldot"></video><figcaption>One corner pulled up on a Draw Grid plane; the corners inside the circle follow.</figcaption></figure>
 

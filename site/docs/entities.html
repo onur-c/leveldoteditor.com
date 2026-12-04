@@ -6,7 +6,7 @@
 <title>Entities · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: entities.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=9bc03dd094">
+<link rel="stylesheet" href="../style.css?v=b14a412076">
 </head>
 <body class="docs">
 <header class="top">
@@ -29,13 +29,16 @@
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
     <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
-    <p class="side-title">Editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Tools</a><a href="entities.html" aria-current="page">Entities</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a><a href="logic.html">Logic <span class="tag-exp">Experimental</span></a>
-    <p class="side-title">Godot addon</p><a href="addon.html">Overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a>
+    <p class="side-title">Level editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
+    <p class="side-title">Godot</p><a href="addon.html">Addon overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
+    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html" aria-current="page">Entities</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a><a href="logic.html">Logic</a>
     <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
   </nav>
   <main class="doc page-entities" id="main">
-    <h1>Entities</h1>
+    <h1>Entities <span class="tag-exp">Experimental</span></h1>
     <p class="lead">Entities are objects that do something in the game: lights, doors, coins, triggers, effects.</p>
+<div class="note"><p><strong>Experimental.</strong> Entities are still being developed and not yet proven in many games: expect changes.</p></div>
+
 <div class="flow">
   <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">Any 3D scene of your game</p></div>
   <div class="edge"><span>Leveldot reads it</span></div>
@@ -95,7 +98,7 @@
 <li>A <strong>Player Start</strong> says where the player appears. Turn <strong>Default Start</strong> on for exactly one start of each level.</li>
 <li>A <strong>Level Exit</strong> sends the player to another level: pick it with the <strong>Level</strong> menu beside <strong>Scene</strong> in Details.</li>
 </ul>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="tools.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Tools</span></a><a class="pager-next" href="themes.html"><span><small>Next</small>Themes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="leveldot-screen.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Leveldot screen</span></a><a class="pager-next" href="new-entities.html"><span><small>Next</small>New entities</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
   <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#place-and-edit">Place and edit</a></li><li><a href="#from-an-entity-to-its-code">From an entity to its code</a></li><li><a href="#player-start-and-level-exit">Player Start and Level Exit</a></li></ul></aside>
 </div>

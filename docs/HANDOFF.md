@@ -8,9 +8,10 @@ Current state only; replace, never append. History is `git log`, reasons are in 
 
 - Live at `https://leveldoteditor.com` (GitHub Pages, HTTPS enforced, certificate until 2027-02-24, renewed
   by GitHub). `www` and the old `onur-c.github.io/leveldoteditor.com/` redirect to it.
-- Docs short and hand-written (ADR-002), grouped in the sidebar (ADR-003): Getting started; Editor
-  (Navigation, Basics, Tools, Entities, Themes, Shortcuts, Logic); Godot addon (Overview, Link Godot,
-  Leveldot screen, New entities, Game code); Releases (Changelog). Logic is marked Experimental.
+- Docs short and hand-written (ADR-002), grouped in the sidebar (ADR-004): Getting started; Level editor
+  (Navigation, Basics, Modeling, Texturing and UV, Themes, Shortcuts); Godot (Addon overview, Link Godot,
+  Leveldot screen); Experimental (Entities, New entities, Game code, Logic); Releases (Changelog).
+- The home page leads with modelling, UV and texturing; entities and logic have one tagged line.
 
 ## Not verified
 

@@ -3,6 +3,8 @@
 Entity types are made in Godot. Any 3D scene of your game can be one, with its own script or none, no Leveldot base class.
 {: .lead }
 
+<div class="note"><p><strong>Experimental.</strong> Entities are still being developed and not yet proven in many games: expect changes.</p></div>
+
 ## What an entity is
 
 An entity is any 3D scene of your game placed in a level: a chair, a light, a door, a trigger. A scene with no script is an entity too; it just stands where you put it.

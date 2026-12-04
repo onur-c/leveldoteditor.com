@@ -3,6 +3,8 @@
 Entities are objects that do something in the game: lights, doors, coins, triggers, effects.
 {: .lead }
 
+<div class="note"><p><strong>Experimental.</strong> Entities are still being developed and not yet proven in many games: expect changes.</p></div>
+
 <div class="flow">
   <div class="node"><p class="node-kicker">In Godot</p><p class="node-title">Any 3D scene of your game</p></div>
   <div class="edge"><span>Leveldot reads it</span></div>

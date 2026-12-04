@@ -3,6 +3,8 @@
 Reach a level's objects, entities and signals from your own scripts.
 {: .lead }
 
+<div class="note"><p><strong>Experimental.</strong> Entities are still being developed and not yet proven in many games: expect changes.</p></div>
+
 ## Find things in a level
 
 Look them up in the level scene's `_ready` or later, and check for `null`. Here `World` is the level inside your scene.

@@ -144,8 +144,9 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
 .feature { background: var(--bg-raised); border-radius: var(--radius); padding: 22px 22px 18px; box-shadow: 0 0 0 1px var(--line); }
 .feature h3 { font-size: 18px; }
 .feature p { margin: 0; color: var(--text-muted); }
-.feature .exp-line { margin-top: 10px; }
 .exp-line .tag-exp { margin: 0 6px 0 0; }
+.features > .exp-line { margin-top: 20px; color: var(--text-muted); font-size: 15px; }
+.side-title .tag-exp { margin: 0; }
 
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .shots figure { margin: 0; }
@@ -165,6 +166,7 @@ section > h2 { font-size: 28px; margin-bottom: 24px; }
 .theme-shot { margin: 0; }
 .doc figure.theme-shot { margin: 0 0 1.4em; }
 .doc figure.screen { margin: 4px 0 1.2em; }
+.doc figure.screen figcaption { color: var(--text-muted); font-size: 14px; margin-top: 8px; }
 .doc figure.screen img, .doc figure.theme-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line); }
 .theme-shot img { border-radius: var(--radius); box-shadow: 0 0 0 1px var(--line), 0 24px 60px -20px rgba(0, 0, 0, .55); }
 

@@ -34,3 +34,10 @@ split by what the reader is doing (navigating, modelling, placing entities; usin
 making entity types, writing game code), and the theme gallery moved from the home page to a Themes page.
 The addon pages also draw on the addon's own README. The in-app tutorial named in ADR-002 no longer
 exists: the app's Help menu opens these docs.
+
+## ADR-004 — The site leads with modelling, UV and texturing; entities and logic are in the background (2026-12-04)
+
+Entities and logic are experimental and not battle-tested; the level editor, 3D modelling, UV and texturing
+are what Leveldot should be judged by (user, 2026-12-04). The home page describes the latter and keeps one
+tagged line for entities and logic. Texturing and UV got its own docs page. Every entity and logic page sits
+in an Experimental group at the end of the sidebar. Replaces the page grouping of ADR-003.

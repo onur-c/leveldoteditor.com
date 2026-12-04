@@ -6,7 +6,7 @@
 <title>Addon overview · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: addon overview.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=9bc03dd094">
+<link rel="stylesheet" href="../style.css?v=b14a412076">
 </head>
 <body class="docs">
 <header class="top">
@@ -29,8 +29,9 @@
 <div class="docs-layout">
   <nav class="sidebar" aria-label="Documentation">
     <p class="side-title">Getting started</p><a href="index.html">Quick Start</a><a href="install.html">Install</a>
-    <p class="side-title">Editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Tools</a><a href="entities.html">Entities</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a><a href="logic.html">Logic <span class="tag-exp">Experimental</span></a>
-    <p class="side-title">Godot addon</p><a href="addon.html" aria-current="page">Overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a>
+    <p class="side-title">Level editor</p><a href="navigation.html">Navigation</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
+    <p class="side-title">Godot</p><a href="addon.html" aria-current="page">Addon overview</a><a href="link-godot.html">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
+    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="game-code.html">Game code</a><a href="logic.html">Logic</a>
     <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
   </nav>
   <main class="doc page-addon" id="main">
@@ -40,16 +41,16 @@
   <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">Exports the level</p></div>
   <div class="edge"><span>Save <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>S</kbd></span></span></span></div>
   <div class="node accent"><p class="node-kicker">Leveldot Bridge, in Godot</p><p class="node-title">Builds the level scene</p></div>
-  <div class="edge"><span>it reads your scenes back</span></div>
-  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">Offers your entity types</p></div>
+  <div class="edge"><span>Play <span class="keys"><span class="combo"><kbd>F5</kbd></span></span></span></div>
+  <div class="node"><p class="node-kicker">Your game scene</p><p class="node-title">You walk through it</p></div>
 </div>
 
 <h2 id="what-it-does">What it does</h2>
 <ul>
-<li>Builds each exported level as a Godot scene: meshes, materials, collision and entities, with the same tree as the Outliner.</li>
+<li>Builds each exported level as a Godot scene: meshes, materials and collision, with the same tree as the Outliner.</li>
 <li>Makes each level <strong>a scene of your game</strong> once, for your player and scripts.</li>
-<li>Reads your scenes and scripts, so Leveldot can offer them as <a href="new-entities.html">entity types</a>.</li>
 <li>Adds its own screen to Godot: <a href="leveldot-screen.html">the Leveldot screen</a>.</li>
+<li>Reads your scenes and scripts, so Leveldot can offer them as <a href="new-entities.html">entity types</a> (experimental).</li>
 </ul>
 <h2 id="install">Install</h2>
 <p>You do not install it by hand: <strong>File → Link Godot Project…</strong> in Leveldot adds it to the game and switches it on (<a href="link-godot.html">Link Godot</a>). It needs <strong>Godot 4.4 or later</strong>. Leveldot updates it when you export with a newer version.</p>
@@ -102,7 +103,7 @@ res://
 <li>Steps up to 0.3 m get an invisible slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
 <li>To bake lighting, add a <code>LightmapGI</code> to your level scene and press <strong>Bake Lightmaps</strong>.</li>
 </ul>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Logic</span></a><a class="pager-next" href="link-godot.html"><span><small>Next</small>Link Godot</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="link-godot.html"><span><small>Next</small>Link Godot</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
   </main>
   <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#what-it-does">What it does</a></li><li><a href="#install">Install</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#yours-and-generated">Yours and generated</a></li><li><a href="#collision-and-light">Collision and light</a></li></ul></aside>
 </div>

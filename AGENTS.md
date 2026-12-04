@@ -29,10 +29,11 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 | `content/docs/leveldot-screen.md` | site sayfası kaynağı: The Leveldot screen (Godot'taki dört sayfa) |
 | `content/docs/new-entities.md` | site sayfası kaynağı: New entities (entity tipi yapma yolları, betik) |
 | `content/docs/game-code.md` | site sayfası kaynağı: Game code (oyun kodundan level'a erişim) |
-| `content/docs/tools.md` | site sayfası kaynağı: Tools |
+| `content/docs/tools.md` | site sayfası kaynağı: Modeling (`tools.html`: blockout, mesh araçları, prop, kontrol) |
+| `content/docs/texturing.md` | site sayfası kaynağı: Texturing and UV (materyal, UV, hotspot, decal, shader) |
 | `content/docs/quick-start.md` | site sayfası kaynağı: Quick Start (`site/docs/index.html`, dokümanlarda hep ilk sayfa; indirmeden Godot oyun sahnesine adımlar) |
 | `content/docs/changelog.md` | site sayfası kaynağı: Changelog (sürüm notları, en yenisi üstte; dokümanlarda en son sayfa) |
-| `content/docs/logic.md` | site sayfası kaynağı: Logic (deneysel, Editor grubunun son sayfası) |
+| `content/docs/logic.md` | site sayfası kaynağı: Logic (deneysel grubun son sayfası) |
 
 ## Komutlar
 
@@ -65,7 +66,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   editörün kılavuzunda (editör reposu `docs/MANUAL.md`, `LINK-GODOT.md`, `godot-addon/README.md`) olandır; site onu kısaltır,
   yeni iddia eklemez. Kafa karıştıran şey yazılmaz: hata kodları, iç terimler (reaction, export
   schema…), ne anlattığını söylemeyen başlıklar (“Every day”); başlık bölümün işini söyler. Sayfa listesi, sırası ve kenar çubuğu grupları
-  (Getting started, Editor, Godot addon, Releases): `build.py` `GROUPS`; yeni sayfa mantıkça ait olduğu
+  (Getting started, Level editor, Godot, Experimental, Releases): `build.py` `GROUPS`; yeni sayfa mantıkça ait olduğu
   gruba girer. Uygulamadaki **Help → Open Docs** (F1) bu sitenin `/docs/` adresini açar.
 - **Tuşlar** `[[Ctrl+S]]` diye yazılır (`/` ile alternatif: `[[F7 / Alt+O]]`); `build.py` onları tuş
   kapakçığına çevirir ve editörün `SHORTCUTS.md`'sinde olmayan bir tuşta durur (fare hareketleri ve araç
@@ -79,13 +80,14 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   kaynağında (`content/index.html`) `<!-- header -->` / `<!-- footer -->` işaretlerinin yerine o yazar. Logonun sağ üstündeki **Alpha** hapı
   orada. Bağlantılar (itch.io, Discord, YouTube) yalnız `build.py` `LINKS`'te ve `content/index.html` gövdesinde;
   değişince ikisi birlikte.
-- **Mantık (logic) sistemi deneyseldir** (kullanıcı, 2026-11-26: henüz olgunlaşmadı): sitede az yer alır,
-  geçtiği yerde `.tag-exp` "Experimental" etiketi taşır (ana sayfada yarım cümle, kısayol kartlarında
-  başlık etiketi). Kendi sayfası **Logic** (`logic.md`, kullanıcı 2026-11-27) Editor grubunun
-  sonundadır: başta "gelişiyor, değişiyor" notu, kenar çubuğunda ve başlıkta etiket (`build.py`
-  `EXPERIMENTAL`); Tools yalnız oraya kısa bağlantı verir. Tanıtımda öne çıkarılmaz, ekran görüntüsü yok.
+- **Öne çıkan: level editörü, 3D modelleme, UV ve texturing; entity ve mantık (logic) arkada** (kullanıcı,
+  2026-12-04: deneyseller ve yeterince sınanmadılar). Ana sayfada özellik kartı, ekran görüntüsü ve giriş
+  metni onları anlatmaz; yalnız özelliklerin altında tek satırlık `.tag-exp` "Experimental" notu durur.
+  Dokümanlarda Entities, New entities, Game code ve Logic kenar çubuğunun **Experimental** grubundadır
+  (Changelog'dan hemen önce; `build.py` `EXPERIMENTAL` o gruptan çıkar), sayfa başlığı etiket ve başta
+  "gelişiyor" notu taşır. Level / Godot sayfaları onlara yalnız kısa, "experimental" işaretli bağlantı verir.
 - **Öncelik yukarıda** (kullanıcı, 2026-11-26): her sayfada en çok gereken önce gelir. Ana sayfa:
-  tanıtım → Get started → özellikler → görüntüler → topluluk. Dokümanlarda adımlar diyagram ve
+  tanıtım → Get started → özellikler (önce modelleme, UV, texturing) → görüntüler → topluluk. Dokümanlarda adımlar diyagram ve
   ayrıntıdan önce; deneysel bölümler en sonda. Kısayol kartları `build.py` `CARD_ORDER`, kart içi
   `FIRST_KEYS` sonra tek tuşlular, sonra kombinasyonlar.
 - **Kelimeler editörünkiyle aynı** (kullanıcı, 2026-12-03; editör ADR-381): entity **announces** / **performs**, değerleri **properties**, "ne olunca ne yap" kuralı **reaction**, level çapında olay **level signal**; "setting" yalnız uygulamanın / projenin kendi ayarları. Bağlantı, announcement, command, "does" yazılmaz; `check_site.py` `VOCABULARY` görünen metinde reddeder.
@@ -111,12 +113,11 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   `site/docs.js`'in yönettiği `.theme-tab` düğmeleri `site/img/theme-*.jpg`
   arasında geçer (aynı sahne, yedi tema; kullanıcının görüntüleri). Görüntüler 1600 px genişliğe
   küçültülüp JPEG 86 kaydedilir. `home.js` de `style.css` gibi `?v=` ile çağrılır.
-- Ekran görüntüleri `site/img/shot-*.jpg` (1600 × 900, JPEG kalite 90; arches / backrooms / hotspot
-  kullanıcının gerçek seviyeleri). Kaynağı editör reposunun smoke
-  render'ları: geçici, detached bir worktree'de `scripts/smoke_test.ps1 -Only logic_audit`
-  (`logic-audit-textured-modeling`, `-sample-1600-all`, `-sample-quad-selected`) ve tam smoke'un
-  `levels-view-1600` / `surface-details-1600` render'ları. Godot koşusu ağır iştir: makinede başka CI /
-  iniş koşmuyorken. Logo ve ikon editörün `editor-app/ui/brand/`'ından.
+- Ekran görüntüleri `site/img/shot-*.jpg` (yaklaşık 1600 px geniş, JPEG kalite 90; arches / backrooms /
+  hotspot kullanıcının gerçek seviyeleri). Modelleme ve texturing gösteren görüntü seçilir; Logic görünümü
+  ana sayfaya konmaz. Yeni görüntü editör reposunun smoke render'larından alınabilir (geçici, detached bir
+  worktree'de; Godot koşusu ağır iştir: makinede başka CI / iniş koşmuyorken). Logo ve ikon editörün
+  `editor-app/ui/brand/`'ından.
 - **Godot ekranı görüntüleri** `site/img/godot-*.jpg`: editör reposunun `leveldot_screen_check`
   render'larından, yalnız Levels / Entities / Autoloads sayfasının kesiti. Yerel yol gösteren görüntü
   (Settings sayfası) alınmaz.

@@ -1,6 +1,6 @@
-# Tools
+# Modeling
 
-A short tour, grouped by job. Every command and its key is on the [Shortcuts](shortcuts.html) page; in the app [[Ctrl+K / F3]] finds any of them.
+Draw shapes, edit their vertices, edges and faces, and bring in props. Every command and its key is on the [Shortcuts](shortcuts.html) page; in the app [[Ctrl+K / F3]] finds any of them.
 {: .lead }
 
 ## Blockout
@@ -19,7 +19,7 @@ Quick keys: Box [[Shift+B]], Plane [[Shift+P]]. **Height** sets where a shape st
 
 <figure class="clip"><video src="../img/spline-shapes.mp4" poster="../img/spline-shapes.jpg" width="1280" height="424" autoplay muted loop playsinline preload="metadata" aria-label="Drawing a spline in Leveldot and switching it between Flat, Wall and Pipe, with an Arc"></video><figcaption>One spline as Flat, Wall and Pipe; Arc bends the pipe into a half pipe.</figcaption></figure>
 
-## Modeling
+## Edit the mesh
 
 Select something first, then use a tool. Its values show in a card at the bottom left of the 3D view.
 
@@ -34,6 +34,7 @@ Select something first, then use a tool. Its values show in a card at the bottom
 | Opening | [[Ctrl+Shift+O]] | Cuts a door or window through a wall |
 | Solidify | | Gives faces a thickness |
 | Hollow | [[Ctrl+Shift+W]] | Turns a solid block into a room |
+| Flip Faces | [[Shift+N]] | Turns faces to point the other way |
 | Jumble | [[J]] | Moves vertices by a pattern: hills, ridges, cells |
 
 ### Cut and split
@@ -45,6 +46,8 @@ Select something first, then use a tool. Its values show in a card at the bottom
 | Knife | [[Shift+K]] | Cuts new edges point by point |
 | Subdivide | [[Alt+V]] | Splits faces into a grid |
 | Slice | [[Shift+X]] | Splits whole objects along a line |
+| Connect | [[V]] | Joins the selection with new edges |
+| Slide | [[Shift+V]] | Slides the selection along neighbouring edges |
 | Detach Faces | [[N]] | Moves faces into a new object |
 
 ### Join and copy
@@ -60,71 +63,6 @@ Select something first, then use a tool. Its values show in a card at the bottom
 | Array | | Copies in a line or around a circle |
 | Group | [[Ctrl+G]] | Parts that select and move together |
 
-## Texture and UV
-
-| Do | How |
-|---|---|
-| Open the Material Browser | [[Ctrl+M]] |
-| Add materials: blank, from images, from texture sets | Material Browser → **Create** |
-| Apply the active material | [[Shift+T]] |
-| Make a material from an image | [[Ctrl+Shift+I]], or drop the image on the window |
-| Pick a face's material | [[Shift+Right-click]] |
-| Continue a texture across an edge | [[Alt+Right-click]] |
-| Carry a texture along a strip (an arch, a pipe) | [[Ctrl+Alt+Right-click]] the next face; keep the button down to go on |
-| Fit the texture to a face | [[Ctrl+Alt+Numpad 5]] |
-| Fit a rectangle of an atlas to each face | [[Shift+H]] |
-| Copy and paste a face's UV | [[Ctrl+Alt+C]], [[Ctrl+Alt+V]] |
-| Show a UV checker | [[Alt+Shift+U]] |
-
-A UV editor, decals and vertex colours are in the **Texture** menu.
-
-- **Game Material:** a material can use a saved Godot material (`.tres`) from your game: Material Browser → Details. Godot puts it on the level as it is.
-- **Cast Shadow** (Details → Rendering): On, Off (a ceiling that should not darken the room), Double-Sided or Shadows Only.
-
-### Your own shader
-
-A material can be drawn with a `.gdshader` from your linked Godot game.
-
-1. Put the shader in your game, for example `res://shaders/water.gdshader`.
-2. In the Material Browser ([[Ctrl+M]]), select a material (or make one: **Create → Blank Material**), then **Details → Shader → Choose…** and pick the file.
-3. Each `uniform` gets a field: colour, slider, number, vector or texture. The 3D view shows the shader as you change them.
-4. Save: Godot gets your shader with your values.
-
-After you edit the shader file, press **Refresh** in the Material Browser. **Clear** goes back to the material's picture.
-
-Example: water with waves and a moving noise texture.
-
-```glsl
-shader_type spatial;
-
-uniform vec4 shallow_color : source_color = vec4(0.2, 0.7, 0.8, 1.0);
-uniform vec4 deep_color : source_color = vec4(0.02, 0.15, 0.3, 1.0);
-uniform float wave_speed : hint_range(0.0, 5.0) = 1.0;
-uniform float wave_height : hint_range(0.0, 0.5) = 0.05;
-uniform float roughness_value : hint_range(0.0, 1.0) = 0.1;
-uniform sampler2D noise_tex;
-
-void vertex() {
-	float t = TIME * wave_speed;
-	VERTEX.y += sin(VERTEX.x * 2.0 + t) * cos(VERTEX.z * 2.0 + t) * wave_height;
-}
-
-void fragment() {
-	float n = texture(noise_tex, UV + TIME * 0.02 * wave_speed).r;
-	ALBEDO = mix(deep_color.rgb, shallow_color.rgb, n);
-	ROUGHNESS = roughness_value;
-	METALLIC = 0.0;
-}
-```
-
-<figure class="shader-demo"><img src="../img/shader-water.gif" alt="A box drawn with the water shader in the Leveldot 3D view" width="1160" height="870" loading="lazy"><figcaption>The water shader on a box, live in Leveldot.</figcaption></figure>
-
-**Limitations right now:**
-
-- Only `shader_type spatial` (3D surfaces).
-- The shader file must be inside the linked game. A texture field takes an image from the game too.
-- A shader that uses global uniforms, the screen or depth texture, or an `#include` Leveldot cannot find is not used: the material's picture shows instead, and Validation ([[F8]]) says why.
-
 ## Props
 
 - **File → Import Models…** brings in GLB, glTF or FBX files (with Blender installed, `.blend` and `.obj` too). Dropping files on the window does the same.
@@ -138,7 +76,9 @@ void fragment() {
 
 | Do | Key |
 |---|---|
-| List problems: missing destinations, broken links | [[F8]] |
+| List the problems Leveldot found | [[F8]] |
 | Show what the player collides with | [[Alt+Shift+K]] |
 
 If something looks wrong, the status bar says so in yellow; [[Ctrl+Z]] undoes it.
+
+Next: [Texturing and UV](texturing.html).

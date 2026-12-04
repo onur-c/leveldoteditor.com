@@ -8,9 +8,9 @@ The addon's own screen in Godot: **Leveldot**, at the top beside 2D, 3D and Scri
 | Page | For |
 |---|---|
 | **Levels** | what arrived, refresh it, play it |
-| **Entities** | your entity types: make, check and shape them |
-| **Autoloads** | which of your singletons the levels can reach |
 | **Settings** | how the addon works in this game |
+| **Entities** (experimental) | your entity types: make, check and shape them |
+| **Autoloads** (experimental) | which of your singletons the levels can reach |
 
 ## Levels
 
@@ -27,6 +27,20 @@ The addon's own screen in Godot: **Leveldot**, at the top beside 2D, 3D and Scri
 | **Open in Level Editor** | opens the level's project in Leveldot |
 
 A level with Player Starts or Level Exits also shows **Level Flow**: where its exits lead and where it is entered from.
+
+## Settings
+
+- **Refresh automatically:** Godot rebuilds a level as soon as it is exported.
+- **Entities folder:** where **New Entity…** writes your types.
+- **Level editor program:** the Leveldot that **Open in Level Editor** starts.
+- **Physics** and **Navigation:** collision layers, step slopes, pushing bodies, navigation mesh.
+
+## Elsewhere in Godot
+
+- A status button on the top toolbar shows the last refresh; click it to open that level.
+- Select an entity in a level's scene: the Inspector has **Show in Leveldot** and **Open Entity Scene** (experimental).
+
+<div class="note"><p><span class="tag-exp">Experimental</span> The Entities and Autoloads pages belong to entities and logic, which are still being developed.</p></div>
 
 ## Entities
 
@@ -46,15 +60,3 @@ A level with Player Starts or Level Exits also shows **Level Flow**: where its e
 3. Switch off the members the levels should not use.
 
 Nothing is shown until you switch it on.
-
-## Settings
-
-- **Refresh automatically:** Godot rebuilds a level as soon as it is exported.
-- **Entities folder:** where **New Entity…** writes your types.
-- **Level editor program:** the Leveldot that **Open in Level Editor** starts.
-- **Physics** and **Navigation:** collision layers, step slopes, pushing bodies, navigation mesh.
-
-## Elsewhere in Godot
-
-- A status button on the top toolbar shows the last refresh; click it to open that level.
-- Select an entity in a level's scene: the Inspector has **Show in Leveldot** and **Open Entity Scene**.

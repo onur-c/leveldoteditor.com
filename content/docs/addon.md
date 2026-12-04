@@ -7,16 +7,16 @@
   <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">Exports the level</p></div>
   <div class="edge"><span>Save [[Ctrl+S]]</span></div>
   <div class="node accent"><p class="node-kicker">Leveldot Bridge, in Godot</p><p class="node-title">Builds the level scene</p></div>
-  <div class="edge"><span>it reads your scenes back</span></div>
-  <div class="node"><p class="node-kicker">Leveldot Editor</p><p class="node-title">Offers your entity types</p></div>
+  <div class="edge"><span>Play [[F5]]</span></div>
+  <div class="node"><p class="node-kicker">Your game scene</p><p class="node-title">You walk through it</p></div>
 </div>
 
 ## What it does
 
-- Builds each exported level as a Godot scene: meshes, materials, collision and entities, with the same tree as the Outliner.
+- Builds each exported level as a Godot scene: meshes, materials and collision, with the same tree as the Outliner.
 - Makes each level **a scene of your game** once, for your player and scripts.
-- Reads your scenes and scripts, so Leveldot can offer them as [entity types](new-entities.html).
 - Adds its own screen to Godot: [the Leveldot screen](leveldot-screen.html).
+- Reads your scenes and scripts, so Leveldot can offer them as [entity types](new-entities.html) (experimental).
 
 ## Install
 
