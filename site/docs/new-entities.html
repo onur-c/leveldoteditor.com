@@ -33,78 +33,145 @@
     <div class="doc-grid">
       <main class="doc page-new-entities" id="main">
         <h1>New entities <span class="tag-exp">Experimental</span></h1>
-        <p class="lead">Any 3D scene can be an entity type. No base class.</p>
+        <p class="lead">Your game owns all entity scenes and scripts. Write plain GDScript with no base class; Leveldot reads the scene's nodes and the root script's <code>@export</code> variables, signals and public functions.</p>
 <h2 id="ways-to-make-a-type">Ways to make a type</h2>
 <div class="cards three">
-  <div class="card"><p class="card-title">A scene you have</p><p>Right-click it in Godot → <strong>Use as Leveldot Entity</strong>.</p></div>
-  <div class="card"><p class="card-title">A new one</p><p>Leveldot screen → Entities → <strong>New Entity…</strong> Starts: Empty, Trigger Area, Switch, Prop, Pickup, Light, Particle Effect.</p></div>
-  <div class="card"><p class="card-title">A variant</p><p><strong>New Inherited Scene</strong> from an existing type.</p></div>
+  <div class="card"><p class="card-title">Use an existing scene</p><p>Right-click any 3D <code>.tscn</code> in Godot's FileSystem → <strong>Use as Leveldot Entity</strong>.</p></div>
+  <div class="card"><p class="card-title">Create from a starter</p><p>Leveldot screen → Entities → <strong>New Entity…</strong> (Empty, Trigger Area, Switch, Prop, Pickup, Light, Particle Effect).</p></div>
+  <div class="card"><p class="card-title">Make a variant</p><p><strong>New Inherited Scene</strong> from an existing type. Inherits members and tracks its parent's defaults.</p></div>
 </div>
 
-<p>A linked Leveldot picks up new types when you return to it. <strong>Update from Godot</strong> in the Entity Catalog (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>A</kbd></span></span>) reads them on demand.</p>
-<h2 id="without-code">Without code</h2>
+<p>A linked Leveldot reloads new and changed types when you switch back to it. Use <strong>Update from Godot</strong> in the Entity Catalog (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>A</kbd></span></span>) to reload on demand.</p>
+<h2 id="scripting-contract">Scripting contract</h2>
+<table>
+<thead>
+<tr>
+<th>GDScript</th>
+<th>In Leveldot</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>@export</code> variable</td>
+<td><strong>Property</strong></td>
+<td><code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code>, <code>Vector3</code>, <code>Color</code>, <code>@export_range</code>, <code>@export_enum</code> / enums, <code>@export_file("*.tscn")</code></td>
+</tr>
+<tr>
+<td><code>signal</code></td>
+<td><strong>Announces</strong></td>
+<td>0 or 1 typed value (<code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code>, <code>Vector3</code>)</td>
+</tr>
+<tr>
+<td>Public <code>func</code></td>
+<td><strong>Performs</strong></td>
+<td>0 or 1 typed parameter; return <code>false</code> from <code>-&gt; bool</code> to refuse</td>
+</tr>
+<tr>
+<td><code>##</code> doc comment</td>
+<td>Help text</td>
+<td>Above the first member: entity description; above a member: tooltip</td>
+</tr>
+<tr>
+<td><code>const LEVELDOT_CATEGORY</code></td>
+<td>Drawer group</td>
+<td>Files the type under that heading in the Entities drawer</td>
+</tr>
+<tr>
+<td><code>const LEVELDOT_EDITOR_SIZE</code></td>
+<td>Custom box</td>
+<td><code>Vector3</code> in metres when shapes do not describe the size</td>
+</tr>
+<tr>
+<td><code>const LEVELDOT_SHOWN_WHEN</code></td>
+<td>Conditional rows</td>
+<td>Shows properties, announces or performs only for matching values</td>
+</tr>
+<tr>
+<td><code>@icon("res://...")</code></td>
+<td>Palette &amp; 3D icon</td>
+<td>Shown when the scene has no mesh, shape, light or marker to draw</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Names starting with <code>_</code> stay private. Multi-argument functions and signals stay ordinary game code and are listed quietly under <strong>Not Offered</strong>.</li>
+<li>Property defaults come from the scene's saved Inspector values (else the script's initialiser). A level saves only the properties it changes, so editing a default in Godot updates every untouched placement automatically.</li>
+</ul>
+<h2 id="without-code-godots-entities-page">Without code (Godot's Entities page)</h2>
 <figure class="screen"><img src="../img/godot-entities.jpg" alt="The Entities page: the entity types on the left, the selected type's scene, script, properties and performs on the right" width="1024" height="618" loading="lazy"></figure>
 
 <table>
 <thead>
 <tr>
 <th>On the Entities page</th>
-<th></th>
+<th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Add Node Property…</strong></td>
-<td>exposes a node's value, such as a light's colour</td>
+<td>Exposes any node or resource property (such as a light's colour or a <code>CollisionShape3D</code>'s <code>shape › size</code>). Each placed entity gets its own copy of the resource.</td>
 </tr>
 <tr>
 <td><strong>Use as Box</strong></td>
-<td>a box you size in the level</td>
+<td>Binds a <code>Vector3</code> node property as the entity's box so Leveldot's face handles resize the volume while node scale stays <code>1</code>.</td>
 </tr>
 <tr>
 <td><strong>Add Component…</strong></td>
-<td>adds a child node's script, such as <code>Health</code></td>
+<td>Exposes a child node's script (such as a reusable <code>Health</code> node) as <strong>Health › died</strong>, <strong>Health › heal</strong> and <strong>Health › Max Health</strong> with no forwarding code.</td>
+</tr>
+<tr>
+<td>Member switches</td>
+<td>Hide individual properties, signals or functions from Leveldot without renaming them.</td>
 </tr>
 </tbody>
 </table>
-<p>Defaults come from the scene: set them in the Inspector and save.</p>
-<h2 id="in-the-script">In the script</h2>
-<table>
-<thead>
-<tr>
-<th>GDScript</th>
-<th>In Leveldot</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>@export</code> variable</td>
-<td>property</td>
-</tr>
-<tr>
-<td>public function</td>
-<td>performs</td>
-</tr>
-<tr>
-<td>signal</td>
-<td>announces</td>
-</tr>
-<tr>
-<td><code>##</code> comment</td>
-<td>help text</td>
-</tr>
-<tr>
-<td><code>const LEVELDOT_CATEGORY</code></td>
-<td>drawer group</td>
-</tr>
-<tr>
-<td><code>@icon</code></td>
-<td>icon, for a type with nothing to draw</td>
-</tr>
-</tbody>
-</table>
-<p>Signals and functions take at most one value (<code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code>, <code>Vector3</code>). Return <code>false</code> from a function to refuse. Names starting with <code>_</code> stay private.</p>
+<h2 id="example-a-trigger-area">Example: a trigger area</h2>
+<p>Create a scene with an <code>Area3D</code> root and a <code>CollisionShape3D</code> child named <code>Shape</code> holding a <code>BoxShape3D</code> (or sphere, capsule or cylinder):</p>
+<div class="tree"><pre>
+Trigger Area     <span>Area3D (root, script below)</span>
+└─ Shape         <span>CollisionShape3D with BoxShape3D</span>
+</pre></div>
+
+<p>Attach a plain script (<code>trigger_area.gd</code>):</p>
+<pre><code class="language-gdscript">extends Area3D
+## Fires when a body in the &quot;player&quot; group walks in or out.
+
+## The player walked in.
+signal entered
+## The player walked out.
+signal exited
+
+
+func _ready() -&gt; void:
+    body_entered.connect(_on_body_entered)
+    body_exited.connect(_on_body_exited)
+
+
+func _on_body_entered(body: Node3D) -&gt; void:
+    if body.is_in_group(&quot;player&quot;):
+        entered.emit()
+
+
+func _on_body_exited(body: Node3D) -&gt; void:
+    if body.is_in_group(&quot;player&quot;):
+        exited.emit()
+</code></pre>
+<ol>
+<li>Right-click <code>trigger_area.tscn</code> in Godot's FileSystem → <strong>Use as Leveldot Entity</strong>.</li>
+<li>Open <strong>Leveldot screen → Entities → Trigger Area → Add Node Property…</strong>, pick <code>Shape</code> → <code>shape › size</code>, name it <strong>Size</strong>, and tick <strong>Use as Box</strong>.</li>
+</ol>
+<p><strong>What Leveldot shows:</strong> a resizable wireframe volume with six face handles, a <strong>Size</strong> property in Details, and <strong>Announces:</strong> <code>entered</code>, <code>exited</code>. Each placement gets its own <code>BoxShape3D</code> copy so resizing one trigger never affects another.</p>
 <h2 id="example-a-generator">Example: a generator</h2>
+<p>Build a scene in Godot with whatever nodes your game needs — meshes, collision, a status light — and attach a plain script (<code>generator.gd</code>):</p>
+<div class="tree"><pre>
+Generator        <span>Node3D (root, script below)</span>
+├─ Body          <span>StaticBody3D + CollisionShape3D</span>
+├─ Mesh          <span>MeshInstance3D (your model)</span>
+└─ StatusLight   <span>OmniLight3D</span>
+</pre></div>
+
 <pre><code class="language-gdscript">## A generator. Fill it up and it powers the room.
 extends Node3D
 
@@ -120,6 +187,7 @@ signal fuel_changed(litres: float)
 
 var _fuel := 0.0
 
+
 ## Pours fuel in.
 func add_fuel(litres: float) -&gt; void:
     if _fuel &gt;= capacity:
@@ -129,6 +197,7 @@ func add_fuel(litres: float) -&gt; void:
     if _fuel &gt;= capacity:
         powered_up.emit()
 
+
 ## Stops it and empties the tank. Refused while it is empty.
 func shut_down() -&gt; bool:
     if _fuel &lt;= 0.0:
@@ -137,9 +206,38 @@ func shut_down() -&gt; bool:
     fuel_changed.emit(_fuel)
     return true
 </code></pre>
+<p>Right-click <code>generator.tscn</code> → <strong>Use as Leveldot Entity</strong>.</p>
+<p><strong>What Leveldot shows for Generator:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Where in Leveldot</th>
+<th>What appears automatically</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entities drawer</strong> (<span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>A</kbd></span></span>)</td>
+<td>Filed under <strong>Machines</strong>, with a rendered three-quarter thumbnail of its mesh and shapes</td>
+</tr>
+<tr>
+<td><strong>3D view</strong></td>
+<td>Draws <code>Mesh</code>, its collision shape outline and <code>StatusLight</code>; snaps and drops onto surfaces using the collision box</td>
+</tr>
+<tr>
+<td><strong>Details → Properties</strong></td>
+<td><strong>Capacity</strong> slider (<code>1.0</code>–<code>100.0</code>, default <code>20.0</code> from <code>generator.tscn</code>) with its <code>##</code> tooltip</td>
+</tr>
+<tr>
+<td><strong>Details → Events</strong></td>
+<td><strong>Announces:</strong> <code>powered_up</code>, <code>fuel_changed(litres)</code> · <strong>Performs:</strong> <code>add_fuel(litres)</code>, <code>shut_down</code></td>
+</tr>
+</tbody>
+</table>
+<p>Next: wire <strong>Trigger Area</strong> and <strong>Generator</strong> together in <a href="logic.html#example-the-generator">Logic</a>.</p>
         <nav class="pager" aria-label="Pages"><a class="pager-prev" href="entities.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Entities</span></a><a class="pager-next" href="logic.html"><span><small>Next</small>Logic</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
       </main>
-      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#ways-to-make-a-type">Ways to make a type</a></li><li><a href="#without-code">Without code</a></li><li><a href="#in-the-script">In the script</a></li><li><a href="#example-a-generator">Example: a generator</a></li></ul></aside>
+      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#ways-to-make-a-type">Ways to make a type</a></li><li><a href="#scripting-contract">Scripting contract</a></li><li><a href="#without-code-godots-entities-page">Without code (Godot&#x27;s Entities page)</a></li><li><a href="#example-a-trigger-area">Example: a trigger area</a></li><li><a href="#example-a-generator">Example: a generator</a></li></ul></aside>
     </div>
   </div>
 </div>

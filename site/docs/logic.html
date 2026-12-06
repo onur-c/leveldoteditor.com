@@ -33,8 +33,39 @@
     <div class="doc-grid">
       <main class="doc page-logic" id="main">
         <h1>Logic <span class="tag-exp">Experimental</span></h1>
-        <p class="lead">Optional. Draw "when this happens, do this" between entities, right in the 3D view.</p>
-<h2 id="reactions">Reactions</h2>
+        <p class="lead">Optional. Wire what entities announce to what other entities — or your game — perform, using reactions, timers, level signals, flags and autoloads.</p>
+<h2 id="reactions-signals-and-functions">Reactions: signals and functions</h2>
+<p>Every rule in a level is a <strong>Reaction</strong>: <em>when this happens → do this</em>. Reactions can carry a value, wait a <strong>Delay</strong> (game seconds, following pause and <code>time_scale</code>), require a <strong>Flag</strong> to be on or off, fire every Nth time, or stop after a fire <strong>Limit</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>When (Trigger)</th>
+<th>Do (Action)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An entity <strong>announces</strong> a signal</td>
+<td>Make an entity <strong>perform</strong> a public function (with optional value)</td>
+</tr>
+<tr>
+<td><strong>Level starts</strong></td>
+<td><strong>Raise a level signal</strong></td>
+</tr>
+<tr>
+<td>A <strong>Timer</strong> ticks</td>
+<td><strong>Set, clear or toggle a flag</strong></td>
+</tr>
+<tr>
+<td>A <strong>Level signal</strong> is raised</td>
+<td><strong>Tell the game</strong> (call an autoload's public function)</td>
+</tr>
+<tr>
+<td>An <strong>Autoload</strong> announces a signal</td>
+<td>Write a message to the log</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
@@ -48,41 +79,74 @@
 <td><span class="keys"><span class="combo"><kbd>K</kbd></span></span></td>
 </tr>
 <tr>
-<td>Logic view</td>
+<td>Logic view (surfaces greyed, arrows shown)</td>
 <td><span class="keys"><span class="combo"><kbd>F4</kbd></span></span></td>
 </tr>
 <tr>
-<td>Level start, timers, level signals, flags</td>
+<td>Level Logic (level start, timers, level signals, flags, autoloads)</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>L</kbd></span></span></td>
 </tr>
 <tr>
-<td>All reactions</td>
+<td>All reactions (searchable list)</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>L</kbd></span></span></td>
 </tr>
 <tr>
-<td>Graph</td>
+<td>Logic Graph (visual overview &amp; Play Level trace)</td>
 <td><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>G</kbd></span></span></td>
+</tr>
+<tr>
+<td>Reaction lines overlay in Modeling view</td>
+<td><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>C</kbd></span></span></td>
 </tr>
 </tbody>
 </table>
 <h2 id="example-the-generator">Example: the generator</h2>
-<p>The <a href="new-entities.html#example-a-generator">generator</a> fills up with four cans, then lights the room. Turn the light's <strong>Starts On</strong> off first.</p>
+<p>Wire the <a href="new-entities.html#example-a-trigger-area">Trigger Area</a> and <a href="new-entities.html#example-a-generator">Generator</a> in Leveldot (press <span class="keys"><span class="combo"><kbd>K</kbd></span></span> on the Trigger Area, click the Generator; then press <span class="keys"><span class="combo"><kbd>K</kbd></span></span> on the Generator, click a light with <strong>Starts On</strong> off):</p>
 <div class="flow">
-  <div class="node"><p class="node-kicker">Trigger Area</p><p class="node-title">entered</p><p class="node-text">the player walks in with a can</p></div>
-  <div class="edge"><span>add_fuel, value 5</span></div>
-  <div class="node"><p class="node-kicker">Generator</p><p class="node-title">powered_up</p><p class="node-text">after four cans</p></div>
-  <div class="edge"><span>turn_on</span></div>
-  <div class="node accent"><p class="node-kicker">Omni Light</p><p class="node-title">The room lights up</p></div>
+  <div class="node"><p class="node-kicker">Trigger Area</p><p class="node-title">announces: entered</p><p class="node-text">player walks in</p></div>
+  <div class="edge"><span>performs: add_fuel (5)</span></div>
+  <div class="node"><p class="node-kicker">Generator</p><p class="node-title">announces: powered_up</p><p class="node-text">after 4 fills (20 L)</p></div>
+  <div class="edge"><span>performs: turn_on</span></div>
+  <div class="node accent"><p class="node-kicker">Omni Light</p><p class="node-title">Room lights up</p></div>
 </div>
 
+<p>If <code>shut_down()</code> returns <code>false</code> while the tank is empty, the reaction is reported as refused and stops there.</p>
+<h2 id="timers-level-signals-and-flags">Timers, level signals and flags</h2>
+<p>Open <strong>Level Logic</strong> (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>L</kbd></span></span>) for logic that belongs to the level as a whole rather than a single entity:</p>
+<ul>
+<li><strong>Level start:</strong> reactions that run once when the level enters the tree.</li>
+<li><strong>Timers:</strong> repeating interval timers (<code>Every X s</code>) owned by the level. Useful for hazard pulses, periodic spawns or ambience without adding timer nodes to every scene. Timers and reaction delays follow game time, pause and <code>time_scale</code>.</li>
+<li><strong>Level signals:</strong> named level-wide events such as <code>"Alarm"</code> or <code>"Power restored"</code>. Multiple entities can raise the same signal, and any number of reactions can listen to it once.</li>
+<li><strong>Flags:</strong> named level-wide booleans (<code>on</code> / <code>off</code>) such as <code>"Alarm armed"</code>. Reactions can set or toggle a flag and run only while a flag is on or off.</li>
+</ul>
+<p>Flags and timers start fresh whenever a level is entered. Both level signals and flags are also directly reachable from your GDScript through <code>$World/Leveldot_Signals</code>:</p>
+<pre><code class="language-gdscript">var signals := $World.get_node_or_null(&quot;Leveldot_Signals&quot;)
+if signals != null:
+    signals.power_restored.connect(_on_power_restored) # real Godot signal (snake_case)
+    signals.raise(&quot;Alarm&quot;)
+    if signals.get_flag(&quot;Alarm armed&quot;):
+        signals.set_flag(&quot;Alarm armed&quot;, false)
+</code></pre>
+<p>For a script that finishes a performed function after a timer or <code>await</code>, pass the call's context through <code>LeveldotNode.current_context(self)</code> and <code>LeveldotNode.emit_in_context(self, cause, func(): finished.emit())</code> to keep the reaction chain intact.</p>
 <h2 id="autoloads">Autoloads</h2>
 <figure class="screen"><img src="../img/godot-autoloads.jpg" alt="The Autoloads page: Leveldot can see GameState, with a switch for each thing it announces and performs" width="1024" height="662" loading="lazy"></figure>
 
-<p>Switch an autoload on here (Leveldot screen → <strong>Autoloads</strong>) and reactions can use its signals and functions.</p>
+<p>Use autoloads for state that outlives a level (score, inventory, audio manager, quest state):</p>
+<ol>
+<li>In Godot, open <strong>Leveldot screen → Autoloads</strong> and turn on <strong>Leveldot can see it</strong> for each singleton you want levels to reach (nothing is exposed by default; individual signals and functions can be toggled off).</li>
+<li>In Leveldot, open <strong>Level Logic</strong> (<span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>L</kbd></span></span>) → <strong>Game</strong> to see each autoload's signals and functions, or pick <strong>Do → Tell the game</strong> inside any reaction (for example <code>Game State › add_coin</code>).</li>
+</ol>
+<p>At run time, the Bridge connects only the autoload signals that the current level's reactions actually listen to, and disconnects them when the level leaves the tree.</p>
+<h2 id="debugging-reactions">Debugging reactions</h2>
+<ul>
+<li><strong>Play Level trace (<span class="keys"><span class="combo"><kbd>F5</kbd></span></span>):</strong> while playing from Leveldot, the game records which reactions fired (or why a reaction did not fire: flag off, refused, limit reached) and displays the summary beside each reaction and in the <strong>Logic Graph</strong> (<span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>G</kbd></span></span>).</li>
+<li><strong>Live log:</strong> tick <strong>Project Settings → Leveldot Bridge → Debug → Log Events</strong> to print every delivered reaction in Godot's Output panel.</li>
+<li><strong>Broken links:</strong> if a script renames or removes a signal or function, affected reactions are kept and marked <strong>!</strong>; use <strong>Remap to…</strong> to point them at the new name in one step.</li>
+</ul>
 <p>Logic is changing fast; say what you need on <a href="https://discord.gg/vPP3Z2pU8R">Discord</a>.</p>
         <nav class="pager" aria-label="Pages"><a class="pager-prev" href="new-entities.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>New entities</span></a><a class="pager-next" href="changelog.html"><span><small>Next</small>Changelog</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
       </main>
-      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#reactions">Reactions</a></li><li><a href="#example-the-generator">Example: the generator</a></li><li><a href="#autoloads">Autoloads</a></li></ul></aside>
+      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#reactions-signals-and-functions">Reactions: signals and functions</a></li><li><a href="#example-the-generator">Example: the generator</a></li><li><a href="#timers-level-signals-and-flags">Timers, level signals and flags</a></li><li><a href="#autoloads">Autoloads</a></li><li><a href="#debugging-reactions">Debugging reactions</a></li></ul></aside>
     </div>
   </div>
 </div>

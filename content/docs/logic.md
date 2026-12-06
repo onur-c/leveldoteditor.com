@@ -1,34 +1,80 @@
 # Logic
 
-Optional. Draw "when this happens, do this" between entities, right in the 3D view.
+Optional. Wire what entities announce to what other entities — or your game — perform, using reactions, timers, level signals, flags and autoloads.
 {: .lead }
 
-## Reactions
+## Reactions: signals and functions
+
+Every rule in a level is a **Reaction**: *when this happens → do this*. Reactions can carry a value, wait a **Delay** (game seconds, following pause and `time_scale`), require a **Flag** to be on or off, fire every Nth time, or stop after a fire **Limit**.
+
+| When (Trigger) | Do (Action) |
+|---|---|
+| An entity **announces** a signal | Make an entity **perform** a public function (with optional value) |
+| **Level starts** | **Raise a level signal** |
+| A **Timer** ticks | **Set, clear or toggle a flag** |
+| A **Level signal** is raised | **Tell the game** (call an autoload's public function) |
+| An **Autoload** announces a signal | Write a message to the log |
 
 | Do | Key |
 |---|---|
 | Connect the selected entity to another | [[K]] |
-| Logic view | [[F4]] |
-| Level start, timers, level signals, flags | [[Ctrl+L]] |
-| All reactions | [[Ctrl+Shift+L]] |
-| Graph | [[Alt+G]] |
+| Logic view (surfaces greyed, arrows shown) | [[F4]] |
+| Level Logic (level start, timers, level signals, flags, autoloads) | [[Ctrl+L]] |
+| All reactions (searchable list) | [[Ctrl+Shift+L]] |
+| Logic Graph (visual overview & Play Level trace) | [[Alt+G]] |
+| Reaction lines overlay in Modeling view | [[Alt+Shift+C]] |
 
 ## Example: the generator
 
-The [generator](new-entities.html#example-a-generator) fills up with four cans, then lights the room. Turn the light's **Starts On** off first.
+Wire the [Trigger Area](new-entities.html#example-a-trigger-area) and [Generator](new-entities.html#example-a-generator) in Leveldot (press [[K]] on the Trigger Area, click the Generator; then press [[K]] on the Generator, click a light with **Starts On** off):
 
 <div class="flow">
-  <div class="node"><p class="node-kicker">Trigger Area</p><p class="node-title">entered</p><p class="node-text">the player walks in with a can</p></div>
-  <div class="edge"><span>add_fuel, value 5</span></div>
-  <div class="node"><p class="node-kicker">Generator</p><p class="node-title">powered_up</p><p class="node-text">after four cans</p></div>
-  <div class="edge"><span>turn_on</span></div>
-  <div class="node accent"><p class="node-kicker">Omni Light</p><p class="node-title">The room lights up</p></div>
+  <div class="node"><p class="node-kicker">Trigger Area</p><p class="node-title">announces: entered</p><p class="node-text">player walks in</p></div>
+  <div class="edge"><span>performs: add_fuel (5)</span></div>
+  <div class="node"><p class="node-kicker">Generator</p><p class="node-title">announces: powered_up</p><p class="node-text">after 4 fills (20 L)</p></div>
+  <div class="edge"><span>performs: turn_on</span></div>
+  <div class="node accent"><p class="node-kicker">Omni Light</p><p class="node-title">Room lights up</p></div>
 </div>
+
+If `shut_down()` returns `false` while the tank is empty, the reaction is reported as refused and stops there.
+
+## Timers, level signals and flags
+
+Open **Level Logic** ([[Ctrl+L]]) for logic that belongs to the level as a whole rather than a single entity:
+
+- **Level start:** reactions that run once when the level enters the tree.
+- **Timers:** repeating interval timers (`Every X s`) owned by the level. Useful for hazard pulses, periodic spawns or ambience without adding timer nodes to every scene. Timers and reaction delays follow game time, pause and `time_scale`.
+- **Level signals:** named level-wide events such as `"Alarm"` or `"Power restored"`. Multiple entities can raise the same signal, and any number of reactions can listen to it once.
+- **Flags:** named level-wide booleans (`on` / `off`) such as `"Alarm armed"`. Reactions can set or toggle a flag and run only while a flag is on or off.
+
+Flags and timers start fresh whenever a level is entered. Both level signals and flags are also directly reachable from your GDScript through `$World/Leveldot_Signals`:
+
+```gdscript
+var signals := $World.get_node_or_null("Leveldot_Signals")
+if signals != null:
+	signals.power_restored.connect(_on_power_restored) # real Godot signal (snake_case)
+	signals.raise("Alarm")
+	if signals.get_flag("Alarm armed"):
+		signals.set_flag("Alarm armed", false)
+```
+
+For a script that finishes a performed function after a timer or `await`, pass the call's context through `LeveldotNode.current_context(self)` and `LeveldotNode.emit_in_context(self, cause, func(): finished.emit())` to keep the reaction chain intact.
 
 ## Autoloads
 
 <figure class="screen"><img src="../img/godot-autoloads.jpg" alt="The Autoloads page: Leveldot can see GameState, with a switch for each thing it announces and performs" width="1024" height="662" loading="lazy"></figure>
 
-Switch an autoload on here (Leveldot screen → **Autoloads**) and reactions can use its signals and functions.
+Use autoloads for state that outlives a level (score, inventory, audio manager, quest state):
+
+1. In Godot, open **Leveldot screen → Autoloads** and turn on **Leveldot can see it** for each singleton you want levels to reach (nothing is exposed by default; individual signals and functions can be toggled off).
+2. In Leveldot, open **Level Logic** ([[Ctrl+L]]) → **Game** to see each autoload's signals and functions, or pick **Do → Tell the game** inside any reaction (for example `Game State › add_coin`).
+
+At run time, the Bridge connects only the autoload signals that the current level's reactions actually listen to, and disconnects them when the level leaves the tree.
+
+## Debugging reactions
+
+- **Play Level trace ([[F5]]):** while playing from Leveldot, the game records which reactions fired (or why a reaction did not fire: flag off, refused, limit reached) and displays the summary beside each reaction and in the **Logic Graph** ([[Alt+G]]).
+- **Live log:** tick **Project Settings → Leveldot Bridge → Debug → Log Events** to print every delivered reaction in Godot's Output panel.
+- **Broken links:** if a script renames or removes a signal or function, affected reactions are kept and marked **!**; use **Remap to…** to point them at the new name in one step.
 
 Logic is changing fast; say what you need on [Discord](https://discord.gg/vPP3Z2pU8R).
