@@ -168,7 +168,7 @@ func _on_body_exited(body: Node3D) -&gt; void:
 <div class="tree"><pre>
 Generator        <span>Node3D (root, script below)</span>
 ├─ Body          <span>StaticBody3D + CollisionShape3D</span>
-├─ Mesh          <span>MeshInstance3D (your model)</span>
+├─ Model         <span>your .glb, .fbx, .obj or .blend scene</span>
 └─ StatusLight   <span>OmniLight3D</span>
 </pre></div>
 
@@ -222,7 +222,7 @@ func shut_down() -&gt; bool:
 </tr>
 <tr>
 <td><strong>3D view</strong></td>
-<td>Draws <code>Mesh</code>, its collision shape outline and <code>StatusLight</code>; snaps and drops onto surfaces using the collision box</td>
+<td>Draws <code>Model</code>, its collision shape outline and <code>StatusLight</code>; snaps and drops onto surfaces using the collision box</td>
 </tr>
 <tr>
 <td><strong>Details → Properties</strong></td>

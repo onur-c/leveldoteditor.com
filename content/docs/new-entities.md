@@ -88,7 +88,7 @@ Build a scene in Godot with whatever nodes your game needs — meshes, collision
 <div class="tree"><pre>
 Generator        <span>Node3D (root, script below)</span>
 ├─ Body          <span>StaticBody3D + CollisionShape3D</span>
-├─ Mesh          <span>MeshInstance3D (your model)</span>
+├─ Model         <span>your .glb, .fbx, .obj or .blend scene</span>
 └─ StatusLight   <span>OmniLight3D</span>
 </pre></div>
 
@@ -135,7 +135,7 @@ Right-click `generator.tscn` → **Use as Leveldot Entity**.
 | Where in Leveldot | What appears automatically |
 |---|---|
 | **Entities drawer** ([[Shift+A]]) | Filed under **Machines**, with a rendered three-quarter thumbnail of its mesh and shapes |
-| **3D view** | Draws `Mesh`, its collision shape outline and `StatusLight`; snaps and drops onto surfaces using the collision box |
+| **3D view** | Draws `Model`, its collision shape outline and `StatusLight`; snaps and drops onto surfaces using the collision box |
 | **Details → Properties** | **Capacity** slider (`1.0`–`100.0`, default `20.0` from `generator.tscn`) with its `##` tooltip |
 | **Details → Events** | **Announces:** `powered_up`, `fuel_changed(litres)` · **Performs:** `add_fuel(litres)`, `shut_down` |
 
