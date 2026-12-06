@@ -6,7 +6,7 @@
 <title>Logic · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: logic.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=59bc61df27">
+<link rel="stylesheet" href="../style.css?v=949ea2940f">
 </head>
 <body class="docs">
 <header class="top">
@@ -33,7 +33,7 @@
     <div class="doc-grid">
       <main class="doc page-logic" id="main">
         <h1>Logic <span class="tag-exp">Experimental</span></h1>
-        <p class="lead">Optional. Wire what entities announce to what other entities — or your game — perform, using reactions, timers, level signals, flags and autoloads.</p>
+        <p class="lead">Optional. Wire what entities announce to what other entities or your game perform, using reactions, timers, level signals, flags and autoloads.</p>
 <h2 id="reactions-signals-and-functions">Reactions: signals and functions</h2>
 <p>Every rule in a level is a <strong>Reaction</strong>: <em>when this happens → do this</em>. Reactions can carry a value, wait a <strong>Delay</strong> (game seconds, following pause and <code>time_scale</code>), require a <strong>Flag</strong> to be on or off, fire every Nth time, or stop after a fire <strong>Limit</strong>.</p>
 <table>
@@ -128,7 +128,7 @@ if signals != null:
         signals.set_flag(&quot;Alarm armed&quot;, false)
 </code></pre>
 <h3 id="emitting-after-a-timer-or-await">Emitting after a timer or <code>await</code></h3>
-<p>You do not need to do this every time: a plain <code>opened.emit()</code> after a timer, tween or <code>await</code> always triggers the next reaction. Only for edge cases — such as guarding delayed feedback loops or keeping a delayed signal linked in the <span class="keys"><span class="combo"><kbd>F5</kbd></span></span> trace — pass the call context:</p>
+<p>You do not need to do this every time: a plain <code>opened.emit()</code> after a timer, tween or <code>await</code> always triggers the next reaction. Only for edge cases, such as guarding delayed feedback loops or keeping a delayed signal linked in the <span class="keys"><span class="combo"><kbd>F5</kbd></span></span> trace, pass the call context:</p>
 <pre><code class="language-gdscript">func open() -&gt; void:
     var cause := LeveldotNode.current_context(self) # remember which chain called open()
     await get_tree().create_timer(2.0).timeout

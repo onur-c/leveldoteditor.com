@@ -6,7 +6,7 @@
 <title>New entities · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: new entities.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=59bc61df27">
+<link rel="stylesheet" href="../style.css?v=949ea2940f">
 </head>
 <body class="docs">
 <header class="top">
@@ -164,7 +164,7 @@ func _on_body_exited(body: Node3D) -&gt; void:
 </ol>
 <p><strong>What Leveldot shows:</strong> a resizable wireframe volume with six face handles, a <strong>Size</strong> property in Details, and <strong>Announces:</strong> <code>entered</code>, <code>exited</code>. Each placement gets its own <code>BoxShape3D</code> copy so resizing one trigger never affects another.</p>
 <h2 id="example-a-generator">Example: a generator</h2>
-<p>Build a scene in Godot with whatever nodes your game needs — meshes, collision, a status light — and attach a plain script (<code>generator.gd</code>):</p>
+<p>Build a scene in Godot with whatever nodes your game needs (meshes, collision, a status light) and attach a plain script (<code>generator.gd</code>):</p>
 <div class="tree"><pre>
 Generator        <span>Node3D (root, script below)</span>
 ├─ Body          <span>StaticBody3D + CollisionShape3D</span>

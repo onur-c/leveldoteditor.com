@@ -82,6 +82,8 @@ def main() -> int:
             hit = rx.search(visible)
             if hit:
                 problems.append(f"{rel}: '{hit.group(0)}': say {word}, the editor's word")
+        if "\u2014" in text:
+            problems.append(f"{rel}: em-dash ('\\u2014') is not allowed on the site; use a comma or '-'")
         if "{{" in text or "TODO" in text:
             problems.append(f"{rel}: unfinished placeholder text")
         if re.search(r"[A-Za-z]:\\\\?Users|@gmail\.com", text):
@@ -104,6 +106,9 @@ def main() -> int:
     for name, url in build.LINKS.items():
         if url not in home:
             problems.append(f"index.html: the {name} link {url} is missing")
+    css_text = (SITE / "style.css").read_text(encoding="utf-8")
+    if "\u2014" in css_text:
+        problems.append("style.css: em-dash ('\\u2014') is not allowed on the site; use a comma or '-'")
     size = sum(f.stat().st_size for f in SITE.rglob("*") if f.is_file())
     if size > MAX_SITE_BYTES:
         problems.append(f"the site is {size // 1024} KB, over {MAX_SITE_BYTES // 1024} KB")

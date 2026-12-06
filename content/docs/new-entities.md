@@ -83,7 +83,7 @@ func _on_body_exited(body: Node3D) -> void:
 
 ## Example: a generator
 
-Build a scene in Godot with whatever nodes your game needs — meshes, collision, a status light — and attach a plain script (`generator.gd`):
+Build a scene in Godot with whatever nodes your game needs (meshes, collision, a status light) and attach a plain script (`generator.gd`):
 
 <div class="tree"><pre>
 Generator        <span>Node3D (root, script below)</span>

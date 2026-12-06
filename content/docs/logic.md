@@ -1,6 +1,6 @@
 # Logic
 
-Optional. Wire what entities announce to what other entities — or your game — perform, using reactions, timers, level signals, flags and autoloads.
+Optional. Wire what entities announce to what other entities or your game perform, using reactions, timers, level signals, flags and autoloads.
 {: .lead }
 
 ## Reactions: signals and functions
@@ -60,7 +60,7 @@ if signals != null:
 
 ### Emitting after a timer or `await`
 
-You do not need to do this every time: a plain `opened.emit()` after a timer, tween or `await` always triggers the next reaction. Only for edge cases — such as guarding delayed feedback loops or keeping a delayed signal linked in the [[F5]] trace — pass the call context:
+You do not need to do this every time: a plain `opened.emit()` after a timer, tween or `await` always triggers the next reaction. Only for edge cases, such as guarding delayed feedback loops or keeping a delayed signal linked in the [[F5]] trace, pass the call context:
 
 ```gdscript
 func open() -> void:

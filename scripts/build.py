@@ -236,7 +236,7 @@ def shortcuts_body(shortcuts) -> str:
                                          FIRST_KEYS.get(r["keys"], len(FIRST_KEYS)), r["keys"], r["command"].lower())):
             mode = "" if r["mode"] == "Any" else f'<span class="mode">{html.escape(r["mode"])}</span>'
             keys = keys_html(r["keys"]) if r["keys"] else '<span class="nokey">no key</span>'
-            what = re.sub(r"[*`]", "", r["what"])
+            what = re.sub(r"\s*\u2014\s*", " - ", re.sub(r"[*`]", "", r["what"]))
             items.append(
                 f'<li class="sc{"" if r["keys"] else " unbound"}" title="{html.escape(what)}">'
                 f'<span class="sc-name">{html.escape(r["command"])}{mode}</span>{keys}</li>')

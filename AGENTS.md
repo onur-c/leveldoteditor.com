@@ -100,6 +100,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 - **Geliştirici ağzı yok** (kullanıcı, 2026-11-27): ne "we / us / our" ne "I / me / my / mine"; ürünün adı
   kullanılır ("Leveldot does…", "on the Leveldot Discord"). `check_site.py` görünen metinde (kod, tuş ve
   dosya ağacı hariç) reddeder.
+- **Uzun tire (`\u2014`) yok** (kullanıcı, 2026-12-07): site metinlerinde, HTML'de ve CSS'te uzun tire kullanılmaz; yerine virgül veya `-` yazılır (`check_site.py` reddeder).
 - **Changelog** (`changelog.md`, kullanıcı 2026-11-27: adı Changelog, dokümanlarda hep en sonda): itch.io'ya
   çıkan her sürümde en üste bir bölüm (`## 0.220 · Ay Yıl`): en çok üç öne çıkan kart (ilgili doküman bölümüne bağlantı), sonra New / Better /
   Fixed maddeleri. Kaynak editörün `git log`'u ve kılavuzu; yalnız kullanıcının göreceği şey, iç terim yok.
