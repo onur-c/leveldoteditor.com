@@ -58,7 +58,16 @@ if signals != null:
 		signals.set_flag("Alarm armed", false)
 ```
 
-For a script that finishes a performed function after a timer or `await`, pass the call's context through `LeveldotNode.current_context(self)` and `LeveldotNode.emit_in_context(self, cause, func(): finished.emit())` to keep the reaction chain intact.
+### Emitting after a timer or `await`
+
+A plain `opened.emit()` always triggers the next reaction. If a function waits on a timer or `await` before emitting, pass the call context only when loop protection and the [[F5]] trace should treat the delayed signal as the same chain (optional):
+
+```gdscript
+func open() -> void:
+	var cause := LeveldotNode.current_context(self) # remember which chain called open()
+	await get_tree().create_timer(2.0).timeout
+	LeveldotNode.emit_in_context(self, cause, func() -> void: opened.emit())
+```
 
 ## Autoloads
 
