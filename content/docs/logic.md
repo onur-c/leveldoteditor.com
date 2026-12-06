@@ -60,7 +60,7 @@ if signals != null:
 
 ### Emitting after a timer or `await`
 
-A plain `opened.emit()` always triggers the next reaction. If a function waits on a timer or `await` before emitting, pass the call context only when loop protection and the [[F5]] trace should treat the delayed signal as the same chain (optional):
+You do not need to do this every time: a plain `opened.emit()` after a timer, tween or `await` always triggers the next reaction. Only for edge cases — such as guarding delayed feedback loops or keeping a delayed signal linked in the [[F5]] trace — pass the call context:
 
 ```gdscript
 func open() -> void:
