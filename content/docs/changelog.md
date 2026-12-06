@@ -1,6 +1,6 @@
 # Changelog
 
-The latest version first. Download it on [itch.io](https://onur-c.itch.io/leveldot-editor); projects from earlier versions open as they are.
+Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor).
 {: .lead }
 
 ## 0.289 · December 2026
