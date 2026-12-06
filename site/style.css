@@ -222,6 +222,12 @@ section > h2 {
 }
 .step-list h3 { font-size: 17px; }
 .step-list p { margin: 0; color: var(--text-muted); font-size: 15px; }
+.step-note {
+  margin: 14px 0 0; padding: 10px 14px;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--text-muted); font-size: 14.5px;
+}
+.step-note strong { color: var(--text); }
 
 /* features: shared-seam workstation grid */
 .feature-grid {
