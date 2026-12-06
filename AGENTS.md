@@ -71,7 +71,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   İngilizce, sade; her bölüm başlıklı, kısa maddeler / tablolar, üst üste uzun paragraf yok. Anlatılan şey
   editörün kılavuzunda (editör reposu `docs/MANUAL.md`, `LINK-GODOT.md`, `godot-addon/README.md`) olandır; site onu kısaltır,
   yeni iddia eklemez. Kafa karıştıran şey yazılmaz: hata kodları, iç terimler (reaction, export
-  schema…), ne anlattığını söylemeyen başlıklar (“Every day”); başlık bölümün işini söyler. Sayfa listesi, sırası ve kenar çubuğu grupları
+  schema…), ne anlattığını söylemeyen başlıklar (“Every day”); başlık bölümün işini söyler. Sayfa listesi, sırası ve doküman sekme grupları
   (Getting started, Level editor, Godot, Experimental, Releases): `build.py` `GROUPS`; yeni sayfa mantıkça ait olduğu
   gruba girer. Uygulamadaki **Help → Open Docs** (F1) bu sitenin `/docs/` adresini açar.
 - **Tuşlar** `[[Ctrl+S]]` diye yazılır (`/` ile alternatif: `[[F7 / Alt+O]]`); `build.py` onları tuş
@@ -89,7 +89,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 - **Öne çıkan: level editörü, 3D modelleme, UV ve texturing; entity ve mantık (logic) arkada** (kullanıcı,
   2026-12-04: deneyseller ve yeterince sınanmadılar). Ana sayfada özellik kartı, ekran görüntüsü ve giriş
   metni onları anlatmaz; yalnız özelliklerin altında tek satırlık `.tag-exp` "Experimental" notu durur.
-  Dokümanlarda Entities, New entities, Game code ve Logic kenar çubuğunun **Experimental** grubundadır
+  Dokümanlarda Entities, New entities, Game code ve Logic doküman sekmelerinin **Experimental** grubundadır
   (Changelog'dan hemen önce; `build.py` `EXPERIMENTAL` o gruptan çıkar), sayfa başlığı etiket taşır (ayrıca
   uzun "gelişiyor" notu yok). Level / Godot sayfaları onlara yalnız kısa, "experimental" işaretli bağlantı verir.
 - **Öncelik yukarıda** (kullanıcı, 2026-11-26): her sayfada en çok gereken önce gelir. Ana sayfa:

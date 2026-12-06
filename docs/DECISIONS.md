@@ -47,3 +47,12 @@ in an Experimental group at the end of the sidebar. Replaces the page grouping o
 The docs read as bloated and explained the obvious (user, 2026-12-04). Pages say what to do and which key,
 trusting the reader. Install merged into Quick Start, the addon overview into Link Godot and Game code into
 Entities; the old addresses forward (`build.py` `REDIRECTS`) so published links keep working.
+
+## ADR-006 — SGI workstation visual system and folder-tab docs (2026-12-06)
+
+The previous dark-charcoal card layout and three-column left-sidebar docs looked too close to Scythe Editor's
+VitePress site (user, 2026-12-06). Both the home page and docs now use a classic workstation aesthetic paired
+with modern typography and spacing: cool-putty light and deep-slate dark palettes, sharp 3 px corners, subtle
+1 px machined bevels, recessed screenshot wells, a shared-seam feature grid, and folder-tab group navigation
+at the top of a single reading sheet (with a group page strip and right on-page TOC; flat wrapped tabs on
+phones). Zero decorative chrome, external libraries, or web fonts.

@@ -289,19 +289,33 @@ def render_content(text: str, known: set[str] | None, name: str) -> tuple[str, s
     return title, body, toc
 
 
-def side_title(group: str) -> str:
-    """A sidebar heading; the Experimental group's is the tag itself."""
-    label = EXP_TAG.strip() if group == "Experimental" else html.escape(group)
-    return f'<p class="side-title">{label}</p>'
+def doc_tab_label(group: str) -> str:
+    """A folder-tab label; the Experimental group carries an amber mark."""
+    if group == "Experimental":
+        return '<span class="exp-dot" aria-hidden="true"></span>Experimental'
+    return html.escape(group)
 
 
 def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> str:
     out = PAGES[index][0]
     current = ' aria-current="page"'
-    side = "\n    ".join(
-        side_title(group) + "".join(
-            f'<a href="{o}"{current if o == out else ""}>{html.escape(l)}</a>' for o, l, _ in pages)
-        for group, pages in GROUPS)
+    active_group = ""
+    active_pages: list[tuple[str, str, str]] = []
+    tab_links = []
+    for group, pages in GROUPS:
+        is_active = any(o == out for o, _, _ in pages)
+        if is_active:
+            active_group = group
+            active_pages = pages
+        first_out = pages[0][0]
+        state = ' aria-current="true"' if is_active else ""
+        tab_links.append(f'<a class="doc-tab" href="{first_out}"{state}>{doc_tab_label(group)}</a>')
+    tabs_block = f'<nav class="doc-tabs" aria-label="Documentation sections">{"".join(tab_links)}</nav>'
+    sub_block = ""
+    if len(active_pages) > 1:
+        sub_links = "".join(
+            f'<a href="{o}"{current if o == out else ""}>{html.escape(l)}</a>' for o, l, _ in active_pages)
+        sub_block = f'<nav class="doc-pages" aria-label="{html.escape(active_group)} pages">{sub_links}</nav>'
     on_page = "".join(f'<li><a href="#{i}">{html.escape(n)}</a></li>' for i, n in toc)
     toc_block = (f'<aside class="toc"><p class="toc-title">On this page</p><ul>{on_page}</ul></aside>'
                  if toc and out != "shortcuts.html" else "")
@@ -312,7 +326,7 @@ def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> s
     if index + 1 < len(PAGES):
         o, l, _ = PAGES[index + 1]
         pager.append(f'<a class="pager-next" href="{o}"><span><small>Next</small>{html.escape(l)}</span>{icon("arrow-right")}</a>')
-    wide = " wide" if out in ("shortcuts.html", "themes.html") else ""
+    wide = " wide" if out in ("shortcuts.html", "themes.html") or not toc_block else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -325,16 +339,19 @@ def doc_page(index: int, title: str, body: str, toc: list[tuple[str, str]]) -> s
 </head>
 <body class="docs">
 {header("../", "docs")}
-<div class="docs-layout{wide}">
-  <nav class="sidebar" aria-label="Documentation">
-    {side}
-  </nav>
-  <main class="doc page-{out.removesuffix('.html')}" id="main">
-    <h1>{html.escape(title)}{EXP_TAG if out in EXPERIMENTAL else ""}</h1>
-    {body}
-    <nav class="pager" aria-label="Pages">{"".join(pager)}</nav>
-  </main>
-  {toc_block}
+<div class="docs-wrap">
+  {tabs_block}
+  <div class="doc-sheet">
+    {sub_block}
+    <div class="doc-grid{wide}">
+      <main class="doc page-{out.removesuffix('.html')}" id="main">
+        <h1>{html.escape(title)}{EXP_TAG if out in EXPERIMENTAL else ""}</h1>
+        {body}
+        <nav class="pager" aria-label="Pages">{"".join(pager)}</nav>
+      </main>
+      {toc_block}
+    </div>
+  </div>
 </div>
 {footer("../")}
 <script src="{asset_url("../", "docs.js")}"></script>

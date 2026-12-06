@@ -6,7 +6,7 @@
 <title>Link Godot · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: link godot.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=45aa4e3377">
+<link rel="stylesheet" href="../style.css?v=6725924891">
 </head>
 <body class="docs">
 <header class="top">
@@ -26,17 +26,14 @@
     </nav>
   </div>
 </header>
-<div class="docs-layout">
-  <nav class="sidebar" aria-label="Documentation">
-    <p class="side-title">Getting started</p><a href="index.html">Quick Start</a>
-    <p class="side-title">Level editor</p><a href="navigation.html">How to Navigate</a><a href="basics.html">Basics</a><a href="tools.html">Modeling</a><a href="texturing.html">Texturing and UV</a><a href="themes.html">Themes</a><a href="shortcuts.html">Shortcuts</a>
-    <p class="side-title">Godot</p><a href="link-godot.html" aria-current="page">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a>
-    <p class="side-title"><span class="tag-exp">Experimental</span></p><a href="entities.html">Entities</a><a href="new-entities.html">New entities</a><a href="logic.html">Logic</a>
-    <p class="side-title">Releases</p><a href="changelog.html">Changelog</a>
-  </nav>
-  <main class="doc page-link-godot" id="main">
-    <h1>Link Godot</h1>
-    <p class="lead"><strong>File → Link Godot Project…</strong> installs the <strong>Leveldot Bridge</strong> addon in your game and exports your levels. First time? Follow the <a href="index.html#put-it-in-your-game">Quick Start</a>.</p>
+<div class="docs-wrap">
+  <nav class="doc-tabs" aria-label="Documentation sections"><a class="doc-tab" href="index.html">Getting started</a><a class="doc-tab" href="navigation.html">Level editor</a><a class="doc-tab" href="link-godot.html" aria-current="true">Godot</a><a class="doc-tab" href="entities.html"><span class="exp-dot" aria-hidden="true"></span>Experimental</a><a class="doc-tab" href="changelog.html">Releases</a></nav>
+  <div class="doc-sheet">
+    <nav class="doc-pages" aria-label="Godot pages"><a href="link-godot.html" aria-current="page">Link Godot</a><a href="leveldot-screen.html">Leveldot screen</a></nav>
+    <div class="doc-grid">
+      <main class="doc page-link-godot" id="main">
+        <h1>Link Godot</h1>
+        <p class="lead"><strong>File → Link Godot Project…</strong> installs the <strong>Leveldot Bridge</strong> addon in your game and exports your levels. First time? Follow the <a href="index.html#put-it-in-your-game">Quick Start</a>.</p>
 <h2 id="everyday-keys">Everyday keys</h2>
 <table>
 <thead>
@@ -110,9 +107,11 @@ res://
 <h2 id="troubleshooting">Troubleshooting</h2>
 <details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
 <details><summary>A level has no scene of its own</summary><p>It is made from <code>examples/level.tscn</code> in your entities folder. Restore it with <strong>Restore Example Entities…</strong> (Leveldot screen → Entities), or fix it if it does not open, then refresh.</p></details>
-    <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
-  </main>
-  <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision">Collision</a></li><li><a href="#lightmaps">Lightmaps</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
+        <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
+      </main>
+      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision">Collision</a></li><li><a href="#lightmaps">Lightmaps</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
+    </div>
+  </div>
 </div>
 <footer class="foot">
   <div class="foot-inner">
