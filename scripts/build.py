@@ -31,7 +31,7 @@ CONTENT = ROOT / "content" / "docs"
 
 LINKS = {
     "itch": "https://onur-c.itch.io/leveldot-editor",
-    "discord": "https://discord.gg/e3CdgVQxp",
+    "discord": "https://discord.gg/vPP3Z2pU8R",
     "youtube": "https://www.youtube.com/@LeveldotEditor",
 }
 

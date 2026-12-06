@@ -31,4 +31,4 @@ The [generator](new-entities.html#example-a-generator) fills up with four cans, 
 
 Switch an autoload on here (Leveldot screen → **Autoloads**) and reactions can use its signals and functions.
 
-Logic is changing fast; say what you need on [Discord](https://discord.gg/e3CdgVQxp).
+Logic is changing fast; say what you need on [Discord](https://discord.gg/vPP3Z2pU8R).
