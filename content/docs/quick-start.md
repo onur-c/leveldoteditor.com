@@ -13,7 +13,7 @@ Press [[Shift+B]], drag on the grid, then pull up the height: that is your first
 
 1. Save the project with [[Ctrl+S]].
 2. **File → Link Godot Project…** and pick the folder that holds `project.godot`.
-3. Open the game in Godot. If it was already open: **Project → Reload Current Project**.
+3. Open the game in Godot (if it was already open: **Project → Reload Current Project**) and make sure **Leveldot Bridge** is enabled under **Project → Project Settings → Plugins**.
 
 Godot refreshes the level and makes its game scene by itself: **Leveldot** screen → **Levels** → **Open Level Scene**.
 

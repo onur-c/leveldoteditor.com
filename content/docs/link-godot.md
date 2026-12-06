@@ -1,6 +1,6 @@
 # Link Godot
 
-**File → Link Godot Project…** installs the **Leveldot Bridge** addon in your game and exports your levels. First time? Follow the [Quick Start](index.html#put-it-in-your-game).
+**File → Link Godot Project…** installs the **Leveldot Bridge** plugin in your game and exports your levels; make sure it is enabled under **Project → Project Settings → Plugins** in Godot. First time? Follow the [Quick Start](index.html#put-it-in-your-game).
 {: .lead }
 
 ## Everyday keys
