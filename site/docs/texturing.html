@@ -45,25 +45,35 @@
 </thead>
 <tbody>
 <tr>
-<td>Material Browser</td>
-<td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>M</kbd></span></span></td>
+<td>Materials drawer</td>
+<td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>M</kbd></span></span>, or <strong>Materials</strong> in the status bar</td>
 </tr>
 <tr>
 <td>New material from an image</td>
 <td><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>I</kbd></span></span>, or drop the image</td>
 </tr>
 <tr>
-<td>Apply</td>
-<td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></span></td>
+<td>Apply the Active Material</td>
+<td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></span>, or drag a tile onto a face</td>
 </tr>
 <tr>
 <td>Pick from a face</td>
 <td><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>Right-click</kbd></span></span></td>
 </tr>
+<tr>
+<td>Blockout materials</td>
+<td><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>1</kbd></span></span> to <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>9</kbd></span></span></td>
+</tr>
 </tbody>
 </table>
-<p><strong>Create</strong> in the browser also adds texture sets (colour, normal, roughness…) and nine blockout materials.</p>
+<ul>
+<li>The <strong>Active Material</strong> sits at the bottom of the Tools panel; new shapes use it too.</li>
+<li><strong>Create</strong> in Materials also adds texture sets (colour, normal, roughness…) and nine blockout materials.</li>
+<li>The button beside <strong>×</strong> pops Materials out into its own window, for a second monitor; <strong>Dock</strong> puts it back.</li>
+<li><strong>Edit Material…</strong> opens the Material Editor: maps, shading, sampling and <strong>Appearance Source</strong>.</li>
+</ul>
 <h2 id="uvs">UVs</h2>
+<p><strong>UV Mapping</strong> in the Tools panel places the texture on the selected faces: <strong>W / H</strong> in metres, <strong>X / Y</strong> offset, <strong>Rot</strong>, Fit, Justify and Flip. Drag a number sideways to scrub it.</p>
 <table>
 <thead>
 <tr>
@@ -72,6 +82,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Move, size, turn the texture on the face</td>
+<td><span class="keys"><span class="combo"><kbd>U</kbd></span></span>, then drag the gizmo</td>
+</tr>
 <tr>
 <td>Wrap across an edge</td>
 <td><span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Right-click</kbd></span></span></td>
@@ -102,7 +116,14 @@
 </tr>
 </tbody>
 </table>
-<p>For finer work, drag on the <strong>UV pad</strong> under <strong>Surface</strong>, or open the <strong>UV Editor</strong> from the Texture menu.</p>
+<h3 id="projection">Projection</h3>
+<ul>
+<li><strong>Box:</strong> each face along the axis nearest it; new shapes start this way, like a fresh brush in Hammer or TrenchBroom.</li>
+<li><strong>Planar:</strong> each face flat along its own direction.</li>
+<li><strong>World / Object:</strong> whose axes the projection follows.</li>
+</ul>
+<p>A cone's side, a UV sphere and an arch's curve are wrapped round instead; <strong>Box</strong> gives them the projected look.</p>
+<p>For finer work, open the <strong>UV Editor</strong> from the Texture menu. In an atlas, <strong>Texture → Release Region</strong> lets the texture move past its rectangle.</p>
 <p>Lightmap UVs (UV2) are made for you on export: <a href="link-godot.html#lightmaps">Lightmaps</a>.</p>
 <h2 id="hotspot-atlases">Hotspot atlases</h2>
 <p>A trim sheet holds many pieces in one texture: panels, trims, frames. Mark the pieces once, and Leveldot picks the right one for each face.</p>
@@ -137,12 +158,12 @@
 </table>
 <p>Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner.</p>
 <h2 id="decals-and-vertex-colours">Decals and vertex colours</h2>
-<p><strong>Draw Decal</strong> stamps the active material onto a face. <strong>Vertex Colour</strong> (Texture menu) paints tint and shade.</p>
+<p><strong>Draw Decal</strong> stamps the active material onto a face. <strong>Vertex Colour</strong> (Details) paints tint and shade.</p>
 <h2 id="godot-materials-and-shaders">Godot materials and shaders</h2>
-<p>In the Material Browser's Details:</p>
+<p>In the Material Editor's <strong>Appearance Source</strong>:</p>
 <ul>
 <li><strong>Game Material</strong> uses a <code>.tres</code> material of your game.</li>
-<li><strong>Shader → Choose…</strong> uses a <code>.gdshader</code> of your game. Its uniforms become fields, previewed live. Press <strong>Refresh</strong> after editing the file.</li>
+<li><strong>Game Shader → Choose…</strong> uses a <code>.gdshader</code> of your game. Its uniforms become fields, previewed live. Press <strong>Refresh</strong> in Materials after editing the file.</li>
 </ul>
 <p>Only <code>spatial</code> shaders. Ones that read the screen or depth, or use global uniforms, show up in the game but not in Leveldot.</p>
 <h2 id="your-own-shader">Your own shader</h2>

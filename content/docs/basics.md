@@ -15,6 +15,9 @@
 |---|---|
 | Add or remove | [[Shift+Click]] |
 | Many | Drag a rectangle |
+| Paint like a brush | **Circle** above the 3D view, then drag; [[Wheel]] sizes it |
+| Through an opening | [[H]] hides the selected faces (Face Mode), [[Alt+H]] shows them |
+| Faces seen from behind | **Overlays → Select Back Faces** |
 | Connected faces (Face Mode), an edge loop (Edge Mode) | Double-click |
 | Only faces on the same plane; add another edge loop | [[Shift+Double-click]] |
 | None | [[Alt+A]] |

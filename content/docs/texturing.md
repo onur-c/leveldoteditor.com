@@ -6,17 +6,24 @@
 
 | Do | How |
 |---|---|
-| Material Browser | [[Ctrl+M]] |
+| Materials drawer | [[Ctrl+M]], or **Materials** in the status bar |
 | New material from an image | [[Ctrl+Shift+I]], or drop the image |
-| Apply | [[Shift+T]] |
+| Apply the Active Material | [[Shift+T]], or drag a tile onto a face |
 | Pick from a face | [[Shift+Right-click]] |
+| Blockout materials | [[Alt+Shift+1]] to [[Alt+Shift+9]] |
 
-**Create** in the browser also adds texture sets (colour, normal, roughness…) and nine blockout materials.
+- The **Active Material** sits at the bottom of the Tools panel; new shapes use it too.
+- **Create** in Materials also adds texture sets (colour, normal, roughness…) and nine blockout materials.
+- The button beside **×** pops Materials out into its own window, for a second monitor; **Dock** puts it back.
+- **Edit Material…** opens the Material Editor: maps, shading, sampling and **Appearance Source**.
 
 ## UVs
 
+**UV Mapping** in the Tools panel places the texture on the selected faces: **W / H** in metres, **X / Y** offset, **Rot**, Fit, Justify and Flip. Drag a number sideways to scrub it.
+
 | Do | How |
 |---|---|
+| Move, size, turn the texture on the face | [[U]], then drag the gizmo |
 | Wrap across an edge | [[Alt+Right-click]] |
 | Flow along an arch or pipe | [[Ctrl+Alt+Right-click]] |
 | Fit to face | [[Ctrl+Alt+Numpad 5]] |
@@ -25,7 +32,15 @@
 | Reset | [[Ctrl+Alt+F]] |
 | UV checker | [[Alt+Shift+U]] |
 
-For finer work, drag on the **UV pad** under **Surface**, or open the **UV Editor** from the Texture menu.
+### Projection
+
+- **Box:** each face along the axis nearest it; new shapes start this way, like a fresh brush in Hammer or TrenchBroom.
+- **Planar:** each face flat along its own direction.
+- **World / Object:** whose axes the projection follows.
+
+A cone's side, a UV sphere and an arch's curve are wrapped round instead; **Box** gives them the projected look.
+
+For finer work, open the **UV Editor** from the Texture menu. In an atlas, **Texture → Release Region** lets the texture move past its rectangle.
 
 Lightmap UVs (UV2) are made for you on export: [Lightmaps](link-godot.html#lightmaps).
 
@@ -55,14 +70,14 @@ Leveldot picks by shape first, then by size at your texel density (px/m): a larg
 
 ## Decals and vertex colours
 
-**Draw Decal** stamps the active material onto a face. **Vertex Colour** (Texture menu) paints tint and shade.
+**Draw Decal** stamps the active material onto a face. **Vertex Colour** (Details) paints tint and shade.
 
 ## Godot materials and shaders
 
-In the Material Browser's Details:
+In the Material Editor's **Appearance Source**:
 
 - **Game Material** uses a `.tres` material of your game.
-- **Shader → Choose…** uses a `.gdshader` of your game. Its uniforms become fields, previewed live. Press **Refresh** after editing the file.
+- **Game Shader → Choose…** uses a `.gdshader` of your game. Its uniforms become fields, previewed live. Press **Refresh** in Materials after editing the file.
 
 Only `spatial` shaders. Ones that read the screen or depth, or use global uniforms, show up in the game but not in Leveldot.
 
