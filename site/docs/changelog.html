@@ -34,33 +34,53 @@
       <main class="doc page-changelog" id="main">
         <h1>Changelog</h1>
         <p class="lead">Download the latest version on <a href="https://onur-c.itch.io/leveldot-editor">itch.io</a>.</p>
-<h2 id="0289-december-2026">0.289 · December 2026</h2>
+<h2 id="0334-december-2026">0.334 · December 2026</h2>
 <div class="cards three">
-  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="new-entities.html#ways-to-make-a-type">How</a></p></div>
+  <div class="card"><p class="card-title">Texture on the face</p><p><span class="keys"><span class="combo"><kbd>U</kbd></span></span> puts a gizmo on the face: drag to move, size and turn its texture. <a href="texturing.html#uvs">How</a></p></div>
+  <div class="card"><p class="card-title">Materials drawer</p><p>Materials open under the 3D view; drag a tile onto a face. Pop it out for a second monitor. <a href="texturing.html#materials">How</a></p></div>
   <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="navigation.html#outliner-and-details">How</a></p></div>
-  <div class="card"><p class="card-title">Edit imported models</p><p><strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model. <a href="tools.html#props">How</a></p></div>
 </div>
 
 <h3 id="new">New</h3>
 <ul>
-<li>Entities now live in your game as ordinary scenes.</li>
-<li><strong>Autoloads in reactions:</strong> switch on a game singleton in Godot (Leveldot screen → <strong>Autoloads</strong>); levels hear what it announces and tell it to perform something (<strong>Level Logic → Game</strong>).</li>
-<li><strong>Remap Property…</strong> moves the stored values of a property you renamed in Godot.</li>
+<li><strong>Select Circle:</strong> paint a selection like a brush (<strong>Box | Circle</strong> above the 3D view).</li>
+<li><strong>Hide faces:</strong> <span class="keys"><span class="combo"><kbd>H</kbd></span></span> in Face Mode hides the selected faces so you can select through the opening; <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>H</kbd></span></span> brings them back.</li>
+<li><strong>UV Mapping</strong> in the Tools panel: size, offset, angle, Fit and Justify, <strong>Box</strong> or <strong>Planar</strong> projection, <strong>World</strong> or <strong>Object</strong> alignment. Drag a number to scrub it.</li>
+<li><strong>Release Region:</strong> an atlas texture can move past its rectangle.</li>
+<li><strong>Material Editor:</strong> one window per material, drawn as <strong>Standard PBR</strong>, a <strong>Game Material</strong> or a <strong>Game Shader</strong> of your game.</li>
+<li><strong>Edit imported models:</strong> <strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model.</li>
+<li><strong>Opposite views:</strong> Bottom, Back and Other Side (<span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></span>, <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span>, <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span></span>). <strong>Unlit</strong> <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd></span></span> draws a view without light.</li>
+<li><strong>Select Back Faces</strong> (Overlays) picks the inside of a box or the back of a wall.</li>
+<li><strong>Draw Sphere:</strong> <strong>UV</strong> or <strong>Quad</strong> (all quads, no poles). <strong>Draw Cone:</strong> <strong>Height cuts</strong>.</li>
 <li><strong>Spline:</strong> Flat, <strong>Wall</strong> (Height, Thickness) or <strong>Pipe</strong>.</li>
 <li><strong>Stairs:</strong> set <strong>Steps</strong> directly; <strong>Turn</strong> curves the flight into a spiral.</li>
 <li><strong>Weld</strong> has a <strong>Merge Distance</strong> on its tool card.</li>
 <li><strong>Make Face:</strong> <span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F</kbd></span></span> in Vertex Mode makes a face through the selected corners.</li>
 <li><strong>Loop and ring selection</strong> (<span class="keys"><span class="combo"><kbd>L</kbd></span></span>, <span class="keys"><span class="combo"><kbd>X</kbd></span></span>) follows a cylinder's rim and stops at openings; <span class="keys"><span class="combo"><kbd>Shift</kbd></span></span> + double-click adds an edge loop.</li>
 <li><strong>Extrude with the gizmo:</strong> hold <span class="keys"><span class="combo"><kbd>Shift</kbd></span></span> as you start a Move, Rotate or Scale drag in Face or Edge Mode.</li>
-<li><strong>Game Material:</strong> use a saved Godot material from your game on level geometry.</li>
+<li><strong>Physics Body</strong> shapes: Convex Hull, Box, <strong>Sphere</strong>, <strong>Capsule</strong> and <strong>Cylinder</strong>.</li>
 <li><strong>Cast Shadow</strong> per object: On, Off, Double-Sided, Shadows Only.</li>
-<li><strong>Change Type…</strong> gives placed entities another type and keeps their reactions.</li>
 <li><strong>Export as GLB</strong> for selected objects or a prop.</li>
+<li><strong>View → Half Resolution</strong> for big levels; <strong>UI Scale</strong> from 50 % to 200 %; <strong>Window → UI Font</strong>.</li>
+<li><strong>Help → Open Docs</strong> <span class="keys"><span class="combo"><kbd>F1</kbd></span></span> opens these docs; they replace the manual and tutorial inside the app.</li>
+<li><strong>Any scene is an entity:</strong> right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class.</li>
+<li><strong>Autoloads in reactions:</strong> switch on a game singleton in Godot (Leveldot screen → <strong>Autoloads</strong>); levels hear what it announces and tell it to perform something (<strong>Level Logic → Game</strong>).</li>
+<li><strong>Remap Property…</strong> moves the stored values of a property you renamed in Godot.</li>
+<li><strong>Change Type…</strong> gives placed entities another type and keeps their reactions.</li>
 <li>Volumes (Trigger Area, Level Exit, Fog Volume…) have a <strong>Size</strong> with face handles, also when their shape is a sphere, capsule or cylinder; lights have range and cone handles.</li>
-<li><strong>View → Half Resolution</strong> for big levels; <strong>UI Scale</strong> from 50 % to 200 %.</li>
 </ul>
 <h3 id="better">Better</h3>
 <ul>
+<li>New shapes are textured like a fresh brush in Hammer or TrenchBroom: each face along its nearest world axis, so a cylinder's top runs down its sides. Cones, UV spheres and arches wrap round.</li>
+<li>Rounded bevels: the texture runs from the top over the curve and down every wall, and the profiles match Blender's.</li>
+<li>The <strong>Active Material</strong> sits at the bottom of the Tools panel with all nine blockout swatches in one row.</li>
+<li>Details says where each override comes from (Default, Project, Material, Object, Face) and has <strong>Reset All</strong>.</li>
+<li>Sampling, Roughness and Metallic are set per project or per material.</li>
+<li>Top row: one main menu, <strong>Modeling | Logic</strong> in the middle, the linked game with a green, yellow or red dot beside <strong>Play</strong> and <strong>Export</strong>.</li>
+<li><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>E</kbd></span></span> on several faces follows their average direction.</li>
+<li>Big levels export, select, duplicate and delete much faster: a 1 500-object level exports in seconds.</li>
+<li>Levels in Godot share identical colour textures.</li>
+<li>Deleting an entity deletes its reactions in the same undo step.</li>
 <li>Godot shows each entity's real scene inside the level, and its lights bake with <strong>Bake Lightmaps</strong>.</li>
 <li>The 3D view draws particles with the settings their scene saves, and a scene's lights follow the colour, energy and visibility you set on the entity.</li>
 <li>Shader sliders and number drags show in the 3D view while you drag.</li>
@@ -75,9 +95,11 @@
 <h3 id="fixed">Fixed</h3>
 <ul>
 <li>Slice and Cut work on concave faces (an L or U shape).</li>
-<li>Fill Hole closes any opening, whichever way the faces around it point.</li>
+<li>Fill Hole closes any opening, whichever way the faces around it point, also openings that touch at a corner.</li>
 <li>Unevenly scaled decals no longer vanish as the camera turns.</li>
-<li>Refresh in Godot never leaves a level half updated.</li>
+<li><span class="keys"><span class="combo"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Z</kbd></span></span> while drawing a shape or settling cancels only that.</li>
+<li>A key pressed during a drag no longer starts another tool; a typed value never lands on another object.</li>
+<li>Refresh in Godot never leaves a level half updated, and an export never deletes a file Godot is reading.</li>
 <li>Many save, recovery and undo edge cases.</li>
 </ul>
 <h2 id="0220-november-2026">0.220 · November 2026</h2>
@@ -138,7 +160,7 @@
 <p>The first public alpha.</p>
         <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Logic</span></a></nav>
       </main>
-      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0289-december-2026">0.289 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
+      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0334-december-2026">0.334 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
     </div>
   </div>
 </div>

@@ -2,16 +2,16 @@
 
 ## The screen
 
-<figure class="annotated"><div class="annotated-img"><img src="../img/ui-window.jpg" alt="The Leveldot Editor window with its areas numbered" width="1920" height="1080" loading="lazy"><span class="pin" style="left:45.3%;top:5%">1</span><span class="pin" style="left:54.7%;top:9.7%">2</span><span class="pin" style="left:6.5%;top:80%">3</span><span class="pin" style="left:60%;top:62%">4</span><span class="pin" style="left:90.4%;top:40%">5</span><span class="pin" style="left:90.4%;top:84%">6</span><span class="pin" style="left:67.7%;top:98.4%">7</span></div></figure>
+<figure class="annotated"><div class="annotated-img"><img src="../img/ui-window.jpg" alt="The Leveldot Editor window with its areas numbered" width="1920" height="1080" loading="lazy"><span class="pin" style="left:56.8%;top:1.9%">1</span><span class="pin" style="left:87.5%;top:6.7%">2</span><span class="pin" style="left:6.5%;top:60%">3</span><span class="pin" style="left:60%;top:62%">4</span><span class="pin" style="left:90.4%;top:37%">5</span><span class="pin" style="left:90.4%;top:92.6%">6</span><span class="pin" style="left:67.7%;top:98.4%">7</span></div></figure>
 
 <ol class="legend">
-<li><strong>Menu and toolbar</strong></li>
-<li><strong>Blockout bar:</strong> shapes to draw</li>
-<li><strong>Tools</strong> [[F6]]</li>
+<li><strong>Top row:</strong> menu, project, Modeling | Logic, Play and Export</li>
+<li><strong>Toolbar:</strong> selection, Move, Rotate, Scale, UV Edit and the Blockout shapes</li>
+<li><strong>Tools</strong> [[F6]]: edit tools, UV Mapping, Active Material</li>
 <li><strong>3D view</strong></li>
 <li><strong>Outliner</strong> [[F7 / Alt+O]]</li>
 <li><strong>Details</strong></li>
-<li><strong>Status bar:</strong> hints for the current tool</li>
+<li><strong>Status bar:</strong> hints, and the Entities, Props and Materials drawers</li>
 </ol>
 
 ## Camera
@@ -25,6 +25,9 @@
 | Orbit | [[Alt+Left drag]] |
 | Frame the selection | [[F]] |
 | Four views | [[Alt+Q / Ctrl+Alt+Q]] |
+| Top, front, side | [[Alt+T]], [[Alt+F]], [[Alt+S]] |
+| Bottom, back, other side | [[Alt+Shift+T]], [[Alt+Shift+F]], [[Alt+Shift+S]] |
+| Without light | [[Alt+Shift+Z]] |
 
 ## Outliner and Details
 
@@ -42,4 +45,4 @@ Switch levels with the picker above the Outliner, or [[Ctrl+PageUp]] and [[Ctrl+
 
 ## Window
 
-**Window → UI Scale** resizes the interface. **View → Half Resolution** speeds up big levels.
+**Window → UI Scale** resizes the interface, **Window → UI Font** changes its font. **View → Half Resolution** speeds up big levels.

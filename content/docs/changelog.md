@@ -3,34 +3,54 @@
 Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor).
 {: .lead }
 
-## 0.289 · December 2026
+## 0.334 · December 2026
 
 <div class="cards three">
-  <div class="card"><p class="card-title">Any scene is an entity</p><p>Right-click a scene in Godot → <strong>Use as Leveldot Entity</strong>. Plain Godot scripts, no base class. <a href="new-entities.html#ways-to-make-a-type">How</a></p></div>
+  <div class="card"><p class="card-title">Texture on the face</p><p>[[U]] puts a gizmo on the face: drag to move, size and turn its texture. <a href="texturing.html#uvs">How</a></p></div>
+  <div class="card"><p class="card-title">Materials drawer</p><p>Materials open under the 3D view; drag a tile onto a face. Pop it out for a second monitor. <a href="texturing.html#materials">How</a></p></div>
   <div class="card"><p class="card-title">Parenting in the Outliner</p><p>Drag a row onto any object: it becomes its child and follows it, in Leveldot and in the game. <a href="navigation.html#outliner-and-details">How</a></p></div>
-  <div class="card"><p class="card-title">Edit imported models</p><p><strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model. <a href="tools.html#props">How</a></p></div>
 </div>
 
 ### New
 
-- Entities now live in your game as ordinary scenes.
-- **Autoloads in reactions:** switch on a game singleton in Godot (Leveldot screen → **Autoloads**); levels hear what it announces and tell it to perform something (**Level Logic → Game**).
-- **Remap Property…** moves the stored values of a property you renamed in Godot.
+- **Select Circle:** paint a selection like a brush (**Box | Circle** above the 3D view).
+- **Hide faces:** [[H]] in Face Mode hides the selected faces so you can select through the opening; [[Alt+H]] brings them back.
+- **UV Mapping** in the Tools panel: size, offset, angle, Fit and Justify, **Box** or **Planar** projection, **World** or **Object** alignment. Drag a number to scrub it.
+- **Release Region:** an atlas texture can move past its rectangle.
+- **Material Editor:** one window per material, drawn as **Standard PBR**, a **Game Material** or a **Game Shader** of your game.
+- **Edit imported models:** **Edit Base Mesh** opens a GLB, glTF or FBX prop as meshes you can model.
+- **Opposite views:** Bottom, Back and Other Side ([[Alt+Shift+T]], [[Alt+Shift+F]], [[Alt+Shift+S]]). **Unlit** [[Alt+Shift+Z]] draws a view without light.
+- **Select Back Faces** (Overlays) picks the inside of a box or the back of a wall.
+- **Draw Sphere:** **UV** or **Quad** (all quads, no poles). **Draw Cone:** **Height cuts**.
 - **Spline:** Flat, **Wall** (Height, Thickness) or **Pipe**.
 - **Stairs:** set **Steps** directly; **Turn** curves the flight into a spiral.
 - **Weld** has a **Merge Distance** on its tool card.
 - **Make Face:** [[Ctrl+F]] in Vertex Mode makes a face through the selected corners.
 - **Loop and ring selection** ([[L]], [[X]]) follows a cylinder's rim and stops at openings; [[Shift]] + double-click adds an edge loop.
 - **Extrude with the gizmo:** hold [[Shift]] as you start a Move, Rotate or Scale drag in Face or Edge Mode.
-- **Game Material:** use a saved Godot material from your game on level geometry.
+- **Physics Body** shapes: Convex Hull, Box, **Sphere**, **Capsule** and **Cylinder**.
 - **Cast Shadow** per object: On, Off, Double-Sided, Shadows Only.
-- **Change Type…** gives placed entities another type and keeps their reactions.
 - **Export as GLB** for selected objects or a prop.
+- **View → Half Resolution** for big levels; **UI Scale** from 50 % to 200 %; **Window → UI Font**.
+- **Help → Open Docs** [[F1]] opens these docs; they replace the manual and tutorial inside the app.
+- **Any scene is an entity:** right-click a scene in Godot → **Use as Leveldot Entity**. Plain Godot scripts, no base class.
+- **Autoloads in reactions:** switch on a game singleton in Godot (Leveldot screen → **Autoloads**); levels hear what it announces and tell it to perform something (**Level Logic → Game**).
+- **Remap Property…** moves the stored values of a property you renamed in Godot.
+- **Change Type…** gives placed entities another type and keeps their reactions.
 - Volumes (Trigger Area, Level Exit, Fog Volume…) have a **Size** with face handles, also when their shape is a sphere, capsule or cylinder; lights have range and cone handles.
-- **View → Half Resolution** for big levels; **UI Scale** from 50 % to 200 %.
 
 ### Better
 
+- New shapes are textured like a fresh brush in Hammer or TrenchBroom: each face along its nearest world axis, so a cylinder's top runs down its sides. Cones, UV spheres and arches wrap round.
+- Rounded bevels: the texture runs from the top over the curve and down every wall, and the profiles match Blender's.
+- The **Active Material** sits at the bottom of the Tools panel with all nine blockout swatches in one row.
+- Details says where each override comes from (Default, Project, Material, Object, Face) and has **Reset All**.
+- Sampling, Roughness and Metallic are set per project or per material.
+- Top row: one main menu, **Modeling | Logic** in the middle, the linked game with a green, yellow or red dot beside **Play** and **Export**.
+- [[Shift+E]] on several faces follows their average direction.
+- Big levels export, select, duplicate and delete much faster: a 1 500-object level exports in seconds.
+- Levels in Godot share identical colour textures.
+- Deleting an entity deletes its reactions in the same undo step.
 - Godot shows each entity's real scene inside the level, and its lights bake with **Bake Lightmaps**.
 - The 3D view draws particles with the settings their scene saves, and a scene's lights follow the colour, energy and visibility you set on the entity.
 - Shader sliders and number drags show in the 3D view while you drag.
@@ -45,9 +65,11 @@ Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor)
 ### Fixed
 
 - Slice and Cut work on concave faces (an L or U shape).
-- Fill Hole closes any opening, whichever way the faces around it point.
+- Fill Hole closes any opening, whichever way the faces around it point, also openings that touch at a corner.
 - Unevenly scaled decals no longer vanish as the camera turns.
-- Refresh in Godot never leaves a level half updated.
+- [[Ctrl+Z]] while drawing a shape or settling cancels only that.
+- A key pressed during a drag no longer starts another tool; a typed value never lands on another object.
+- Refresh in Godot never leaves a level half updated, and an export never deletes a file Godot is reading.
 - Many save, recovery and undo edge cases.
 
 ## 0.220 · November 2026
