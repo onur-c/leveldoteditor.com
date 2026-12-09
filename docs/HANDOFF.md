@@ -14,8 +14,9 @@ Current state only; replace, never append. History is `git log`, reasons are in 
   Godot (Link Godot, Leveldot screen); Experimental (Entities, New entities, Logic); Releases (Changelog).
 - The home page leads with modelling, UV and texturing; entities and logic have one tagged line. Its
   proportional-editing tile plays `proportional-editing.mp4` (`.shots video`).
-- Changelog's latest entry is 0.350 (editor app 0.350.1, master 00939941b): everything since the public
-  0.220, for the itch.io build of 2026-12-09. Every page was audited against that master on 2026-12-09 and
+- Changelog's latest entry is 0.351 (editor app 0.351.0, master a20889301): everything since the public
+  0.220, for the itch.io build of 2026-12-09; the editor runs on DirectX 12, Vulkan or OpenGL 3.3, so the
+  home page and Quick Start name no graphics API. Every page was audited against that master on 2026-12-09 and
   corrected (UV Mapping / Axis projection, toolbar selection icons, tool cards, multi-value signals and
   functions, reaction form fields, Leveldot screen buttons, exporting a game with selected scenes).
 

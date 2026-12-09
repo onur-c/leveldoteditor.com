@@ -1,6 +1,6 @@
 # Quick Start
 
-Windows 10 or 11 (64-bit) with Vulkan. Your game needs Godot 4.4 or later.
+Windows 10 or 11 (64-bit). Your game needs Godot 4.4 or later.
 {: .lead }
 
 ## Get Leveldot
