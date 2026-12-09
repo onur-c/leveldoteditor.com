@@ -31,7 +31,7 @@ Press [[F5]] in Leveldot to play. Your own player needs its origin at its feet a
 
 From now on [[Ctrl+S]] updates the game.
 
-<div class="note"><p>Changes saved inside <strong>World</strong> in Godot can hide later changes from Leveldot.</p></div>
+<div class="note danger"><p><strong>Do not edit World in Godot.</strong> Do not turn on <strong>Editable Children</strong> on it or change anything inside it: changes saved there hide later changes from Leveldot. To change the level, edit it in Leveldot.</p></div>
 
 ## Projects
 
