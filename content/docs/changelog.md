@@ -3,7 +3,7 @@
 Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor).
 {: .lead }
 
-## 0.350 · December 2026
+## 0.351 · December 2026
 
 <div class="cards three">
   <div class="card"><p class="card-title">Texture on the face</p><p>[[U]] puts a gizmo on the face: drag to move, size and turn its texture. <a href="texturing.html#uvs">How</a></p></div>
@@ -13,6 +13,7 @@ Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor)
 
 ### New
 
+- **Runs without Vulkan:** any graphics card with DirectX 12, Vulkan or OpenGL 3.3. On OpenGL a decal shows flat in the 3D view; the game draws it as usual.
 - **Select Circle:** paint a selection like a brush (**Box | Circle** on the toolbar).
 - **Limit Selection to Visible** (on by default): Box and Circle take only what you can see; switch it off to reach through, like X-Ray.
 - **Hide faces:** [[H]] in Face Mode hides the selected faces so you can select through the opening; [[Alt+H]] brings them back.
