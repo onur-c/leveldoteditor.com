@@ -17,6 +17,8 @@
   --accent-hover: #3b89ff;
   --accent-ink: #ffffff;
   --accent-soft: #1d3254;
+  --danger: #ff6b6b;
+  --danger-soft: #4a1c22;
   --bar-bg: #1659bf;
   --bar-ink: #f4f8ff;
   --pill: #e8a11a;
@@ -50,6 +52,8 @@
     --accent-hover: #0047a8;
     --accent-ink: #ffffff;
     --accent-soft: #dbe8fb;
+    --danger: #b3141f;
+    --danger-soft: #f9dcdc;
     --bar-bg: #0052bf;
     --bar-ink: #ffffff;
     --key-bg: #f8f9fc;
@@ -496,6 +500,8 @@ section > h2 {
   border-radius: var(--radius); padding: 13px 16px; margin: 0 0 1.2em;
 }
 .note p { margin: 0; }
+.note.danger { background: var(--danger-soft); }
+.note.danger strong:first-child { color: var(--danger); }
 
 /* diagram: boxes and arrows */
 .flow { display: flex; align-items: stretch; margin: 8px 0 1.4em; }
