@@ -6,7 +6,7 @@
 <title>Changelog · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: changelog.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=949ea2940f">
+<link rel="stylesheet" href="../style.css?v=d87885514f">
 </head>
 <body class="docs">
 <header class="top">
@@ -34,7 +34,7 @@
       <main class="doc page-changelog" id="main">
         <h1>Changelog</h1>
         <p class="lead">Download the latest version on <a href="https://onur-c.itch.io/leveldot-editor">itch.io</a>.</p>
-<h2 id="0334-december-2026">0.334 · December 2026</h2>
+<h2 id="0350-december-2026">0.350 · December 2026</h2>
 <div class="cards three">
   <div class="card"><p class="card-title">Texture on the face</p><p><span class="keys"><span class="combo"><kbd>U</kbd></span></span> puts a gizmo on the face: drag to move, size and turn its texture. <a href="texturing.html#uvs">How</a></p></div>
   <div class="card"><p class="card-title">Materials drawer</p><p>Materials open under the 3D view; drag a tile onto a face. Pop it out for a second monitor. <a href="texturing.html#materials">How</a></p></div>
@@ -43,14 +43,18 @@
 
 <h3 id="new">New</h3>
 <ul>
-<li><strong>Select Circle:</strong> paint a selection like a brush (<strong>Box | Circle</strong> above the 3D view).</li>
+<li><strong>Select Circle:</strong> paint a selection like a brush (<strong>Box | Circle</strong> on the toolbar).</li>
+<li><strong>Limit Selection to Visible</strong> (on by default): Box and Circle take only what you can see; switch it off to reach through, like X-Ray.</li>
 <li><strong>Hide faces:</strong> <span class="keys"><span class="combo"><kbd>H</kbd></span></span> in Face Mode hides the selected faces so you can select through the opening; <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>H</kbd></span></span> brings them back.</li>
-<li><strong>UV Mapping</strong> in the Tools panel: size, offset, angle, Fit and Justify, <strong>Box</strong> or <strong>Planar</strong> projection, <strong>World</strong> or <strong>Object</strong> alignment. Drag a number to scrub it.</li>
+<li><strong>UV Mapping</strong> in the Tools panel: size, offset, angle, Fit and Justify, <strong>Box</strong>, <strong>Planar</strong> or <strong>Axis</strong> projection, <strong>World</strong> or <strong>Object</strong> lock. Drag a number to scrub it.</li>
+<li><strong>Axis Projection:</strong> every face along X, Y or Z, so a hill sculpted from a Grid keeps one texture with no seams.</li>
+<li><strong>Texel density</strong> from a list of powers of two (32 to 4096 px/m), or <strong>Custom</strong>.</li>
+<li><strong>Hotspot again:</strong> press <span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>H</kbd></span></span> or <span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span> once more to try another placement that fits as well.</li>
 <li><strong>Release Region:</strong> an atlas texture can move past its rectangle.</li>
 <li><strong>Material Editor:</strong> one window per material, drawn as <strong>Standard PBR</strong>, a <strong>Game Material</strong> or a <strong>Game Shader</strong> of your game.</li>
 <li><strong>Edit imported models:</strong> <strong>Edit Base Mesh</strong> opens a GLB, glTF or FBX prop as meshes you can model.</li>
 <li><strong>Opposite views:</strong> Bottom, Back and Other Side (<span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></span>, <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>F</kbd></span></span>, <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span></span>). <strong>Unlit</strong> <span class="keys"><span class="combo"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>Z</kbd></span></span> draws a view without light.</li>
-<li><strong>Select Back Faces</strong> (Overlays) picks the inside of a box or the back of a wall.</li>
+<li><strong>Select Back Faces</strong> (toolbar) picks the inside of a box or the back of a wall.</li>
 <li><strong>Draw Sphere:</strong> <strong>UV</strong> or <strong>Quad</strong> (all quads, no poles). <strong>Draw Cone:</strong> <strong>Height cuts</strong>.</li>
 <li><strong>Spline:</strong> Flat, <strong>Wall</strong> (Height, Thickness) or <strong>Pipe</strong>.</li>
 <li><strong>Stairs:</strong> set <strong>Steps</strong> directly; <strong>Turn</strong> curves the flight into a spiral.</li>
@@ -67,12 +71,22 @@
 <li><strong>Autoloads in reactions:</strong> switch on a game singleton in Godot (Leveldot screen → <strong>Autoloads</strong>); levels hear what it announces and tell it to perform something (<strong>Level Logic → Game</strong>).</li>
 <li><strong>Remap Property…</strong> moves the stored values of a property you renamed in Godot.</li>
 <li><strong>Change Type…</strong> gives placed entities another type and keeps their reactions.</li>
+<li><strong>Several values:</strong> a signal or function with several values works in reactions; each value is set by its name.</li>
 <li>Volumes (Trigger Area, Level Exit, Fog Volume…) have a <strong>Size</strong> with face handles, also when their shape is a sphere, capsule or cylinder; lights have range and cone handles.</li>
 </ul>
 <h3 id="better">Better</h3>
 <ul>
 <li>New shapes are textured like a fresh brush in Hammer or TrenchBroom: each face along its nearest world axis, so a cylinder's top runs down its sides. Cones, UV spheres and arches wrap round.</li>
-<li>Rounded bevels: the texture runs from the top over the curve and down every wall, and the profiles match Blender's.</li>
+<li><strong>Object</strong> is the UV lock: the texture moves with the object.</li>
+<li>Tool cards: a click in the 3D view confirms, as do <strong>Apply</strong> and <span class="keys"><span class="combo"><kbd>Enter</kbd></span></span>; <strong>Cancel</strong> or <span class="keys"><span class="combo"><kbd>Esc</kbd></span></span> cancels. A draw tool stays armed until <strong>Done</strong>.</li>
+<li><span class="keys"><span class="combo"><kbd>Shift</kbd><span class="plus">+</span><kbd>R</kbd></span></span> repeats the last modelling edit: gizmo extrudes, Slide, Jumble and the Tools column's commands too.</li>
+<li>A click on a grouped object selects the whole group; pick one object from the Outliner.</li>
+<li>Extruding a lone plane gives a closed box, as in Blender.</li>
+<li>Rounded bevels: the texture runs from the top over the curve and down every wall, and the profiles match Blender's; a rounded vertex bevel closes its corner as Blender does.</li>
+<li>Push Through cuts through in more cases, also short of the far side.</li>
+<li>With Snap off, Extrude, Loop Cut and Slide follow the mouse freely.</li>
+<li>Tooltips are cards with the command's keys.</li>
+<li>Faster start-up.</li>
 <li>The <strong>Active Material</strong> sits at the bottom of the Tools panel with all nine blockout swatches in one row.</li>
 <li>Details says where each override comes from (Default, Project, Material, Object, Face) and has <strong>Reset All</strong>.</li>
 <li>Sampling, Roughness and Metallic are set per project or per material.</li>
@@ -160,7 +174,7 @@
 <p>The first public alpha.</p>
         <nav class="pager" aria-label="Pages"><a class="pager-prev" href="logic.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Logic</span></a></nav>
       </main>
-      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0334-december-2026">0.334 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
+      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#0350-december-2026">0.350 · December 2026</a></li><li><a href="#0220-november-2026">0.220 · November 2026</a></li><li><a href="#0215-november-2026">0.215 · November 2026</a></li><li><a href="#0195-november-2026">0.195 · November 2026</a></li></ul></aside>
     </div>
   </div>
 </div>

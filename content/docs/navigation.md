@@ -45,4 +45,4 @@ Switch levels with the picker above the Outliner, or [[Ctrl+PageUp]] and [[Ctrl+
 
 ## Window
 
-**Window → UI Scale** resizes the interface, **Window → UI Font** changes its font. **View → Half Resolution** speeds up big levels.
+**Window → UI Scale** resizes the interface, **Window → UI Font** changes its font. **Half Resolution** (**View ▾** in the 3D view's header) speeds up big levels. [[Ctrl+Space]] maximises the 3D view.

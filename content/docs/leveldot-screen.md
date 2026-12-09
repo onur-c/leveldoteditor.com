@@ -12,13 +12,16 @@ The addon's workspace in Godot, next to 2D, 3D and Script.
 | Button | Use |
 |---|---|
 | **Open Level Scene** | your scene for this level |
+| **Open Generated Scene** | the scene Leveldot rebuilds on every refresh |
 | **Play Level** | runs it |
-| **Refresh** / **Refresh All** | rebuilds from the last export |
+| **Refresh** / **Refresh All** / **Refresh Outdated** | rebuilds from the last export |
 | **Open in Level Editor** | opens it in Leveldot |
+
+**Level Flow** shows the level's Player Starts, where its exits lead and where it is entered from.
 
 ## Settings
 
-Automatic refresh, folders, the path to Leveldot, physics and navigation.
+Automatic refresh, the Entities folder, the level editor program, collision layers, navigation baking; under **Advanced** the types file, collision mask and event log.
 
 ## Other pages
 

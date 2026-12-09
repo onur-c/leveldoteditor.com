@@ -6,7 +6,7 @@
 <title>Link Godot · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: link godot.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=949ea2940f">
+<link rel="stylesheet" href="../style.css?v=d87885514f">
 </head>
 <body class="docs">
 <header class="top">
@@ -75,7 +75,7 @@ res://
 <li>Low steps (up to 0.3 m by default) get a hidden slope, so a plain <code>CharacterBody3D</code> walks up stairs.</li>
 </ul>
 <h2 id="lightmaps">Lightmaps</h2>
-<p>Every export gives the level's meshes their lightmap UVs (UV2), so there is nothing to unwrap. A flat wall split into faces stays one rectangle, smooth-shaded pipes and arches unroll into strips, and hills are one piece.</p>
+<p>Every export gives the level's meshes their lightmap UVs (UV2), so there is nothing to unwrap. Ground with hills and hollows bakes as one piece, without seams; a cliff on it gets pieces of its own.</p>
 <p>To bake, add a <code>LightmapGI</code> to your level scene and click <strong>Bake Lightmaps</strong>. Bake again after the level changes.</p>
 <table>
 <thead>
@@ -104,12 +104,18 @@ res://
 </tbody>
 </table>
 <p>Physics Bodies, objects set to <strong>Off</strong> and meshes parented under an entity (an elevator, a door) get no lightmap. They still take baked light from the <code>LightmapGI</code> probes, and lamps light them live.</p>
+<h2 id="exporting-your-game">Exporting your game</h2>
+<p>Godot's default, <strong>Export all resources in the project</strong>, needs nothing extra. With <strong>Export selected scenes (and dependencies)</strong>:</p>
+<ol>
+<li>Tick <strong>every level scene</strong> (<code>leveldot/levels/…</code>): a Level Exit names its destination by its path.</li>
+<li>In <strong>Filters to export non-resource files/folders</strong> enter <code>addons/leveldot_bridge/runtime/*.gd</code>, and the files your entities name by path (for the example Sound: <code>*.ogg, *.wav, *.mp3</code>).</li>
+</ol>
 <h2 id="troubleshooting">Troubleshooting</h2>
 <details><summary>Godot does not react to an export</summary><p>Check that <strong>Leveldot Bridge</strong> is on in <strong>Project Settings → Plugins</strong>, then reload the project.</p></details>
 <details><summary>A level has no scene of its own</summary><p>It is made from <code>examples/level.tscn</code> in your entities folder. Restore it with <strong>Restore Example Entities…</strong> (Leveldot screen → Entities), or fix it if it does not open, then refresh.</p></details>
         <nav class="pager" aria-label="Pages"><a class="pager-prev" href="shortcuts.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg><span><small>Previous</small>Shortcuts</span></a><a class="pager-next" href="leveldot-screen.html"><span><small>Next</small>Leveldot screen</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></a></nav>
       </main>
-      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision">Collision</a></li><li><a href="#lightmaps">Lightmaps</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
+      <aside class="toc"><p class="toc-title">On this page</p><ul><li><a href="#everyday-keys">Everyday keys</a></li><li><a href="#where-files-go">Where files go</a></li><li><a href="#collision">Collision</a></li><li><a href="#lightmaps">Lightmaps</a></li><li><a href="#exporting-your-game">Exporting your game</a></li><li><a href="#troubleshooting">Troubleshooting</a></li></ul></aside>
     </div>
   </div>
 </div>

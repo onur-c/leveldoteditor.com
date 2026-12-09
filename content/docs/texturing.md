@@ -36,7 +36,9 @@
 
 - **Box:** each face along the axis nearest it; new shapes start this way, like a fresh brush in Hammer or TrenchBroom.
 - **Planar:** each face flat along its own direction.
-- **World / Object:** whose axes the projection follows.
+- **Axis:** every face along one axis, **X**, **Y** or **Z**: a sculpted hill keeps one texture with no seams; steep faces stretch.
+- **World / Object:** the UV lock. With **Object** the texture moves with the object.
+- **Texel:** the density, a power of two from 32 to 4096 px/m, or **Custom**.
 
 A cone's side, a UV sphere and an arch's curve are wrapped round instead; **Box** gives them the projected look.
 
@@ -52,7 +54,7 @@ A trim sheet holds many pieces in one texture: panels, trims, frames. Mark the p
 
 ### Mark the pieces
 
-With the material active, open **Texture → Hotspot Rectangles…**.
+With the material active, open **Texture → Hotspots → Hotspot Rectangles…** (or **Rects…** in UV Mapping).
 
 - Drag on the texture to draw a rectangle, or start from a **Grid Pattern**.
 - **May turn 90° to fit:** switch off for pieces that must stay upright.
@@ -66,7 +68,7 @@ With the material active, open **Texture → Hotspot Rectangles…**.
 | [[Shift+H]] | Touching faces on one plane share one piece |
 | [[Shift+F]] | Every face gets its own |
 
-Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner.
+Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner. Press the key again to try another placement that fits as well.
 
 ## Decals and vertex colours
 

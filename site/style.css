@@ -262,6 +262,12 @@ section > h2 {
   box-shadow: var(--sunken);
 }
 .shots img { border-radius: 1px; }
+.shots video {
+  display: block; box-sizing: border-box; width: 100%; height: auto;
+  padding: 3px; background: var(--bg-sunken);
+  border: 1px solid var(--line); border-radius: 2px;
+  box-shadow: var(--sunken);
+}
 .shots figcaption { color: var(--text-muted); font-size: 14px; margin-top: 10px; }
 .zoom { display: block; cursor: zoom-in; }
 .section-lead { color: var(--text-muted); margin: -6px 0 18px; max-width: 70ch; }

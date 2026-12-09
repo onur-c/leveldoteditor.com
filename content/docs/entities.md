@@ -18,8 +18,8 @@ Leveldot reads what your scene and root script already have:
 | In Godot | In Leveldot | In the running game |
 |---|---|---|
 | `@export` variable or node property | **Property** | Leveldot writes the level's value before `_ready()` |
-| `signal` (0 or 1 typed value) | **Announces** | Level listens and triggers matching reactions |
-| Public `func` (0 or 1 typed value) | **Performs** | Reactions call the method (`-> bool` returning `false` refuses) |
+| `signal` (up to 8 typed values) | **Announces** | Level listens and triggers matching reactions |
+| Public `func` (any number of typed parameters) | **Performs** | Reactions call the method (`-> bool` returning `false` refuses) |
 | Meshes, shapes, lights, markers | **3D preview & box** | Rendered in Leveldot's palette and 3D view automatically |
 
 Right-click any 3D `.tscn` in Godot's FileSystem dock → **Use as Leveldot Entity** (or Leveldot screen → Entities → **Add Scene…**). The scene stays where it is with its own root (`Node3D`, `Area3D`, `StaticBody3D`, `CharacterBody3D`…) and its own script, or none. Only a `leveldot_entity` metadata entry is saved on the root; **Remove from Leveldot…** removes it.

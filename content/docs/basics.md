@@ -15,9 +15,11 @@
 |---|---|
 | Add or remove | [[Shift+Click]] |
 | Many | Drag a rectangle |
-| Paint like a brush | **Circle** above the 3D view, then drag; [[Wheel]] sizes it |
+| Paint like a brush | **Circle** on the toolbar, then drag; [[Wheel]] sizes it |
+| Also what is hidden behind | Switch off **Limit Selection to Visible** on the toolbar |
 | Through an opening | [[H]] hides the selected faces (Face Mode), [[Alt+H]] shows them |
-| Faces seen from behind | **Overlays → Select Back Faces** |
+| Faces seen from behind | **Select Back Faces** on the toolbar |
+| A whole group | Click any object in it; one object from the Outliner |
 | Connected faces (Face Mode), an edge loop (Edge Mode) | Double-click |
 | Only faces on the same plane; add another edge loop | [[Shift+Double-click]] |
 | None | [[Alt+A]] |
@@ -69,6 +71,6 @@ While moving, hold [[Caps Lock]] or [[Ctrl]] and point at a corner, edge or face
 | Do | Key |
 |---|---|
 | Undo, redo | [[Ctrl+Z]], [[Ctrl+Y]] |
-| Repeat Extrude, Inset or Bevel | [[Shift+R]] |
+| Repeat the last modelling edit | [[Shift+R]] |
 | Duplicate | [[Ctrl+D]] |
 | Delete | [[Delete]] |
