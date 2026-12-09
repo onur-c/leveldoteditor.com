@@ -18,15 +18,15 @@ A linked Leveldot reloads new and changed types when you switch back to it. Use 
 | GDScript | In Leveldot | Notes |
 |---|---|---|
 | `@export` variable | **Property** | `bool`, `int`, `float`, `String`, `Vector3`, `Color`, `@export_range`, `@export_enum` / enums, `@export_file("*.tscn")` |
-| `signal` | **Announces** | 0 or 1 typed value (`bool`, `int`, `float`, `String`, `Vector3`) |
-| Public `func` | **Performs** | 0 or 1 typed parameter; return `false` from `-> bool` to refuse |
+| `signal` | **Announces** | Up to 8 typed values (`bool`, `int`, `float`, `String`, `Vector3`) |
+| Public `func` | **Performs** | Any number of typed parameters, the last ones may have defaults; return `false` from `-> bool` to refuse |
 | `##` doc comment | Help text | Above the first member: entity description; above a member: tooltip |
 | `const LEVELDOT_CATEGORY` | Drawer group | Files the type under that heading in the Entities drawer |
 | `const LEVELDOT_EDITOR_SIZE` | Custom box | `Vector3` in metres when shapes do not describe the size |
 | `const LEVELDOT_SHOWN_WHEN` | Conditional rows | Shows properties, announces or performs only for matching values |
 | `@icon("res://...")` | Palette & 3D icon | Shown when the scene has no mesh, shape, light or marker to draw |
 
-- Names starting with `_` stay private. Multi-argument functions and signals stay ordinary game code and are listed quietly under **Not Offered**.
+- Names starting with `_` stay private. What no reaction can carry (a `Node` parameter, a signal of more than 8 values) is listed quietly under **Not Offered**.
 - Property defaults come from the scene's saved Inspector values (else the script's initialiser). A level saves only the properties it changes, so editing a default in Godot updates every untouched placement automatically.
 
 ## Without code (Godot's Entities page)

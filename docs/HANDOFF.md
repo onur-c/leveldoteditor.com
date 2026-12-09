@@ -1,6 +1,6 @@
 # Handoff
 
-> Updated: 2026-12-08 · Verified against: CI and 1280 px dark renders of Changelog and How to Navigate · Status: published
+> Updated: 2026-12-09 · Verified against: CI, two read-only page audits against editor master 00939941b, 1280 px dark renders · Status: published
 
 Current state only; replace, never append. History is `git log`, reasons are in DECISIONS.md.
 
@@ -12,21 +12,25 @@ Current state only; replace, never append. History is `git log`, reasons are in 
 - Docs short and hand-written (ADR-002, ADR-005), grouped in top folder tabs (ADR-004, ADR-006): Getting
   started (Quick Start); Level editor (How to Navigate, Basics, Modeling, Texturing and UV, Themes, Shortcuts);
   Godot (Link Godot, Leveldot screen); Experimental (Entities, New entities, Logic); Releases (Changelog).
-- The home page leads with modelling, UV and texturing; entities and logic have one tagged line.
-- Changelog's latest entry is 0.334 (editor master f65606e98): it merges the unshared 0.289 entry with
-  everything up to app 0.334.0, for the next itch.io build. Texturing, Basics and How to Navigate describe
-  that build (Materials drawer, UV Mapping in Tools, UV Edit (U), Select Circle, opposite / unlit views);
-  `ui-window.jpg` is a 2026-12-08 smoke render of that layout.
+- The home page leads with modelling, UV and texturing; entities and logic have one tagged line. Its
+  proportional-editing tile plays `proportional-editing.mp4` (`.shots video`).
+- Changelog's latest entry is 0.350 (editor app 0.350.1, master 00939941b): everything since the public
+  0.220, for the itch.io build of 2026-12-09. Every page was audited against that master on 2026-12-09 and
+  corrected (UV Mapping / Axis projection, toolbar selection icons, tool cards, multi-value signals and
+  functions, reaction form fields, Leveldot screen buttons, exporting a game with selected scenes).
 
 ## Not verified
 
-- Not checked on a physical phone, Safari, or Firefox; the 2026-12-08 pages only on 1280 px dark.
-- The strips `ui-blockout.jpg`, `ui-transform.jpg` (no U button) and the home screenshots predate the
-  0.327 top-row change.
+- Not checked on a physical phone, Safari, or Firefox; the 2026-12-09 pages only on 1280 px dark.
+- Old UI in images: the home screenshots (`shot-arches`, `shot-backrooms`, `shot-hotspot`, `theme-dark`)
+  and all `theme-*.jpg` show the pre-0.327 interface (old menu bar, Surface panel). They are the user's own
+  levels, whose files are not on this machine; the user's `my_level.leveldot` and the Coin Rooms sample
+  rendered too plain for the home page. Captions no longer name retired UI. The strips `ui-blockout.jpg`
+  and `ui-transform.jpg` (no U button, old selection icons) predate 0.339.
 
 ## Open requests
 
-- none
+- New home / theme screenshots in the current interface, from the user's levels.
 
 ## Uncommitted work
 

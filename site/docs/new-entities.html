@@ -6,7 +6,7 @@
 <title>New entities · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: new entities.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=949ea2940f">
+<link rel="stylesheet" href="../style.css?v=d87885514f">
 </head>
 <body class="docs">
 <header class="top">
@@ -60,12 +60,12 @@
 <tr>
 <td><code>signal</code></td>
 <td><strong>Announces</strong></td>
-<td>0 or 1 typed value (<code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code>, <code>Vector3</code>)</td>
+<td>Up to 8 typed values (<code>bool</code>, <code>int</code>, <code>float</code>, <code>String</code>, <code>Vector3</code>)</td>
 </tr>
 <tr>
 <td>Public <code>func</code></td>
 <td><strong>Performs</strong></td>
-<td>0 or 1 typed parameter; return <code>false</code> from <code>-&gt; bool</code> to refuse</td>
+<td>Any number of typed parameters, the last ones may have defaults; return <code>false</code> from <code>-&gt; bool</code> to refuse</td>
 </tr>
 <tr>
 <td><code>##</code> doc comment</td>
@@ -95,7 +95,7 @@
 </tbody>
 </table>
 <ul>
-<li>Names starting with <code>_</code> stay private. Multi-argument functions and signals stay ordinary game code and are listed quietly under <strong>Not Offered</strong>.</li>
+<li>Names starting with <code>_</code> stay private. What no reaction can carry (a <code>Node</code> parameter, a signal of more than 8 values) is listed quietly under <strong>Not Offered</strong>.</li>
 <li>Property defaults come from the scene's saved Inspector values (else the script's initialiser). A level saves only the properties it changes, so editing a default in Godot updates every untouched placement automatically.</li>
 </ul>
 <h2 id="without-code-godots-entities-page">Without code (Godot's Entities page)</h2>

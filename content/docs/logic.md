@@ -5,15 +5,17 @@ Optional. Wire what entities announce to what other entities or your game perfor
 
 ## Reactions: signals and functions
 
-Every rule in a level is a **Reaction**: *when this happens → do this*. Reactions can carry a value, wait a **Delay** (game seconds, following pause and `time_scale`), require a **Flag** to be on or off, fire every Nth time, or stop after a fire **Limit**.
+Every rule in a level is a **Reaction**: *when this happens → do this*. Reactions can carry values. In the reaction form, **When** picks which times it runs (every time, only once, the N-th time), **At most** stops it after a number of times, **Only while** needs a flag on or off, and **After** waits game seconds (following pause and `time_scale`).
+
+A function or signal with several values shows **Values**: one line per value, named as in the script, each **Type a value**, **From «name»** (passed on from the trigger) or **Its default**.
 
 | When (Trigger) | Do (Action) |
 |---|---|
-| An entity **announces** a signal | Make an entity **perform** a public function (with optional value) |
+| An entity **announces** a signal | **Tell an entity** to perform a public function (with values, each set by name) |
 | **Level starts** | **Raise a level signal** |
-| A **Timer** ticks | **Set, clear or toggle a flag** |
+| A **Timer** ticks | **Set a flag** on, off or toggle it |
 | A **Level signal** is raised | **Tell the game** (call an autoload's public function) |
-| An **Autoload** announces a signal | Write a message to the log |
+| An **Autoload** announces a signal | **Write to the log** |
 
 | Do | Key |
 |---|---|

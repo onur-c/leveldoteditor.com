@@ -6,7 +6,7 @@
 <title>Texturing and UV · Leveldot Docs</title>
 <meta name="description" content="Leveldot Editor documentation: texturing and uv.">
 <link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css?v=949ea2940f">
+<link rel="stylesheet" href="../style.css?v=d87885514f">
 </head>
 <body class="docs">
 <header class="top">
@@ -120,7 +120,9 @@
 <ul>
 <li><strong>Box:</strong> each face along the axis nearest it; new shapes start this way, like a fresh brush in Hammer or TrenchBroom.</li>
 <li><strong>Planar:</strong> each face flat along its own direction.</li>
-<li><strong>World / Object:</strong> whose axes the projection follows.</li>
+<li><strong>Axis:</strong> every face along one axis, <strong>X</strong>, <strong>Y</strong> or <strong>Z</strong>: a sculpted hill keeps one texture with no seams; steep faces stretch.</li>
+<li><strong>World / Object:</strong> the UV lock. With <strong>Object</strong> the texture moves with the object.</li>
+<li><strong>Texel:</strong> the density, a power of two from 32 to 4096 px/m, or <strong>Custom</strong>.</li>
 </ul>
 <p>A cone's side, a UV sphere and an arch's curve are wrapped round instead; <strong>Box</strong> gives them the projected look.</p>
 <p>For finer work, open the <strong>UV Editor</strong> from the Texture menu. In an atlas, <strong>Texture → Release Region</strong> lets the texture move past its rectangle.</p>
@@ -130,7 +132,7 @@
 <figure class="screen"><img src="../img/ui-hotspot-rects.jpg" alt="The Hotspot Rectangles window: a rusty metal trim sheet divided into numbered rectangles, with the list and the selected rectangle's settings on the right" width="1102" height="792" loading="lazy"><figcaption>36 pieces marked on one 2048 px sheet.</figcaption></figure>
 
 <h3 id="mark-the-pieces">Mark the pieces</h3>
-<p>With the material active, open <strong>Texture → Hotspot Rectangles…</strong>.</p>
+<p>With the material active, open <strong>Texture → Hotspots → Hotspot Rectangles…</strong> (or <strong>Rects…</strong> in UV Mapping).</p>
 <ul>
 <li>Drag on the texture to draw a rectangle, or start from a <strong>Grid Pattern</strong>.</li>
 <li><strong>May turn 90° to fit:</strong> switch off for pieces that must stay upright.</li>
@@ -156,7 +158,7 @@
 </tr>
 </tbody>
 </table>
-<p>Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner.</p>
+<p>Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner. Press the key again to try another placement that fits as well.</p>
 <h2 id="decals-and-vertex-colours">Decals and vertex colours</h2>
 <p><strong>Draw Decal</strong> stamps the active material onto a face. <strong>Vertex Colour</strong> (Details) paints tint and shade.</p>
 <h2 id="godot-materials-and-shaders">Godot materials and shaders</h2>

@@ -3,7 +3,7 @@
 Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor).
 {: .lead }
 
-## 0.334 · December 2026
+## 0.350 · December 2026
 
 <div class="cards three">
   <div class="card"><p class="card-title">Texture on the face</p><p>[[U]] puts a gizmo on the face: drag to move, size and turn its texture. <a href="texturing.html#uvs">How</a></p></div>
@@ -13,14 +13,18 @@ Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor)
 
 ### New
 
-- **Select Circle:** paint a selection like a brush (**Box | Circle** above the 3D view).
+- **Select Circle:** paint a selection like a brush (**Box | Circle** on the toolbar).
+- **Limit Selection to Visible** (on by default): Box and Circle take only what you can see; switch it off to reach through, like X-Ray.
 - **Hide faces:** [[H]] in Face Mode hides the selected faces so you can select through the opening; [[Alt+H]] brings them back.
-- **UV Mapping** in the Tools panel: size, offset, angle, Fit and Justify, **Box** or **Planar** projection, **World** or **Object** alignment. Drag a number to scrub it.
+- **UV Mapping** in the Tools panel: size, offset, angle, Fit and Justify, **Box**, **Planar** or **Axis** projection, **World** or **Object** lock. Drag a number to scrub it.
+- **Axis Projection:** every face along X, Y or Z, so a hill sculpted from a Grid keeps one texture with no seams.
+- **Texel density** from a list of powers of two (32 to 4096 px/m), or **Custom**.
+- **Hotspot again:** press [[Shift+H]] or [[Shift+F]] once more to try another placement that fits as well.
 - **Release Region:** an atlas texture can move past its rectangle.
 - **Material Editor:** one window per material, drawn as **Standard PBR**, a **Game Material** or a **Game Shader** of your game.
 - **Edit imported models:** **Edit Base Mesh** opens a GLB, glTF or FBX prop as meshes you can model.
 - **Opposite views:** Bottom, Back and Other Side ([[Alt+Shift+T]], [[Alt+Shift+F]], [[Alt+Shift+S]]). **Unlit** [[Alt+Shift+Z]] draws a view without light.
-- **Select Back Faces** (Overlays) picks the inside of a box or the back of a wall.
+- **Select Back Faces** (toolbar) picks the inside of a box or the back of a wall.
 - **Draw Sphere:** **UV** or **Quad** (all quads, no poles). **Draw Cone:** **Height cuts**.
 - **Spline:** Flat, **Wall** (Height, Thickness) or **Pipe**.
 - **Stairs:** set **Steps** directly; **Turn** curves the flight into a spiral.
@@ -37,12 +41,22 @@ Download the latest version on [itch.io](https://onur-c.itch.io/leveldot-editor)
 - **Autoloads in reactions:** switch on a game singleton in Godot (Leveldot screen → **Autoloads**); levels hear what it announces and tell it to perform something (**Level Logic → Game**).
 - **Remap Property…** moves the stored values of a property you renamed in Godot.
 - **Change Type…** gives placed entities another type and keeps their reactions.
+- **Several values:** a signal or function with several values works in reactions; each value is set by its name.
 - Volumes (Trigger Area, Level Exit, Fog Volume…) have a **Size** with face handles, also when their shape is a sphere, capsule or cylinder; lights have range and cone handles.
 
 ### Better
 
 - New shapes are textured like a fresh brush in Hammer or TrenchBroom: each face along its nearest world axis, so a cylinder's top runs down its sides. Cones, UV spheres and arches wrap round.
-- Rounded bevels: the texture runs from the top over the curve and down every wall, and the profiles match Blender's.
+- **Object** is the UV lock: the texture moves with the object.
+- Tool cards: a click in the 3D view confirms, as do **Apply** and [[Enter]]; **Cancel** or [[Esc]] cancels. A draw tool stays armed until **Done**.
+- [[Shift+R]] repeats the last modelling edit: gizmo extrudes, Slide, Jumble and the Tools column's commands too.
+- A click on a grouped object selects the whole group; pick one object from the Outliner.
+- Extruding a lone plane gives a closed box, as in Blender.
+- Rounded bevels: the texture runs from the top over the curve and down every wall, and the profiles match Blender's; a rounded vertex bevel closes its corner as Blender does.
+- Push Through cuts through in more cases, also short of the far side.
+- With Snap off, Extrude, Loop Cut and Slide follow the mouse freely.
+- Tooltips are cards with the command's keys.
+- Faster start-up.
 - The **Active Material** sits at the bottom of the Tools panel with all nine blockout swatches in one row.
 - Details says where each override comes from (Default, Project, Material, Object, Face) and has **Reset All**.
 - Sampling, Roughness and Metallic are set per project or per material.

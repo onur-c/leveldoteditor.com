@@ -33,7 +33,7 @@ The level scene comes with an example **Player**: swap in yours and add your scr
 
 ## Lightmaps
 
-Every export gives the level's meshes their lightmap UVs (UV2), so there is nothing to unwrap. A flat wall split into faces stays one rectangle, smooth-shaded pipes and arches unroll into strips, and hills are one piece.
+Every export gives the level's meshes their lightmap UVs (UV2), so there is nothing to unwrap. Ground with hills and hollows bakes as one piece, without seams; a cliff on it gets pieces of its own.
 
 To bake, add a `LightmapGI` to your level scene and click **Bake Lightmaps**. Bake again after the level changes.
 
@@ -45,6 +45,13 @@ To bake, add a `LightmapGI` to your level scene and click **Bake Lightmaps**. Ba
 | See the resolution in 3D | **Overlays → Lightmap Density** |
 
 Physics Bodies, objects set to **Off** and meshes parented under an entity (an elevator, a door) get no lightmap. They still take baked light from the `LightmapGI` probes, and lamps light them live.
+
+## Exporting your game
+
+Godot's default, **Export all resources in the project**, needs nothing extra. With **Export selected scenes (and dependencies)**:
+
+1. Tick **every level scene** (`leveldot/levels/…`): a Level Exit names its destination by its path.
+2. In **Filters to export non-resource files/folders** enter `addons/leveldot_bridge/runtime/*.gd`, and the files your entities name by path (for the example Sound: `*.ogg, *.wav, *.mp3`).
 
 ## Troubleshooting
 
