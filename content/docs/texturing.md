@@ -32,6 +32,8 @@
 | Reset | [[Ctrl+Alt+F]] |
 | UV checker | [[Alt+Shift+U]] |
 
+<figure class="clip"><video src="../img/uv-edit.mp4" poster="../img/uv-edit.jpg" width="1196" height="712" autoplay muted loop playsinline preload="metadata" aria-label="Sizing, turning and moving a texture on a floor face with the UV Edit gizmo in Leveldot"></video><figcaption>UV Edit in Viewport: corners size the texture, the ring turns it, the hand moves it.</figcaption></figure>
+
 ### Projection
 
 - **Box:** each face along the axis nearest it; new shapes start this way, like a fresh brush in Hammer or TrenchBroom.

@@ -13,7 +13,7 @@ Current state only; replace, never append. History is `git log`, reasons are in 
   started (Quick Start); Level editor (How to Navigate, Basics, Modeling, Texturing and UV, Themes, Shortcuts);
   Godot (Link Godot, Leveldot screen); Experimental (Entities, New entities, Logic); Releases (Changelog).
 - The home page (ADR-007): full-width hero shot with "One Click Export" in the lead, Get started, a bento of
-  picture / video tiles (hotspot, proportional editing and spline videos, backrooms) and plain tiles, then
+  picture / video tiles (hotspot, proportional editing, UV Edit and spline videos, backrooms) and plain tiles, then
   Follow along. Entities and logic have one tagged line. Buttons are borderless fills.
 - Changelog's latest entry is 0.351 (editor app 0.351.0, master a20889301): everything since the public
   0.220, for the itch.io build of 2026-12-09; the editor runs on DirectX 12, Vulkan or OpenGL 3.3, so the
