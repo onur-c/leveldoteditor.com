@@ -72,6 +72,8 @@ With the material active, open **Texture → Hotspots → Hotspot Rectangles…*
 
 Leveldot picks by shape first, then by size at your texel density (px/m): a large face takes a large panel, a thin edge a trim. A slanted four-sided face gets the piece corner to corner. Press the key again to try another placement that fits as well.
 
+<figure class="clip"><video src="../img/hotspot.mp4" poster="../img/hotspot.jpg" width="1828" height="896" autoplay muted loop playsinline preload="metadata" aria-label="Plain blockout faces textured from a concrete hotspot atlas in one key press in Leveldot"></video><figcaption>Selected blockout faces take their pieces from a concrete atlas in one key press.</figcaption></figure>
+
 ## Decals and vertex colours
 
 **Draw Decal** stamps the active material onto a face. **Vertex Colour** (Details) paints tint and shade.
