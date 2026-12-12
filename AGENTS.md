@@ -93,7 +93,7 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
   (Changelog'dan hemen önce; `build.py` `EXPERIMENTAL` o gruptan çıkar), sayfa başlığı etiket taşır (ayrıca
   uzun "gelişiyor" notu yok). Level / Godot sayfaları onlara yalnız kısa, "experimental" işaretli bağlantı verir.
 - **Öncelik yukarıda** (kullanıcı, 2026-11-26): her sayfada en çok gereken önce gelir. Ana sayfa:
-  tanıtım → Get started → özellikler (önce modelleme, UV, texturing) → görüntüler → topluluk. Dokümanlarda adımlar diyagram ve
+  tanıtım → Get started → özellikler (önce modelleme, UV, texturing; görüntüler özellik karolarında) → topluluk. Dokümanlarda adımlar diyagram ve
   ayrıntıdan önce; deneysel bölümler en sonda. Kısayol kartları `build.py` `CARD_ORDER`, kart içi
   `FIRST_KEYS` sonra tek tuşlular, sonra kombinasyonlar.
 - **Kelimeler editörünkiyle aynı** (kullanıcı, 2026-12-03; editör ADR-381): entity **announces** / **performs**, değerleri **properties**, "ne olunca ne yap" kuralı **reaction**, level çapında olay **level signal**; "setting" yalnız uygulamanın / projenin kendi ayarları. Bağlantı, announcement, command, "does" yazılmaz; `check_site.py` `VOCABULARY` görünen metinde reddeder.
@@ -114,9 +114,13 @@ yeni belgeyi engeller). Geçmiş `git log`'dadır.
 - Ana sayfa `content/index.html`'de elle yazılır (`site/index.html` üretilir, elle düzenlenmez), İngilizce; özellik metinleri editörün kılavuzunda olanı
   söyler, olmayan özellik ya da fiyat iddiası yazılmaz.
 - Dış kütüphane, web fontu, izleme betiği yok; yalnız `site/` altındaki HTML / CSS / JS.
-- **Galeri** (ana sayfa): görüntüler `a.zoom` içinde; `site/home.js` onları sayfadan çıkmadan
-  `<dialog id="lightbox">`'ta açar (oklar, Esc, karanlık alana tık). Yeni görüntü `.shots`'a `a.zoom` ile
-  eklenir, düz bağlantı değil. **Themes** doküman sayfası (ana sayfada tema bölümü yok, ADR-003):
+- **Ana sayfa yerleşimi** (kullanıcı, 2026-12-12, ADR-007): hero tam genişlikte tek bir level görseli
+  (`.hero-full`, 3D görünüme kırpılmış; üstündeki yazı her iki temada sabit açık renk). Özellikler
+  `.bento` görsel / video karoları, altında `.bento-small` düz karolar; ayrı galeri yok. Karo görselleri
+  `a.zoom` içinde; `site/home.js` sayfadaki her `.zoom`'u sayfadan çıkmadan `<dialog id="lightbox">`'ta
+  açar (alt yazı görselin `alt`'ı; oklar, Esc, karanlık alana tık). Yeni görüntü bir karoya `a.zoom` ile
+  eklenir, düz bağlantı değil. Düğmeler kenarlıksız: dolgu ve tek satır iç parlaklık (kullanıcı,
+  2026-12-12: kalın kenarlık istemedi). **Themes** doküman sayfası (ana sayfada tema bölümü yok, ADR-003):
   `site/docs.js`'in yönettiği `.theme-tab` düğmeleri `site/img/theme-*.jpg`
   arasında geçer (aynı sahne, yedi tema; kullanıcının görüntüleri). Görüntüler 1600 px genişliğe
   küçültülüp JPEG 86 kaydedilir. `home.js` de `style.css` gibi `?v=` ile çağrılır.
