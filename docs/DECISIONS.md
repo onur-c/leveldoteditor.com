@@ -56,3 +56,14 @@ with modern typography and spacing: cool-putty light and deep-slate dark palette
 1 px machined bevels, recessed screenshot wells, a shared-seam feature grid, and folder-tab group navigation
 at the top of a single reading sheet (with a group page strip and right on-page TOC; flat wrapped tabs on
 phones). Zero decorative chrome, external libraries, or web fonts.
+
+## ADR-007 — Cinematic home page: full-width hero shot and a bento of feature tiles (2026-12-12)
+
+The home page read as a form: every section was the same bordered panel, the hero screenshot was small and
+its UI unreadable, and the six features were text with the pictures in a separate gallery (user, 2026-12-12,
+chose this direction from three mockups). The hero is now one level shot across the full width, cropped to
+the 3D view, with the headline and buttons on its darkened lower left ("One Click Export" in the lead, the
+user's wording for **Export to Godot**). Features are picture and video tiles of different sizes with the
+text on them, then three plain tiles; the gallery section is gone and its pictures live in the tiles (the
+lightbox still opens them). Buttons lost their border and double bevel: fill plus one soft highlight.
+Replaces the hero panel, shared-seam feature grid and gallery of ADR-006; the docs keep ADR-006.

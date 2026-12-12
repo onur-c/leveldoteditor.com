@@ -15,38 +15,29 @@
 <!-- header -->
 
 <main id="main">
-  <section class="hero-wrap">
-    <div class="hero-panel">
-      <div class="hero-bar">
-        <span>Made with Godot, for Godot</span>
-        <span>Standalone 3D level editor</span>
+  <!-- Hero: one level shot fills the width, cropped to the 3D view; the text sits on its darkened lower left. -->
+  <div class="hero-full">
+    <img class="hero-bg" src="img/shot-arches.jpg" alt="" width="1600" height="858">
+    <div class="hero-copy">
+      <p class="eyebrow">Standalone 3D level editor for Godot</p>
+      <h1>Build levels fast. Play them in Godot.</h1>
+      <p class="lead">Block out rooms, model them the way you would in Blender, lay out UVs and texture whole rooms in a click. <strong>One Click Export</strong> sends every level to your game.</p>
+      <div class="actions">
+        <a class="button primary big" href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          <span>Download on itch.io</span>
+        </a>
+        <a class="button big" href="docs/index.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>
+          <span>Read the docs</span>
+        </a>
       </div>
-      <div class="hero">
-        <div class="hero-text">
-          <h1>Build levels fast. Play them in Godot.</h1>
-          <p class="lead">A standalone 3D level editor for Godot games. Block out rooms, model them the way you would in Blender, lay out UVs and texture whole rooms in a click, and save: the level is already in your game.</p>
-          <p class="inspired">Inspired by TrenchBroom, Scythe Editor, Hammer and Blender.</p>
-          <div class="actions">
-            <a class="button primary" href="https://onur-c.itch.io/leveldot-editor" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
-              <span>Download on itch.io</span>
-            </a>
-            <a class="button" href="docs/index.html">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>
-              <span>Read the docs</span>
-            </a>
-          </div>
-          <p class="fine">Windows 10 or 11 (64-bit). Games need Godot 4.4 or later. <a href="docs/changelog.html">Changelog: 0.351</a></p>
-        </div>
-        <figure class="hero-shot">
-          <img src="img/shot-arches.jpg" alt="Leveldot Editor modelling concrete arches textured from one hotspot atlas" width="1600" height="858">
-        </figure>
-      </div>
+      <p class="fine">Windows 10 or 11 (64-bit). Games need Godot 4.4 or later. <a href="docs/changelog.html">Changelog: 0.351</a><br>Inspired by TrenchBroom, Scythe Editor, Hammer and Blender.</p>
     </div>
-  </section>
+  </div>
 
   <section class="steps" aria-labelledby="steps-title">
-    <h2 id="steps-title">Get started</h2>
+    <h2 id="steps-title" class="label">Get started</h2>
     <ol class="step-list">
       <li>
         <h3>Download</h3>
@@ -61,64 +52,68 @@
         <p>Learn to <a href="docs/navigation.html">find your way around</a>, then <a href="docs/tools.html">model</a> and <a href="docs/texturing.html">texture</a>. In the app, <kbd>F1</kbd> opens the docs.</p>
       </li>
     </ol>
-    <p class="step-note"><strong>No Godot project required:</strong> work standalone and export selected objects as <code>.glb</code> files (<strong>File → Export Selection as GLB…</strong> / <strong>Export Each as Separate GLB…</strong>), or export the whole level as a world <code>.glb</code> with <strong>File → Export to Folder…</strong>.</p>
   </section>
 
+  <!-- Features: picture tiles open in the lightbox (home.js, caption = the picture's alt); videos play in place. -->
   <section class="features" aria-labelledby="features-title">
-    <h2 id="features-title">What it does</h2>
-    <div class="feature-grid">
-      <article class="feature">
-        <h3>Block out in minutes</h3>
-        <p>Draw boxes, stairs, ramps, arches and cylinders on the grid or straight onto any surface and pull up the height; planes, polygons and splines too.</p>
+    <h2 id="features-title" class="label">What it does</h2>
+    <div class="bento">
+      <figure class="tile wide tall">
+        <a class="zoom" href="img/shot-hotspot.jpg"><img class="crop-hotspot" src="img/shot-hotspot.jpg" alt="Blockout to textured: 61 faces hotspotted in one step" width="1600" height="850" loading="lazy"></a>
+        <figcaption>
+          <h3>UVs without leaving the level</h3>
+          <p>Hotspot atlases texture many faces in one step. Fit, wrap and flow textures across faces, align them to the grid, drag them right on the face or open the UV editor.</p>
+        </figcaption>
+      </figure>
+      <figure class="tile">
+        <video src="img/proportional-editing.mp4" poster="img/proportional-editing.jpg" width="1134" height="632" autoplay muted loop playsinline preload="metadata" aria-label="One corner of a checkered grid pulled up into a soft hill with proportional editing"></video>
+        <figcaption>
+          <h3>Model where you build</h3>
+          <p>Modes on <kbd>1</kbd>–<kbd>4</kbd>, move, rotate and scale on <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>.</p>
+        </figcaption>
+      </figure>
+      <article class="tile plain accent">
+        <svg class="icon big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        <h3>Straight into Godot</h3>
+        <p>Link your game once. Every save exports the levels and Godot refreshes them by itself; <kbd>F5</kbd> plays the level you are editing.</p>
       </article>
-      <article class="feature">
-        <h3>Model where you build</h3>
-        <p>Vertex, edge, face and object modes on <kbd>1</kbd>–<kbd>4</kbd>, move, rotate and scale on <kbd>W</kbd> <kbd>E</kbd> <kbd>R</kbd>. Extrude, inset, bevel, loop cut, knife, booleans and openings for doors and windows.</p>
-      </article>
-      <article class="feature">
-        <h3>UVs without leaving the level</h3>
-        <p>Fit, wrap and flow textures across faces, align them to the grid, drag them right on the face or open the UV editor. Hotspot atlases texture many faces in one step.</p>
-      </article>
-      <article class="feature">
+      <figure class="tile half">
+        <a class="zoom" href="img/shot-backrooms.jpg"><img class="crop-backrooms" src="img/shot-backrooms.jpg" alt="A backrooms level with lights, groups and live measurements" width="1600" height="859" loading="lazy"></a>
+        <figcaption>
+          <h3>Block out in minutes</h3>
+          <p>Boxes, stairs, ramps, arches and cylinders on the grid or straight onto any surface; pull up the height.</p>
+        </figcaption>
+      </figure>
+      <figure class="tile half">
+        <video src="img/spline-shapes.mp4" poster="img/spline-shapes.jpg" autoplay muted loop playsinline preload="metadata" aria-label="One spline drawn as a flat road, a wall and a pipe"></video>
+        <figcaption>
+          <h3>Splines, planes and polygons</h3>
+          <p>One spline becomes a road, a wall or a pipe.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="bento-small">
+      <article class="tile plain">
+        <svg class="icon big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a12 12 0 0 1 0 17M3.5 12h17"/></svg>
         <h3>Texture as you go</h3>
         <p>Materials from your images and texture sets, a prototype blockout set, decals, vertex colours and your own Godot materials and shaders.</p>
       </article>
-      <article class="feature">
+      <article class="tile plain">
+        <svg class="icon big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 16 9 5 9-5M3 12l9 5 9-5"/></svg>
         <h3>Props and many levels</h3>
         <p>Import GLB, glTF and FBX models, or turn your own geometry into a prop that every copy follows. One project holds all your levels.</p>
       </article>
-      <article class="feature">
-        <h3>Straight into Godot</h3>
-        <p>Link your game once. Every save exports the levels and Godot refreshes them by itself; <kbd>F5</kbd> plays the level you are editing.</p>
+      <article class="tile plain">
+        <svg class="icon big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+        <h3>No Godot project required</h3>
+        <p>Export selected objects as <code>.glb</code> (<strong>File → Export Selection as GLB…</strong>) or the whole level with <strong>File → Export to Folder…</strong>.</p>
       </article>
     </div>
     <p class="exp-line"><span class="tag-exp">Experimental</span> Placing your game's <a href="docs/entities.html">entities</a> and connecting them with simple <a href="docs/logic.html">logic</a> is still being developed.</p>
   </section>
 
-  <section class="gallery" aria-labelledby="gallery-title">
-    <h2 id="gallery-title">Screenshots</h2>
-    <div class="shots">
-      <figure>
-        <a class="zoom" href="img/theme-dark.jpg"><img src="img/theme-dark.jpg" alt="Faces selected on a rounded mesh in the 3D view" width="1600" height="858" loading="lazy"></a>
-        <figcaption>Face editing on a rounded mesh.</figcaption>
-      </figure>
-      <figure>
-        <a class="zoom" href="img/shot-backrooms.jpg"><img src="img/shot-backrooms.jpg" alt="A backrooms level with yellow wallpaper, ceiling lights and measurements in the 3D view" width="1600" height="859" loading="lazy"></a>
-        <figcaption>A backrooms level with lights, groups and live measurements.</figcaption>
-      </figure>
-      <figure>
-        <a class="zoom" href="img/shot-hotspot.jpg"><img src="img/shot-hotspot.jpg" alt="Blocky concrete level: 61 faces textured in one step" width="1600" height="850" loading="lazy"></a>
-        <figcaption>Blockout to textured: 61 faces hotspotted in one step.</figcaption>
-      </figure>
-      <figure>
-        <video src="img/proportional-editing.mp4" poster="img/proportional-editing.jpg" width="1134" height="632" autoplay muted loop playsinline preload="metadata" aria-label="One corner of a checkered grid pulled up into a soft hill with proportional editing"></video>
-        <figcaption>Proportional editing: pull one corner, the ground around it follows.</figcaption>
-      </figure>
-    </div>
-  </section>
-
   <section class="community" aria-labelledby="community-title">
-    <h2 id="community-title">Follow along</h2>
+    <h2 id="community-title" class="label">Follow along</h2>
     <div class="community-links">
       <a class="community-card" href="https://discord.gg/vPP3Z2pU8R" target="_blank" rel="noopener">
         <svg class="icon big" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5C7 5.2 9 4.6 12 4.6s5 .6 7 1.9c1.4 2.6 2 5.4 1.8 8.6-1.6 1.5-3.4 2.5-5.3 3l-1.1-1.9M5 6.5C3.6 9.1 3 11.9 3.2 15.1c1.6 1.5 3.4 2.5 5.3 3l1.1-1.9M7.5 16c2.9 1.3 6.1 1.3 9 0"/><circle cx="9.2" cy="12" r="1.1"/><circle cx="14.8" cy="12" r="1.1"/></svg>

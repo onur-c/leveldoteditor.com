@@ -10,9 +10,9 @@
   var at = 0;
 
   function items() {
-    return Array.prototype.slice.call(document.querySelectorAll(".shots .zoom")).map(function (a) {
-      var fc = a.parentNode.querySelector("figcaption");
-      return { src: a.getAttribute("href"), caption: fc ? fc.textContent : "" };
+    return Array.prototype.slice.call(document.querySelectorAll(".zoom")).map(function (a) {
+      var pic = a.querySelector("img");
+      return { src: a.getAttribute("href"), caption: pic ? pic.alt : "" };
     });
   }
   function show(i) {
